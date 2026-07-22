@@ -1,0 +1,200 @@
+=== Team Section Block – Showcase Team Members with Layout Options ===
+Contributors: bplugins, abuhayat, shihabshamim, freemius
+Donate link: https://www.buymeacoffee.com/abuhayat
+Tags: block, team, members, team members, team builder
+Requires at least: 6.5+
+Tested up to: 7.0
+Stable tag: 2.0.3
+Requires PHP: 7.4
+License: GPLv3 or later
+License URI: http://www.gnu.org/licenses/gpl-3.0.html
+
+Showcase your team members in various layouts and designs. 
+
+== Description ==
+
+
+This block plugin makes the displays fully customizable, so you can create unique team showcases for your site. This is the best WordPress team plugin that displays in a fantastic way of your team members on your site. It is 100% responsive and mobile-friendly, which guarantees the best views across all devices.
+
+**[Team Section](https://bplugins.com/products/team-section)** | **[Demos](https://bplugins.com/products/team-section/#demos)** | **[Pricing](https://bplugins.com/products/team-section/pricing/)**
+
+
+= Free Features =
+* Universal Shortcodes – Works with Gutenberg and all page builders.
+* Easy to use.
+* Multiple Team Layouts.
+* Fully Responsive Design – Optimized for desktop, tablet, and mobile.
+* Social Media Icons – Add social links for each member.
+* It does not require much technical knowledge to use.
+* It is lightweight because it relies on JavaScript.
+
+= Pro Features =
+* All Free features.
+* Includes 11+ ready-to-use templates.
+*  Added 1+ new built-in blocks.
+*  Orbit Team – A Unique New Block
+* Fully Responsive – Looks great on all devices.
+* Member Styling – Customize photo, name, title, and bio.
+* Typography & Color Controls – Full text and color customization.
+* Photo Effects – Size, filter, and hover effects.
+* Social Icons – Add and style social media links.
+* Element Visibility – Show or hide any member content.
+* Hover Effects & Animations – Smooth interactive effects.
+* Layout Controls – Width, alignment, spacing options.
+* Theme-Specific Features – Shapes, serials, stats, and more.
+* Beginner Friendly – No coding required.
+
+
+
+
+= How to use =
+– First, install the Team Section plugin
+– Add the Team Section block from the block category called "Widgets" in the Gutenberg editor.
+– You can change block settings from the right-side settings sidebar.
+– Enjoy!
+
+* For installation help click on Installation Tab
+
+
+= Feedback =
+– Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
+
+
+### Check out the Parent Plugin of this plugin-
+
+[**bBlocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
+
+
+### Check out our other WordPress Plugins-
+
+[**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) – Display videos as single and playlist in multiple skins.
+
+[**PDF Poster**](https://bplugins.com/products/pdf-poster/) – Display/Embed PDF files with different styles.
+
+[**Html5 Audio Player**](https://bplugins.com/products/html5-audio-player/) – Listen audios with awesome visuals.
+
+[**StreamCast**](https://bplugins.com/products/streamcast-radio-player/) – Customizable radio player with different skins.
+
+[**3D Viewer**](https://bplugins.com/products/3d-viewer/) – Embed 3D models and 3D products with interaction.
+
+[**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
+
+
+== Installation ==
+
+= From Gutenberg Editor: =
+1. Go to the WordPress Block/Gutenberg Editor
+2. Search For **Team Section**
+3. Click on the **Team Section** block to add the block
+
+= Download & Upload: =
+1. Download the **Team Section** plugin (*.zip file*)
+2. In your admin area, go to the Plugins menu and click on **Add New**
+3. Click on **Upload Plugin** and choose the **`team-section.zip`** file and click on **Install Now**
+4. Activate the plugin and Enjoy!
+
+= Manually: =
+1. Download and upload the **Team Section** plugin to the **`/wp-content/plugins/`** directory
+2. Activate the plugin through the Plugins menu in WordPress
+
+
+== Frequently Asked Questions ==
+
+= Is Team Section free? =
+
+Yes, Team Section is a free Gutenberg block plugin.
+
+= Does it work with any WordPress theme? =
+
+Yes, it will work with any standard WordPress theme.
+
+= Can I change block settings? =
+
+Yes, you can change block settings from the Gutenberg block editor's right sidebar.
+
+= How many times can I reuse a block? =
+
+You can use unlimited times as you want.
+
+= Where can I get support? =
+
+You can post your questions on the [support forum here](https://wordpress.org/support/plugin/team-section/)
+== Screenshots ==
+
+
+1. Default
+2. Team Section - Theme 1
+3. Team Section - Theme 2
+4. Team Section - Theme 3
+5. Team Section - Theme 4
+6. Team Section - Horizontal Layout & Theme 4
+7. Team Section - Theme 5
+8. Team Section - Theme 6
+9. Team Section - Theme 7
+10. Team Section - Theme 8
+11. Team Section - Theme 9
+12. Team Section - Theme 10
+13. Team Section - Theme 11
+14. Orbit Team 
+15. Interactive Team Profiles
+16. Our Team Cards
+17. Team Profile 
+18. Team Card Flip
+19. Team Card Glass Effects
+20. Team Section With Hover Effect
+
+
+
+
+== Changelog ==
+
+= 2.0.3 – 08 July 2026 =
+* Update: Added 7+ New Blocks.
+
+= 2.0.2 – 08 June 2026 =
+* Update: Latest Dashboard Add.
+
+= 2.0.1 – 11 Jan 2026 =
+* Fixed: Button link sanitization issue.
+
+= 2.0.0 – 17 Dec 2025 =
+* Universal Shortcodes: Compatible with all page builders
+* 11+ ready-made themes.
+
+= 1.0.9 – 4 Mar 2024 =
+* Update Icon Library
+
+= 1.0.8 =
+* Add Link in New Tab option
+
+= 1.0.7 =
+* Add member style from the first member
+
+= 1.0.6 =
+* Reduce assets load.
+
+= 1.0.5 =
+* Fix the same value issue
+
+= 1.0.4 =
+* Add translate feature
+
+= 1.0.3 =
+* Fix Image Alignment
+
+= 1.0.2 =
+* Fix HTML Render
+
+= 1.0.1 =
+* Reduce PHP Code.
+* Performance Improvements
+
+= 1.0.0 =
+* Initial Release.
+
+
+== Upgrade Notice ==
+
+= 1.1.0 =
+* Universal Shortcodes – Works with Gutenberg and all page builders.
+* Added 11+ ready-to-use templates. 
