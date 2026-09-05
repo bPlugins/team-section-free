@@ -3,8 +3,8 @@ Contributors: bplugins, abuhayat, shihabshamim, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, team, members, team members, team builder
 Requires at least: 6.5+
-Tested up to: 7.0
-Stable tag: 2.0.3
+Tested up to: 7.1
+Stable tag: 2.0.4
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -43,6 +43,9 @@ This block plugin makes the displays fully customizable, so you can create uniqu
 * Layout Controls – Width, alignment, spacing options.
 * Theme-Specific Features – Shapes, serials, stats, and more.
 * Beginner Friendly – No coding required.
+* Added 7+ New Blocks.
+
+
 
 
 

@@ -179,9 +179,14 @@ export const welcomeInfo = (adminUrl = "") => ({
 	// Changelogs — each list item starts with <strong>Type:</strong> for badges
 	changelogs: [
 		{
-			version: "2.0.3",
+			version: "2.0.4",
 			type: "new",
 			list: ["<strong>New:</strong> 7+ New Built-in Blocks Added"],
+		},
+		{
+			version: "2.0.3",
+			type: "update",
+			list: ["<strong>Update:</strong>Added a Modern Dashboard"],
 		},
 		{
 			version: "2.0.2",
@@ -215,6 +220,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 		"Layout Controls – Width, alignment, spacing options",
 		"Theme-Specific Features – Shapes, serials, stats, and more",
 		"Beginner Friendly – No coding required",
+		"7+ New Built-in Blocks",
 	],
 });
 
