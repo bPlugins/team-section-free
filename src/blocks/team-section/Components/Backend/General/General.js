@@ -36,8 +36,9 @@ import {
 import { primaryColor } from "../../../../../../../bpl-tools/utils/data";
 
 import { themes, layouts } from "../../../utils/options";
+import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
 
-
+ 
 const General = ({
   attributes,
   setAttributes,
@@ -168,6 +169,7 @@ const General = ({
   } = members[activeIndex] || {};
   return (
     <>
+    <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
       {["default", "theme1", "theme2", "theme3", "theme4"].includes(theme) && (
         <>
           <HelpPanel
@@ -307,6 +309,9 @@ const General = ({
                 {__("Add New Member", "team-section")}
               </Button>
             </div>
+
+    <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
+
           </PanelBody>
 
           <PanelBody
@@ -350,6 +355,7 @@ const General = ({
             />
 
             <PanelRow className="mt20">
+              
               <Label className="">{__("Layout:", "team-section")}</Label>
               <BtnGroup
                 value={layout}
@@ -373,6 +379,8 @@ const General = ({
                 isIcon={true}
               />
             </PanelRow>
+    <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
+
 
             <PanelRow>
               <Label className="">{__("Theme:", "team-section")}</Label>
@@ -507,6 +515,9 @@ const General = ({
             title={__("Elements", "team-section")}
             initialOpen={false}
           >
+
+    <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
+
             <ToggleControl
               label={__("Show Title", "team-section")}
               checked={isTitle}
