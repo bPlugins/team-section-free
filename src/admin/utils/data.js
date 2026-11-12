@@ -397,7 +397,7 @@ export const demoInfo = {
 			type: "iframe",
 			category: "basic",
 			description: "Clean and minimal default layout design.",
-			url: "https://bblockswp.com/demo/6019/",
+			url: "https://bblockswp.com/demo/team-card-glass-effect/",
 
 		},
 
