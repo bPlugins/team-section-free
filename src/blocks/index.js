@@ -5,7 +5,8 @@
 const disabledBlocks = window?.TSB_BLOCK_DATA?.disabledBlocks || [];
 
 const proBlocks = {
-	'team-section': () => require('./team-section/index.js')
+	'team-section': () => require('./team-section/index.js'),
+	'team-builder': () => require('./builderction/index.js')
 	
 };
 

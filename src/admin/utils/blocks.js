@@ -2,6 +2,7 @@
 
 
 import { interactiveTeamProfilesIcon, orbitTeamIcon, ourTeamCardsIcon, teamCardFlipIcon, teamCardGlassEffectIcon, teamMembersIcon, teamProfileIcon, teamSectionHoverEffectIcon } from '../../utils/options';
+import { blockIcon as teamBuilderIcon } from '../../blocks/team-builder/utils/icons';
 
 export default [
 	{
@@ -10,6 +11,13 @@ export default [
 		icon: teamMembersIcon,
 		isPremium: false,
 		required: true,
+	},
+	{
+		name: 'team-builder',
+		title: 'Team Builder – Grid, List, Carousel & Popup',
+		icon: teamBuilderIcon,
+		isPremium: false,
+		required: false,
 	},
 	{
 		name: 'orbit-team',

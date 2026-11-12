@@ -97,6 +97,8 @@ export const teamSectionHoverEffectIcon = (
 	</svg>
 );
 
+import { blockIcon as teamBuilderIcon } from '../blocks/team-builder/utils/icons';
+
 export const teamSectionTemplates = [
 	{
 		name: "Team Section",
@@ -105,45 +107,9 @@ export const teamSectionTemplates = [
 		className: "team-section",
 	},
 	{
-		name: "Orbit Team",
-		block: "tsb/orbit-team-pro",
-		icon: orbitTeamIcon,
-		className: "orbit-team",
-	},
-	{
-		name: "Interactive Team Profiles",
-		block: "tsb/interactive-team-profiles-pro",
-		icon: interactiveTeamProfilesIcon,
-		className: "interactive-team-profiles",
-	},
-	{
-		name: "Our Team Cards",
-		block: "tsb/our-team-cards-pro",
-		icon: ourTeamCardsIcon,
-		className: "our-team-cards",
-	},
-	{
-		name: "Team Card Flip",
-		block: "tsb/team-card-flip-pro",
-		icon: teamCardFlipIcon,
-		className: "team-card-flip",
-	},
-	{
-		name: "Team Card Glass Effect",
-		block: "tsb/team-card-glass-effect-pro",
-		icon: teamCardGlassEffectIcon,
-		className: "team-card-glass-effect",
-	},
-	{
-		name: "Team Profile",
-		block: "tsb/team-profile-pro",
-		icon: teamProfileIcon,
-		className: "team-profile",
-	},
-	{
-		name: "Team Section With Hover Effect",
-		block: "tsb/team-section-hover-effect-pro",
-		icon: teamSectionHoverEffectIcon,
-		className: "team-section-hover-effect",
+		name: "Team Builder",
+		block: "tsb/team-members",
+		icon: teamBuilderIcon,
+		className: "team-builder",
 	},
 ];

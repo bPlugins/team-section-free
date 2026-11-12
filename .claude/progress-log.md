@@ -4,6 +4,19 @@ Chronological log of work. Newest first.
 
 ---
 
+## 2026-11-10 — Integrate Team Builder block (`tsb/team-members`)
+
+**Done:** added Team Builder as an independent block following the team-section pattern — see
+[ADR-003](decisions/ADR-003-integrate-team-builder-block.md) for files, choices and verification.
+
+**Modified existing files (minimal):** `includes/plugin.php` (require loader), `includes/rootPlugin/Init.php`
+(register `team-builder`), `src/admin/utils/blocks.js` (Blocks toggle entry). Team Section code untouched.
+
+**Verified:** build 0 errors; Team Section build output byte-identical; 30/30 browser checks; pixel-identical UI
+vs the standalone plugin (one bpl popover ~1px residual, pre-existing — see ADR-003).
+
+---
+
 ## 2026-06-22 — Inserter search + "Error registering block" investigation
 
 **Prompt:** see `prompts/2026-06-22-search-and-registration.md`.

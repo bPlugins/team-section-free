@@ -22,10 +22,10 @@ export const dashboardInfo = (info) => {
 		media: {
 			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
 			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://ps.w.org/team-section/assets/icon-128x128.png?rev=2694562`,
+			thumbnail: `https://ps.w.org/team-section/assets/icon.svg?rev=3623373`,
 			//   proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/parallax-section.png`,
-			// video: "https://www.youtube.com/watch?v=milYZrqLJsE",
-			// isYoutube: false,
+			video: "https://youtu.be/miHnBE7enLk",
+			isYoutube: true,
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
@@ -180,6 +180,19 @@ export const welcomeInfo = (adminUrl = "") => ({
 	changelogs: [
 
 		{
+			version: "3.0.0",
+			type: "new",
+			list: [
+				"<strong>New:</strong> 43+ ready-made themes across Grid, Circle, Horizontal, Flip, Table, List, Special and Sidebar layouts.",
+				"<strong>New:</strong> Team Builder block — build beautiful team sections with the new themes.",
+				"<strong>New:</strong> Member details in a Popup, Side Panel or Inline Drawer.",
+				"<strong>New:</strong> Block selector on “Add New Shortcode” — choose Team Section or Team Builder for each shortcode.",
+				"<strong>New:</strong> Shortcode copy box for Team Builder shortcodes (<code>[tsb id=X]</code>).",
+				"<strong>New:</strong> Visual theme browser with live thumbnails, plus quick theme switching from the block toolbar.",
+				"<strong>New:</strong> New members are added with a sample photo, name and title, ready to edit.",
+			],
+		},
+		{
 			version: "2.0.5",
 			type: "update",
 			list: ["<strong>Fix:</strong> Security fix for a reflected XSS issue in the new page default content."],
@@ -226,7 +239,12 @@ export const welcomeInfo = (adminUrl = "") => ({
 		"Layout Controls – Width, alignment, spacing options",
 		"Theme-Specific Features – Shapes, serials, stats, and more",
 		"Beginner Friendly – No coding required",
-		"7+ New Built-in Blocks",
+		"7+ New Built-in Blocks – Orbit Team, Interactive Team Profiles, Our Team Cards, Team Card Flip, Team Card Glass Effect, Team Profile, Team Section With Hover Effect",
+		"Team Builder: 21+ Pro Themes – Grid 9–12, Circle 5–6, Horizontal 6–9, Flip 4–6, List 5–7, Grid Slider, Grid Filter Single, Grid Filter with vCard, Grid Panel Slide, Group Filter",
+		"Team Builder: Carousel View – Autoplay, loop, speed, arrows and dots",
+		"Team Builder: Filter View – Group tabs, search, dropdown filters and Ajax filter",
+		"Team Builder: Query Controls – Number of members, order by, include and exclude groups",
+		"Team Builder: Pagination – Numbered pages, Load More button and infinite scroll",
 	],
 });
 
@@ -411,6 +429,21 @@ export const demoInfo = {
 			description: "Clean and minimal default layout design.",
 			url: "https://bblockswp.com/demo/team-section-our-teams/",
 
+		},
+		{
+			icon: <svg xmlns='http://www.w3.org/2000/svg' width={ 24 } height={ 24 } viewBox='0 0 24 24' fill='#4527a4' aria-hidden='true' focusable='false'>
+				<circle cx='12' cy='7.5' r='3.5' />
+				<path d='M5.5 19.5c0-3.59 2.91-6.5 6.5-6.5s6.5 2.91 6.5 6.5c0 .55-.45 1-1 1h-11c-.55 0-1-.45-1-1z' />
+				<circle cx='5.25' cy='9.25' r='2.5' opacity='0.6' />
+				<circle cx='18.75' cy='9.25' r='2.5' opacity='0.6' />
+				<path d='M1 17.75c0-2.62 1.9-4.75 4.25-4.75.97 0 1.86.36 2.57.97A8.04 8.04 0 0 0 4.06 18.75H2c-.55 0-1-.45-1-1z' opacity='0.6' />
+				<path d='M23 17.75c0-2.62-1.9-4.75-4.25-4.75-.97 0-1.86.36-2.57.97a8.04 8.04 0 0 1 3.76 4.78H22c.55 0 1-.45 1-1z' opacity='0.6' />
+			</svg>,
+			title: "Team Builder",
+			type: "iframe",
+			category: "basic",
+			description: "Build team sections with 43+ ready-made themes and member popups.",
+			url: "https://bblockswp.com/demo/team-section-team-builder/",
 		}
 
 
