@@ -180,6 +180,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 	changelogs: [
 
 		{
+			version: "3.0.1",
+			type: "update",
+			list: [
+				"<strong>New:</strong> Added Black Friday promotional banner and upgrade link.",
+			],
+		},
+		{
 			version: "3.0.0",
 			type: "new",
 			list: [
