@@ -2,16 +2,16 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Team Section - Block 2.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/team-section\n"
+"Project-Id-Version: Team Section - Block 3.0.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/team-section-free\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-01-11T09:03:34+01:00\n"
+"POT-Creation-Date: 2026-12-02T03:18:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: team-section\n"
 
 #. Plugin Name of the plugin
@@ -34,71 +34,636 @@ msgstr ""
 msgid "http://bplugins.com"
 msgstr ""
 
-#: includes/AdminMenu.php:35
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:91
+#, php-format
+msgid "up to %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:93
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:120
+#, php-format
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:122
+#, php-format
+msgid "%d%% OFF"
+msgstr ""
+
+#: includes/admin/Deal.php:126
+msgid "Black Friday Deal"
+msgstr ""
+
+#: includes/admin/Deal.php:127
+msgid "Black Friday"
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:392
+#: includes/class-tsb-promo-banner.php:396
+#: includes/rootPlugin/Init.php:24
+msgid "Team Section"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/class-tsb-promo-banner.php:414
+#, php-format
+msgid "Team Section Biggest Black Friday Sale Is Live – Save %s!"
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:426
+msgid "Showcase your team beautifully with multiple layouts, social links, and hover effects! Present your members professionally with customizable styles, advanced controls, and powerful team display features."
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:438
+msgid "Advanced Team Layouts"
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:443
+msgid "Customizable Member Styles"
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:448
+msgid "Social Media Integration"
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:452
+#: build/admin-dashboard.js:2
+msgid "Hover Effects & Animations"
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:457
+msgid "Priority Support"
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:470
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:480
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-tsb-promo-banner.php:481
+msgid "Dismiss banner"
+msgstr ""
+
+#: includes/rootPlugin/AdminMenu.php:17
 msgid "Help And Demo - bPlugins"
 msgstr ""
 
-#: includes/AdminMenu.php:36
+#: includes/rootPlugin/AdminMenu.php:18
 msgid "Help And Demo"
 msgstr ""
 
-#: includes/ShortCode.php:21
-msgid "Team Section"
+#: includes/rootPlugin/BlockCategory.php:22
+msgid "Team Blocks"
 msgstr ""
 
-#: includes/ShortCode.php:22
-msgid "ShortCode"
-msgstr ""
-
-#: includes/ShortCode.php:23
-msgid "Add New ShortCode"
-msgstr ""
-
-#: includes/ShortCode.php:24
-msgid "Edit ShortCode"
-msgstr ""
-
-#: includes/ShortCode.php:25
-msgid "New ShortCode"
-msgstr ""
-
-#: includes/ShortCode.php:26
-msgid "View ShortCode"
-msgstr ""
-
-#: includes/ShortCode.php:27
-msgid "Search ShortCodes"
-msgstr ""
-
-#: includes/ShortCode.php:28
-msgid "Sorry, we couldn't find the ShortCode you are looking for."
-msgstr ""
-
-#: includes/ShortCode.php:99
+#: includes/rootPlugin/CustomColumn.php:22
+#: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: build/block.json
+#: includes/rootPlugin/Init.php:25
+msgid "ShortCode"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:26
+msgid "Add New ShortCode"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:27
+msgid "Edit ShortCode"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:28
+msgid "New ShortCode"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:29
+msgid "View ShortCode"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:30
+msgid "Search ShortCodes"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:31
+msgid "Sorry, we couldn't find the ShortCode you are looking for."
+msgstr ""
+
+#: includes/rootPlugin/RestApi.php:52
+msgid "Invalid security token."
+msgstr ""
+
+#: includes/rootPlugin/RestApi.php:56
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/rootPlugin/RestApi.php:68
+msgid "Data deletion enabled."
+msgstr ""
+
+#: includes/rootPlugin/RestApi.php:69
+msgid "Data will be preserved on uninstall."
+msgstr ""
+
+#: includes/teamBuilder/Block.php:352
+msgid "Thumbnail"
+msgstr ""
+
+#: includes/teamBuilder/Block.php:353
+msgid "Medium"
+msgstr ""
+
+#: includes/teamBuilder/Block.php:354
+msgid "Large"
+msgstr ""
+
+#: includes/teamBuilder/Block.php:355
+#: includes/teamBuilder/Block.php:367
+msgid "Full Size"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:46
+#: build/blocks/team-builder/view.js:1
+msgid "Company"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:47
+#: build/blocks/team-builder/view.js:1
+msgid "Address"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:48
+#: build/blocks/team-builder/view.js:1
+msgid "Land Phone"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:49
+#: build/blocks/team-builder/view.js:1
+msgid "Cell Phone"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:50
+#: build/blocks/team-builder/view.js:1
+msgid "Email"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:51
+#: build/blocks/team-builder/view.js:1
+msgid "Zip Code"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:52
+#: build/blocks/team-builder/view.js:1
+msgid "Group"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:53
+#: build/blocks/team-builder/view.js:1
+msgid "Tag"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:54
+#: build/blocks/team-builder/view.js:1
+msgid "Location"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:55
+#: build/blocks/team-builder/view.js:1
+msgid "Language"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:56
+#: build/blocks/team-builder/view.js:1
+msgid "Specialty"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:57
+#: build/blocks/team-builder/view.js:1
+msgid "Gender"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:58
+#: build/blocks/team-builder/view.js:1
+msgid "Extra One"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:59
+#: build/blocks/team-builder/view.js:1
+msgid "Extra Two"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:60
+#: build/blocks/team-builder/view.js:1
+msgid "Extra Three"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:61
+#: build/blocks/team-builder/view.js:1
+msgid "Extra Four"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:62
+#: build/blocks/team-builder/view.js:1
+msgid "Extra Five"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:63
+#: build/blocks/team-builder/view.js:1
+msgid "Follow Me On"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:64
+#: build/blocks/team-builder/view.js:1
+msgid "Skills"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:65
+#: build/blocks/team-builder/view.js:1
+msgid "Read On"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:66
+#: build/blocks/team-builder/view.js:1
+msgid "More"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:67
+#: build/blocks/team-builder/view.js:1
+msgid "Download vCard"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:68
+#: build/blocks/team-builder/view.js:1
+msgid "Prev"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:69
+#: build/blocks/team-builder/view.js:1
+msgid "Next"
+msgstr ""
+
+#: includes/teamBuilder/functions.php:70
+#: build/blocks/team-builder/view.js:1
+msgid "No team member found."
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: index.php:82
+#, php-format
+msgid "Get Pro Now and Save %s in this BFCM!"
+msgstr ""
+
+#: index.php:93
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock ready-made templates, advanced typography and colors, and hover effects for your team members."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "11+ Ready-Made Templates"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Responsive team layouts, ready to drop in"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Member Photo & Text Styling"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Style each member's photo, name, title and bio"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Advanced Typography & Colors"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Full font and color control for every text"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Photo Size, Filter & Hover Effects"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Resize photos, add filters and hover effects"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Custom Social Icon Styling"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Restyle social icons to match your brand"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Smooth interactive effects on member cards"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "Sale ends %s. Prices are in USD."
+msgstr ""
+
+#: build/admin-post.js:1
+msgid "Copied Successfully!"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Featured"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Image"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Name"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Position"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Description"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Social"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Contact Info"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Member details"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Close"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid 1"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid 2"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid 3"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid 4"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid 5"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid 6"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Circle 1"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Circle 2"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Circle 3"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Circle 4"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Horizontal 1"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Horizontal 2"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Horizontal 3"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Horizontal 4"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Horizontal 5"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Flip 1"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Flip 2"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Flip 3"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 1"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 2"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 3"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 4"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 5"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "List 1"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "List 2"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "List 3"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "List 4"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid 7"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid 8"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid Popup"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid Single"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid Filter Popup"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid Filter - Selected Groups"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid Drawer 1"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Grid Drawer 2"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 6 - Underline"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 7 - Box Border"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 8 - Odd Even"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 9 - Filter"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Table 10 - Filter Dense"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Sidebar 1 - Framed Photo"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Sidebar 2 - Round Avatar"
+msgstr ""
+
+#: build/blocks/team-builder/view.js:1
+msgid "Sidebar 3 - Compact Rows"
+msgstr ""
+
+#: build/blocks/parent/block.json
 msgctxt "block title"
-msgid "Team Section"
+msgid "Team Section "
 msgstr ""
 
-#: build/block.json
+#: build/blocks/parent/block.json
 msgctxt "block description"
-msgid "Showcase team members in various layouts and designs."
+msgid "Choose and display your favorite team section block"
 msgstr ""
 
-#: build/block.json
+#: build/blocks/parent/block.json
+msgctxt "block keyword"
+msgid " selector"
+msgstr ""
+
+#: build/blocks/team-builder/block.json
+msgctxt "block title"
+msgid "Team Builder – Grid, List, Carousel & Popup"
+msgstr ""
+
+#: build/blocks/team-builder/block.json
+msgctxt "block description"
+msgid "Showcase your team beautifully with grid, list, carousel and popup layouts."
+msgstr ""
+
+#: build/blocks/team-builder/block.json
+msgctxt "block keyword"
+msgid "Team Members"
+msgstr ""
+
+#: build/blocks/team-builder/block.json
+#: build/blocks/team-section/block.json
 msgctxt "block keyword"
 msgid "team"
 msgstr ""
 
-#: build/block.json
+#: build/blocks/team-builder/block.json
+msgctxt "block keyword"
+msgid "member"
+msgstr ""
+
+#: build/blocks/team-builder/block.json
+msgctxt "block keyword"
+msgid "staff"
+msgstr ""
+
+#: build/blocks/team-section/block.json
+msgctxt "block title"
+msgid "Team Section"
+msgstr ""
+
+#: build/blocks/team-section/block.json
+msgctxt "block description"
+msgid "Showcase team members in various layouts and designs."
+msgstr ""
+
+#: build/blocks/team-section/block.json
+msgctxt "block keyword"
+msgid "team section"
+msgstr ""
+
+#: build/blocks/team-section/block.json
 msgctxt "block keyword"
 msgid "members"
 msgstr ""
 
-#: build/block.json
+#: build/blocks/team-section/block.json
 msgctxt "block keyword"
 msgid "team members"
 msgstr ""

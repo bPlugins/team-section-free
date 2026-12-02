@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 
 import blocks from "./blocks";
 import { interactiveTeamProfilesIcon ,orbitTeamIcon,teamCardFlipIcon,teamMembersIcon,teamSectionHoverEffectIcon,teamCardGlassEffectIcon,teamProfileIcon,ourTeamsIcon} from "../../utils/options";
@@ -50,6 +51,55 @@ export const dashboardInfo = (info) => {
 		},
 	};
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (TSB\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'Team Section',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'team-section'),
+			licenses: [1, 3, null],
+			featured: 'unlimited',
+			cycles: ['lifetime'],
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock ready-made templates, advanced typography and colors, and hover effects for your team members.', 'team-section')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				items: [
+					{ title: __('11+ Ready-Made Templates', 'team-section'), description: __('Responsive team layouts, ready to drop in', 'team-section') },
+					{ title: __('Member Photo & Text Styling', 'team-section'), description: __('Style each member\'s photo, name, title and bio', 'team-section') },
+					{ title: __('Advanced Typography & Colors', 'team-section'), description: __('Full font and color control for every text', 'team-section') },
+					{ title: __('Photo Size, Filter & Hover Effects', 'team-section'), description: __('Resize photos, add filters and hover effects', 'team-section') },
+					{ title: __('Custom Social Icon Styling', 'team-section'), description: __('Restyle social icons to match your brand', 'team-section') },
+					{ title: __('Hover Effects & Animations', 'team-section'), description: __('Smooth interactive effects on member cards', 'team-section') }
+				]
+			},
+			pricingUrl: `https://bplugins.com/products/team-section/pricing/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'team-section'),
+				endDate
+			)
+		}
+	};
+};
 
 export const welcomeInfo = (adminUrl = "") => ({
 	// Hero card keyword chips
@@ -179,6 +229,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 	// Changelogs — each list item starts with <strong>Type:</strong> for badges
 	changelogs: [
 
+		{
+			version: "3.0.2",
+			type: "new",
+			list: [
+				"<strong>New:</strong> Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.",
+			],
+		},
 		{
 			version: "3.0.1",
 			type: "update",

@@ -8,13 +8,7 @@ if ( ! class_exists( 'tsb_PromoBanner' ) ) {
 
     class tsb_PromoBanner {
 
-        const DISMISSED_KEY   = 'tsb_promo_banner_dismissed_permanent';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
-
-        /**
-         * Team Section pricing URL.
-         */
-        const COUPON_URL = 'https://bplugins.com/products/team-section/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
+        const DISMISSED_KEY = 'tsb_promo_banner_dismissed_permanent';
 
         public function __construct() {
 
@@ -24,7 +18,7 @@ if ( ! class_exists( 'tsb_PromoBanner' ) ) {
         }
 
         /* ---------------------------------------------------------
-         * Screen, Expiration, Dismissal & Pro Helpers
+         * Screen & Sale Helpers
          * --------------------------------------------------------- */
 
         /**
@@ -65,36 +59,22 @@ if ( ! class_exists( 'tsb_PromoBanner' ) ) {
         }
 
         /**
-         * Check whether the promotional campaign has expired.
-         */
-        private function is_expired(): bool {
-
-            $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
-
-            $current_time = current_time( 'timestamp' );
-
-            return $current_time > $expiry_timestamp;
-        }
-
-        /**
          * Determine whether the banner should be skipped.
          */
         private function should_skip(): bool {
 
+            // Hide once the sale has ended or on a Pro site.
+            if ( ! \TSB\Deal::isActive() ) {
+                return true;
+            }
+
+            // Not on the sale page itself.
+            if ( isset( $_GET['page'] ) && \TSB\Deal::SLUG === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+                return true;
+            }
+
             // Only show inside Team Section admin screens.
             if ( ! $this->is_plugin_screen() ) {
-                return true;
-            }
-
-            // Hide after December 5, 2026.
-            if ( $this->is_expired() ) {
-                return true;
-            }
-
-            // Hardcoded Free version check.
-            $is_premium = false;
-
-            if ( $is_premium ) {
                 return true;
             }
 
@@ -396,8 +376,6 @@ if ( ! class_exists( 'tsb_PromoBanner' ) ) {
                 return;
             }
 
-            $coupon_url = esc_url( self::COUPON_URL );
-
             // Team Section WordPress.org icon.
             $icon_url = 'https://ps.w.org/team-section/assets/icon.svg';
 
@@ -430,9 +408,12 @@ if ( ! class_exists( 'tsb_PromoBanner' ) ) {
 
                             <span>
                                 <?php
-                                esc_html_e(
-                                    'Team Section Biggest Black Friday Sale Is Live – Save Up to 45%!',
-                                    'team-section'
+                                echo esc_html(
+                                    sprintf(
+                                        /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                        __( 'Team Section Biggest Black Friday Sale Is Live – Save %s!', 'team-section' ),
+                                        \TSB\Deal::offText()
+                                    )
                                 );
                                 ?>
                             </span>
@@ -483,9 +464,7 @@ if ( ! class_exists( 'tsb_PromoBanner' ) ) {
                     <!-- CTA Button -->
 
                     <a
-                        href="<?php echo $coupon_url; ?>"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="<?php echo esc_url( \TSB\Deal::url() ); ?>"
                         class="tsb-btn-cta"
                     >
                         <?php esc_html_e( 'Unlock PRO Features →', 'team-section' ); ?>
