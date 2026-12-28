@@ -27,6 +27,8 @@ jobs:
         run: node .github/scripts/check-block-contract.js
       - name: src and build in step, build files present, versions equal
         run: node .github/scripts/check-integrity.js
+      - name: No SDK, promo or outside dashboard requests
+        run: node .github/scripts/check-no-promos.js
 
   php-lint:
     name: PHP lint (${{ matrix.php }})

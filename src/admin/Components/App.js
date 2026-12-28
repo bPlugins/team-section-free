@@ -1,21 +1,25 @@
+import { useState } from 'react';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
 import Welcome from '../../../../bpl-tools/Admin/Welcome';
-import Blocks from '../../../../bpl-tools/Admin/Blocks';
 import Demos from '../../../../bpl-tools/Admin/Demos';
-import Pricing from '../../../../bpl-tools/Admin/Pricing';
-import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
-import Activation from '../../../../bpl-tools/Admin/Activation';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
+// The Base components take the product data as a prop: the bundled copy (utils/product-21587.json) is used,
+// so the Pricing and Feature Comparison pages make no request to api.bplugins.com.
+import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
+import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
 import Settings from '../../../../bpl-tools/Admin/Settings';
 
+import BlocksList from './BlocksList';
+import GoogleFontsSetting from './GoogleFontsSetting';
 import Layout from './Layout';
 import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
+import product from '../utils/product-21587.json';
 import useBlocksSettings from '../utils/hook';
 
 const App = (props) => {
 	const {   adminUrl, action, nonce } = props;
 	const { data, internalStatus, saveToBackend } = useBlocksSettings(action, nonce);
+	const [googleFonts, setGoogleFonts] = useState(true === props.googleFonts);
 
 	return <Router>
 		<Routes>
@@ -24,9 +28,8 @@ const App = (props) => {
 				<Route path='welcome' element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 
 				{/* Block toggle management — wired to the tsbGetBlocks AJAX option */}
-				<Route path='blocks' element={<Blocks
+				<Route path='blocks' element={<BlocksList
 					{...props}
-					pageTitle='All Blocks'
 					disabledBlocks={data}
 					status={internalStatus}
 					onChange={saveToBackend} />
@@ -34,15 +37,13 @@ const App = (props) => {
 
 				<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
-				{ <Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} />} />}
+				{ <Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />}
 
-				{<Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />}
+				{<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />}
 
-				
-
-				<Route path='our-plugins' element={<OurPlugins {...props} />} />
-
-				<Route path='settings' element={<Settings {...props} ajaxAction='tsbSaveUninstallOption' />} />
+				<Route path='settings' element={<Settings {...props} ajaxAction='tsbSaveUninstallOption'>
+					<GoogleFontsSetting enabled={googleFonts} onChange={setGoogleFonts} nonce={props.googleFontsNonce} />
+				</Settings>} />
 
 				<Route path='*' element={<Navigate to='/welcome' replace />} />
 			</Route>

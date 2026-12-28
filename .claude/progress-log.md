@@ -4,6 +4,15 @@ Chronological log of work. Newest first.
 
 ---
 
+## 2026-12-28 — Full exploration, documentation and old-user baseline
+
+**Prompt:** explore the whole project, document it in `.claude`, establish an old-user baseline, no code changes.
+
+**Done:** documentation set indexed in [README.md](README.md); regression tools in `regression/`; baseline of 3.0.2 in
+`baseline/2026-12-28-v3.0.2/`. From here on, work is logged in [CHANGELOG.md](CHANGELOG.md).
+
+---
+
 ## 2026-11-10 — Integrate Team Builder block (`tsb/team-members`)
 
 **Done:** added Team Builder as an independent block following the team-section pattern — see

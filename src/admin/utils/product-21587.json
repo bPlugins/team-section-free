@@ -1,0 +1,195 @@
+{
+	"id": "21587",
+	"public_key": "pk_3ba5bf1bfe18f86fccd5a5995ae77",
+	"slug": "team-section",
+	"title": "Team Section",
+	"money_back_period": 14,
+	"plans": [
+		{
+			"id": "36014",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "Team Section Block with Multiple Layouts",
+					"description": null
+				},
+				{
+					"title": "Team Builder Block with 43+ Ready Themes",
+					"description": null
+				},
+				{
+					"title": "8 Layout Types – Grid, Circle, Flip & More",
+					"description": null
+				},
+				{
+					"title": "Universal Shortcode with One-Click Copy",
+					"description": null
+				},
+				{
+					"title": "Block Selector on Add New Shortcode",
+					"description": null
+				},
+				{
+					"title": "Visual Theme Browser & Toolbar Switcher",
+					"description": null
+				},
+				{
+					"title": "Member Details in Popup, Panel or Drawer",
+					"description": null
+				},
+				{
+					"title": "Responsive Columns & Gap Controls",
+					"description": null
+				},
+				{
+					"title": "Show or Hide Member Fields per Device",
+					"description": null
+				},
+				{
+					"title": "Show Featured Members at the Top",
+					"description": null
+				},
+				{
+					"title": "Scroll Animation on Member Cards",
+					"description": null
+				},
+				{
+					"title": "Image Filters & Hover Image Filters",
+					"description": null
+				},
+				{
+					"title": "Full Typography & Color Controls",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "36015",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29
+				},
+				{
+					"licenses": 3,
+					"lifetime": 79
+				},
+				{
+					"licenses": null,
+					"lifetime": 199
+				}
+			],
+			"features": [
+				{
+					"title": "Team Section Block with Multiple Layouts",
+					"description": null
+				},
+				{
+					"title": "Team Builder Block with 43+ Ready Themes",
+					"description": null
+				},
+				{
+					"title": "8 Layout Types – Grid, Circle, Flip & More",
+					"description": null
+				},
+				{
+					"title": "Universal Shortcode with One-Click Copy",
+					"description": null
+				},
+				{
+					"title": "Block Selector on Add New Shortcode",
+					"description": null
+				},
+				{
+					"title": "Visual Theme Browser & Toolbar Switcher",
+					"description": null
+				},
+				{
+					"title": "Member Details in Popup, Panel or Drawer",
+					"description": null
+				},
+				{
+					"title": "Responsive Columns & Gap Controls",
+					"description": null
+				},
+				{
+					"title": "Show or Hide Member Fields per Device",
+					"description": null
+				},
+				{
+					"title": "Show Featured Members at the Top",
+					"description": null
+				},
+				{
+					"title": "Scroll Animation on Member Cards",
+					"description": null
+				},
+				{
+					"title": "Image Filters & Hover Image Filters",
+					"description": null
+				},
+				{
+					"title": "Full Typography & Color Controls",
+					"description": null
+				},
+				{
+					"title": "7+ Premium Blocks (Orbit Team, Flip & More)",
+					"description": null
+				},
+				{
+					"title": "21+ Premium Team Builder Themes",
+					"description": null
+				},
+				{
+					"title": "Carousel View with Autoplay, Arrows & Dots",
+					"description": null
+				},
+				{
+					"title": "Filter View with Group Tabs & Search",
+					"description": null
+				},
+				{
+					"title": "Ajax Filter for Faster Member Search",
+					"description": null
+				},
+				{
+					"title": "Limit the Number of Members Shown",
+					"description": null
+				},
+				{
+					"title": "Sort Members by Name or Random Order",
+					"description": null
+				},
+				{
+					"title": "Include Members by Group, Tag or Location",
+					"description": null
+				},
+				{
+					"title": "Exclude Selected Groups from the Display",
+					"description": null
+				},
+				{
+					"title": "Numbered Pagination for Large Teams",
+					"description": null
+				},
+				{
+					"title": "Load More Button to Show Extra Members",
+					"description": null
+				},
+				{
+					"title": "Infinite Scroll Loading of Members",
+					"description": null
+				},
+				{
+					"title": "Carousel, Filter & Pagination Styling",
+					"description": null
+				}
+			]
+		}
+	]
+}

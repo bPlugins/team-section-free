@@ -38,6 +38,8 @@ class AdminMenu {
                 'adminUrl' => admin_url(),
                 'deleteDataOnUninstall' => (bool) get_option( 'tsbDeleteDataOnUninstall', false ),
                 'uninstallNonce' => wp_create_nonce( 'tsb_save_uninstall_option' ),
+                'googleFonts' => \TSB_Settings::googleFonts(),
+                'googleFontsNonce' => wp_create_nonce( \TSB_Settings::NONCE ),
             ] ) ); ?>'
         ></div>
 	<?php }

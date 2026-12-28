@@ -1,12 +1,12 @@
-import { __, sprintf } from '@wordpress/i18n';
-
 import blocks from "./blocks";
+import pluginIcon from "../images/icon-128x128.png";
+import pluginThumbnail from "../images/icon.svg";
 import { interactiveTeamProfilesIcon ,orbitTeamIcon,teamCardFlipIcon,teamMembersIcon,teamSectionHoverEffectIcon,teamCardGlassEffectIcon,teamProfileIcon,ourTeamsIcon} from "../../utils/options";
 
 const slug = 'team-section';
 
 export const dashboardInfo = (info) => {
-	const { version,  licenseActiveNonce, action, nonce, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
+	const { version, action, nonce, adminUrl, deleteDataOnUninstall, uninstallNonce, googleFonts = false, googleFontsNonce = '' } = info;
 
 
 
@@ -19,11 +19,11 @@ export const dashboardInfo = (info) => {
 		version,
 		allBlocks: blocks,
 
-		displayOurPlugins: true,
+		displayOurPlugins: false,
+		// Bundled with the plugin (src/admin/images), so the dashboard loads nothing from WordPress.org.
 		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://ps.w.org/team-section/assets/icon.svg?rev=3623373`,
+			logo: pluginIcon,
+			thumbnail: pluginThumbnail,
 			//   proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/parallax-section.png`,
 			video: "https://youtu.be/miHnBE7enLk",
 			isYoutube: true,
@@ -39,67 +39,19 @@ export const dashboardInfo = (info) => {
 			plan_id: 36015,
 			public_key: "pk_3ba5bf1bfe18f86fccd5a5995ae77",
 		},
-		licenseActiveNonce,
 		action,
 		nonce,
 		adminUrl,
 		deleteDataOnUninstall,
 		uninstallNonce,
+		googleFonts,
+		googleFontsNonce,
 		startButton: {
 			label: "Start Now",
 			url: `wp-admin/post-new.php?post_type=page&title=Team Section Block&content=<!-- wp:tsb/team /-->&nonce=${nonce}`,
 		},
 	};
 }
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (TSB\Deal).
-export const dealPageInfo = (info) => {
-	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-	const { media, freemius } = dashboardInfo({ version });
-	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-	return {
-		name: 'Team Section',
-		version,
-		media,
-		freemius,
-		deal: {
-			endTime,
-			discount,
-			upTo,
-			coupon,
-			label: __('Black Friday · Cyber Monday', 'team-section'),
-			licenses: [1, 3, null],
-			featured: 'unlimited',
-			cycles: ['lifetime'],
-			hero: {
-				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock ready-made templates, advanced typography and colors, and hover effects for your team members.', 'team-section')
-			},
-			spotlight: {
-				licenses: 1,
-				cycle: 'lifetime',
-				items: [
-					{ title: __('11+ Ready-Made Templates', 'team-section'), description: __('Responsive team layouts, ready to drop in', 'team-section') },
-					{ title: __('Member Photo & Text Styling', 'team-section'), description: __('Style each member\'s photo, name, title and bio', 'team-section') },
-					{ title: __('Advanced Typography & Colors', 'team-section'), description: __('Full font and color control for every text', 'team-section') },
-					{ title: __('Photo Size, Filter & Hover Effects', 'team-section'), description: __('Resize photos, add filters and hover effects', 'team-section') },
-					{ title: __('Custom Social Icon Styling', 'team-section'), description: __('Restyle social icons to match your brand', 'team-section') },
-					{ title: __('Hover Effects & Animations', 'team-section'), description: __('Smooth interactive effects on member cards', 'team-section') }
-				]
-			},
-			pricingUrl: `https://bplugins.com/products/team-section/pricing/?${utm}`,
-			supportUrl: 'https://bplugins.com/support/',
-			dashboardUrl,
-			terms: sprintf(
-				/* translators: %s: Last day of the sale. */
-				__('Sale ends %s. Prices are in USD.', 'team-section'),
-				endDate
-			)
-		}
-	};
-};
 
 export const welcomeInfo = (adminUrl = "") => ({
 	// Hero card keyword chips
@@ -226,7 +178,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 		],
 	},
 
-	// Changelogs — each list item starts with <strong>Type:</strong> for badges
+
 	changelogs: [
 
 		{
@@ -516,7 +468,6 @@ export const demoInfo = {
 
 
 export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
 	pluginId: 21587,
 	planId: 36015,
 	licenses: [1, 3, null],

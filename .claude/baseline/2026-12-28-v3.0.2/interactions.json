@@ -1,0 +1,222 @@
+[
+ {
+  "name": "drawer opens on click @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "popup opens on click @390",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "popup opens on click @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "panel opens on click @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "drawer arrow key moves to next member @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "popup arrow key moves to next member @390",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "drawer closes with ESC @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "drawer no JS errors @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "popup closes with ESC @390",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "popup no JS errors @390",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "panel arrow key moves to next member @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "popup arrow key moves to next member @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "popup closes with ESC @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "popup no JS errors @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "panel closes with ESC @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "panel no JS errors @1440",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor team-default: valid, no crash",
+  "ok": true,
+  "extra": "tsb/team, 3 members"
+ },
+ {
+  "name": "editor team-default: opening does not change saved content",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor team-default: settings panels shown",
+  "ok": true,
+  "extra": "General: Page | Block | General | Style | Help | Add or Remove Members | Layout | Elements | Advanced -- Style: Page | Block | General | Style | Member | Member Photo | Member Name | Designation/Title | Separator | Member Bio | Member Social | Advanced"
+ },
+ {
+  "name": "editor team-default: no JS errors",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor team-custom: valid, no crash",
+  "ok": true,
+  "extra": "tsb/team, 2 members"
+ },
+ {
+  "name": "editor team-custom: opening does not change saved content",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor team-custom: settings panels shown",
+  "ok": true,
+  "extra": "General: Page | Block | General | Style | Help | Add or Remove Members | Layout | Elements | Advanced -- Style: Page | Block | General | Style | Member | Member Photo | Member Name | Designation/Title | Separator | Member Bio | Member Social | Advanced"
+ },
+ {
+  "name": "editor team-custom: no JS errors",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor team-v1: valid, no crash",
+  "ok": true,
+  "extra": "tsb/team, 2 members"
+ },
+ {
+  "name": "editor team-v1: opening does not change saved content",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor team-v1: settings panels shown",
+  "ok": true,
+  "extra": "General: Page | Block | General | Style | Help | Add or Remove Members | Layout | Elements | Advanced -- Style: Page | Block | General | Style | Member | Member Photo | Member Name | Designation/Title | Separator | Member Bio | Member Social | Advanced"
+ },
+ {
+  "name": "editor team-v1: no JS errors",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor team-theme6: valid, no crash",
+  "ok": true,
+  "extra": "tsb/team, 0 members"
+ },
+ {
+  "name": "editor team-theme6: opening does not change saved content",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor team-theme6: settings panels shown",
+  "ok": true,
+  "extra": "General: Page | Block | General | Style | Advanced -- Style: Page | Block | General | Style | Advanced"
+ },
+ {
+  "name": "editor team-theme6: no JS errors",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor builder-default: valid, no crash",
+  "ok": true,
+  "extra": "tsb/team-members, 10 members"
+ },
+ {
+  "name": "editor builder-default: opening does not change saved content",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor builder-default: settings panels shown",
+  "ok": true,
+  "extra": "General: Page | Block | General | Query | Pagination | Style | Choose a Theme | Team Members | Basic | Contact | Social links | Skills | Groups & filters | Flip image | View & Columns | Linking | Image | Visibility | Content | Advanced -- Style: Page | Block | General | Query | Pagination | Style | Popup | Popup arrows | Name | Designation | Details | Info / Contact | Social | Ribbon | Read more | Card | Image | Advanced"
+ },
+ {
+  "name": "editor builder-default: no JS errors",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor builder-custom: valid, no crash",
+  "ok": true,
+  "extra": "tsb/team-members, 10 members"
+ },
+ {
+  "name": "editor builder-custom: opening does not change saved content",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor builder-custom: settings panels shown",
+  "ok": true,
+  "extra": "General: Page | Block | General | Query | Pagination | Style | Choose a Theme | Team Members | Basic | Contact | Social links | Skills | Groups & filters | Flip image | View & Columns | Linking | Image | Visibility | Content | Advanced -- Style: Page | Block | General | Query | Pagination | Style | Popup | Popup arrows | Name | Designation | Details | Info / Contact | Social | Ribbon | Featured badge | Read more | Card | Image | Advanced"
+ },
+ {
+  "name": "editor builder-custom: no JS errors",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor builder-table-1: valid, no crash",
+  "ok": true,
+  "extra": "tsb/team-members, 10 members"
+ },
+ {
+  "name": "editor builder-table-1: opening does not change saved content",
+  "ok": true,
+  "extra": ""
+ },
+ {
+  "name": "editor builder-table-1: settings panels shown",
+  "ok": true,
+  "extra": "General: Page | Block | General | Query | Pagination | Style | Choose a Theme | Team Members | Basic | Contact | Social links | Skills | Groups & filters | Flip image | View & Columns | Linking | Image | Visibility | Content | Advanced -- Style: Page | Block | General | Query | Pagination | Style | Popup | Popup arrows | Name | Designation | Details | Info / Contact | Social | Ribbon | Read more | Card | Image | Advanced"
+ },
+ {
+  "name": "editor builder-table-1: no JS errors",
+  "ok": true,
+  "extra": ""
+ }
+]

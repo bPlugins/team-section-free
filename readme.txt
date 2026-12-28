@@ -1,5 +1,5 @@
 === Team Section Block – Showcase Team Members with Layout Options ===
-Contributors: bplugins, abuhayat, shihabshamim, freemius
+Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, team, members, team members, team builder
 Requires at least: 6.5+
@@ -140,6 +140,23 @@ You can use unlimited times as you want.
 = Where can I get support? =
 
 You can post your questions on the [support forum here](https://wordpress.org/support/plugin/team-section/)
+
+== External Services ==
+
+The plugin connects to the following services only in the cases described here.
+
+= Google Fonts =
+Used only when "Load Google Fonts" is on (Team Section > Help And Demo > Settings). It is off on a new site until an administrator turns it on, and on automatically when updating a site whose blocks already used a Google font. When it is on, the visitor's browser requests the Google font chosen in a block's Typography from fonts.googleapis.com and fonts.gstatic.com on the pages that show the block, and in the block editor. This sends the visitor's IP address, browser details and the font name to Google.
+[Terms](https://developers.google.com/terms), [Privacy](https://policies.google.com/privacy)
+
+= Freemius Checkout =
+A purchase button on the plugin's Pricing or Feature Comparison page opens the Freemius checkout (checkout.freemius.com) in a new tab to buy Team Section Pro. Your browser then sends its usual connection data, the product and plan you chose, and what you enter in the checkout form. Nothing is sent before that click.
+[Terms](https://freemius.com/terms/), [Privacy](https://freemius.com/privacy/)
+
+= bPlugins Websites =
+Demo, documentation, support and pricing links open pages on bblockswp.com and bplugins.com in your browser when clicked.
+[Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/)
+
 == Screenshots ==
 
 

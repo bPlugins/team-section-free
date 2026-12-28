@@ -9,4 +9,41 @@
 	--bpl-dashboard-content-color-rgb: 27, 46, 75;
 }
 
+// Lato and Roboto, the dashboard fonts, bundled with the plugin: nothing is loaded from Google.
+@import './fonts.scss';
 @import '../../../bpl-tools/Admin/style.scss';
+
+// Blocks page: group title with an optional link.
+.bPlDashboard .tsbBlocksGroup {
+	+ .tsbBlocksGroup {
+		margin-top: 28px;
+	}
+
+	.groupHeader {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+		margin-bottom: 12px;
+	}
+
+	h4 {
+		color: var(--bpl-dashboard-title-color);
+		font-size: 16px;
+		font-weight: 600;
+		margin: 0;
+	}
+
+	a:not(.actionBtn) {
+		color: var(--bpl-dashboard-primary-color);
+		font-size: 14px;
+	}
+
+	// One column on small screens, so that the switch stays on screen.
+	@media (max-width: 782px) {
+		.dashboardBlocks {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+}

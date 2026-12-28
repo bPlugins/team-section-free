@@ -9,7 +9,7 @@ SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
-for item in index.php readme.txt assets build includes languages vendor; do
+for item in index.php uninstall.php readme.txt assets build includes languages; do
 	if [ -e "$SRC/$item" ]; then
 		cp -R "$SRC/$item" "$OUT/"
 	else

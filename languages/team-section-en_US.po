@@ -34,85 +34,8 @@ msgstr ""
 msgid "http://bplugins.com"
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:91
-#, php-format
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:93
-#, php-format
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:120
-#, php-format
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:122
-#, php-format
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/admin/Deal.php:126
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/admin/Deal.php:127
-msgid "Black Friday"
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:392
-#: includes/class-tsb-promo-banner.php:396
 #: includes/rootPlugin/Init.php:24
 msgid "Team Section"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/class-tsb-promo-banner.php:414
-#, php-format
-msgid "Team Section Biggest Black Friday Sale Is Live – Save %s!"
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:426
-msgid "Showcase your team beautifully with multiple layouts, social links, and hover effects! Present your members professionally with customizable styles, advanced controls, and powerful team display features."
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:438
-msgid "Advanced Team Layouts"
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:443
-msgid "Customizable Member Styles"
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:448
-msgid "Social Media Integration"
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:452
-#: build/admin-dashboard.js:2
-msgid "Hover Effects & Animations"
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:457
-msgid "Priority Support"
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:470
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:480
-msgid "Dismiss"
-msgstr ""
-
-#: includes/class-tsb-promo-banner.php:481
-msgid "Dismiss banner"
 msgstr ""
 
 #: includes/rootPlugin/AdminMenu.php:17
@@ -318,71 +241,8 @@ msgstr ""
 msgid "No team member found."
 msgstr ""
 
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: index.php:82
-#, php-format
-msgid "Get Pro Now and Save %s in this BFCM!"
-msgstr ""
-
 #: index.php:93
 msgid "Upgrade to Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock ready-made templates, advanced typography and colors, and hover effects for your team members."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "11+ Ready-Made Templates"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Responsive team layouts, ready to drop in"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Member Photo & Text Styling"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Style each member's photo, name, title and bio"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Advanced Typography & Colors"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Full font and color control for every text"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Photo Size, Filter & Hover Effects"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Resize photos, add filters and hover effects"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Custom Social Icon Styling"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Restyle social icons to match your brand"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Smooth interactive effects on member cards"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#, js-format
-msgid "Sale ends %s. Prices are in USD."
 msgstr ""
 
 #: build/admin-post.js:1

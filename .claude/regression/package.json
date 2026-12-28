@@ -1,0 +1,11 @@
+{
+	"name": "team-section-regression",
+	"private": true,
+	"description": "Old-user regression captures. Development only; not shipped with the plugin.",
+	"dependencies": {
+		"@wp-playground/cli": "3.1.72",
+		"pixelmatch": "8.0.0",
+		"playwright": "1.66.1",
+		"pngjs": "^7.0.0"
+	}
+}

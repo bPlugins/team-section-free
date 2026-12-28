@@ -3,8 +3,11 @@
 	import './style.scss';
 	import Style from './Components/Common/Style';
 	import { sanitizeURL, sanitizeHTML } from "../../../../bpl-tools/utils/common"
+	import { applyGoogleFonts } from '../../utils/googleFonts';
 
 	document.addEventListener('DOMContentLoaded', () => {
+		applyGoogleFonts(true);
+
 		const teamEls = document.querySelectorAll('.wp-block-tsb-team');
 		teamEls.forEach(teamEl => {
 			const attributes = JSON.parse(teamEl.dataset.attributes);
