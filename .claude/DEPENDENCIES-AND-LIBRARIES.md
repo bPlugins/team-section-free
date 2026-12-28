@@ -16,20 +16,22 @@
 
 The build does not record which bpl-tools version was used. Rebuilding with another version can change the plugin for users even when `src/` is untouched.
 
-### Open risk: Google Fonts stop loading after a rebuild
+### Google Fonts after a rebuild (solved 2026-12-28, not released)
+
+`src/utils/googleFonts.js` now calls `setGoogleFonts()` with the "Load Google Fonts" setting. Do not remove that call. The history:
 
 - The released 3.0.2 `view.js` loads a Google font whenever the user chose one.
-- bpl-tools commit `7e21f18` (2026-12-06, "Google Fonts off by default") came after 3.0.2 was built (2026-12-02). Since then `getTypoCSS()` returns the font link only after the plugin has called `setGoogleFonts()`. `src/` never calls it.
+- bpl-tools commit `7e21f18` (2026-12-06, "Google Fonts off by default") came after 3.0.2 was built (2026-12-02). Since then `getTypoCSS()` returns the font link only after the plugin has called `setGoogleFonts()`. Until 2026-12-28 `src/` never called it.
 - `build/` on `development` avoids this: `build/blocks/` is the released 3.0.2 output and only `build/admin-dashboard.*`, `fonts/` and `images/` are new. **A full `npm run build` or `npm start` overwrites it and brings the problem back.**
-- So building with any version from that commit on, including 3.1.2, makes every old Team Section block with a Google font fall back to a generic font. See the measured result in [REGRESSION-TESTING.md](REGRESSION-TESTING.md).
-- Before the next release, either build with a bpl-tools version from before that commit, or turn Google Fonts on in this plugin's own code, then run the comparison again. The fixture `team-googlefont` catches this.
-- Planned fix, not implemented: [Google Fonts permission](plans/2026-12-28-remove-promos-and-google-fonts-permission.md), part B.
+- So building without that call makes every old Team Section block with a Google font fall back to a generic font. See the measured result in [REGRESSION-TESTING.md](REGRESSION-TESTING.md).
+- The fixture `team-googlefont` catches this.
+- Design: [the plan](plans/2026-12-28-remove-promos-and-google-fonts-permission.md), part B.
 
 ## Outside addresses contacted
 
 | Address | When |
 |---|---|
-| `fonts.googleapis.com` | A Google font is chosen |
+| `fonts.googleapis.com` | A Google font is chosen and "Load Google Fonts" is on |
 | `checkout.freemius.com`, `bblockswp.com`, `bplugins.com` | An administrator clicks a link |
 
 The dashboard itself loads nothing from other servers. CI checks this (`check-no-promos.js`).
@@ -37,3 +39,8 @@ The dashboard itself loads nothing from other servers. CI checks this (`check-no
 ## Build output and git
 
 `build/` is committed. Use `npm run build`, never the output of `npm start`: the development build is larger and adds `.map` files, which CI rejects.
+
+## Changed with checklist phases 2 to 4, 2026-12-28 (not released)
+
+- immer 11.2.26, react-router-dom 7.18.8. bpl-tools stays 3.1.2 (tag `v3.1.2`, commit 0a9d0dc) and is adjusted only by the loaders in `tools/`.
+- One Font Awesome copy (6.5.2). Before moving to a newer one, compare the drawing of every icon with old pages.

@@ -21,6 +21,7 @@ import { primaryColor } from "../../../../../../../bpl-tools/utils/data";
 
 import { generalStyleTabs, toolTipPresets } from "../../../utils/options";
 import BlockPreview from "./panel/BlockPreview";
+import ProCard from "../../../../../components/ProCard";
 import General from "../General/General";
 import Style from "../Style/Style";
 
@@ -142,6 +143,8 @@ const Settings = ({
             </>
           )}
         </TabPanel>
+
+        <ProCard text={__("Seven more themes with their own settings, and seven more team blocks.", "team-section")} />
       </InspectorControls>
 
       <BlockControls>
@@ -282,9 +285,8 @@ const Settings = ({
   );
 };
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
-
+  // The Widgets screen and the Customizer have no core/editor store.
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: select("core/editor")?.getDeviceType?.()?.toLowerCase() || "desktop",
   };
 })(Settings);

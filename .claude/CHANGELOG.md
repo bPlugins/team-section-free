@@ -2,6 +2,46 @@
 
 Newest first. This is not the public changelog; that is in `readme.txt`. Earlier work is in [progress-log.md](progress-log.md). Items marked "not released" have not reached users.
 
+## 2026-12-28: WordPress.org checklist, phases 2 to 4
+
+- Status: not committed, not released. Version unchanged (3.0.2; only the `tsb/team` block version went to 2.0.1 to renew cached CSS). [Plan](plans/2026-12-28-fix-wporg-checklist-fails.md): 36 rules fixed, 4 partly, 4 open.
+- **Front end:** new `includes/class-tsb-block-data.php` writes the block data safely and decodes old entities as the browser did. `view.js` keeps other blocks alive when one is broken. New `utils/sanitize.js`: names, titles and bios keep only text styling (colour, background colour, font, decoration). CSS values and the block id are cleaned in `Common/Style.js`.
+- **CSS:** `.columns-*` and `.dashicons` apply only inside the block. Unused `.tsm-*` rules removed.
+- **Font Awesome:** one copy, 6.5.2, handle `tsb-font-awesome`; `fontAwesome` and `bptm-fontawesome` stay as aliases. `assets/webfonts/` removed; `assets/css/font-awesome.min.css` only imports the other copy, for cached pages. 6.5.2 draws some icons differently, the default Facebook icon included, so a 30 KB subset of the 6.4.2 drawings (`src/blocks/team-section/fonts/`, `icons-compat.scss`) keeps old Team Section icons as they were.
+- **Editor:** one neutral upgrade card per block (`src/components/ProCard.js`), administrators only. The empty Query and Pagination tabs of Team Builder are gone; their saved attributes stay. ShortCode posts are no longer locked to one block. The selector hides unavailable blocks.
+- **Dashboard:** Settings no longer offers "Delete data on uninstall" (it never did anything). The saved option is left in the database.
+- **PHP:** `bptm_*` functions moved to the namespace `TSB\TeamBuilder`; shortcodes `tsb_team` and `tsb_team_sidebar` added, `bp_team*` still work; `rewrite => false` for `tsb`; the password form of a ShortCode post returns to the page that shows it (in 3.0.2 it left the visitor on a page without the team).
+- **Build and texts:** loaders in `tools/`, text domain on bpl-tools strings, new `.pot`, empty `en_US` files removed, immer 11.2.26, react-router-dom 7.18.8, headers (WordPress 6.5, PHP 7.4, GPLv3 or later), readme lists libraries, source and build steps.
+- Tests: `fixtures/attack.php`, `hardening.mjs`, page `edge-icons-redrawn`; `dashboard.mjs` now waits for the answer of a save.
+- Old users: tested pages unchanged ([results](REGRESSION-TESTING.md)).
+
+## 2026-12-28: WordPress.org checklist, phase 1 (PHP security)
+
+- Status: not committed, not released. Version unchanged (3.0.2). [Plan](plans/2026-12-28-fix-wporg-checklist-fails.md).
+- `ShortCode.php`: `[tsb]` without an id, or a post that contains itself, no longer runs without end. Only posts of type `tsb` are shown; private ones need the right to read them.
+- `team-section/render.php`: no `extract()`; only known `align` values are used.
+- `RestApi.php`: `tsbGetBlocks` needs `manage_options` and accepts only known or already saved block names.
+- `Init.php`, `AdminMenu.php`, `data.js`: "Start Now" has its own nonce, and its link works (it was a 404 in `wp-admin/wp-admin/`).
+- `google-fonts.php`, `Block.php`: PHP array instead of NOWDOC, same list. `index.php`: `TSB_VERSION` is always the version. ABSPATH guards in four files.
+- **Intended change:** `[tsb id=...]` that points to a page or another post type shows nothing to visitors. People who can edit that post see a note if it contains a team block.
+- Menu position stays 14. Added `regression/security.mjs` and `edge-*` test pages.
+- Old users: tested pages unchanged ([results](REGRESSION-TESTING.md)).
+
+## 2026-12-28: plan for the WordPress.org checklist
+
+- Status: plan only. No plugin code changed.
+- Added: [the plan](plans/2026-12-28-fix-wporg-checklist-fails.md), after comparing the 44 fails with the current code and with `pricing-table-free`, `click-to-copy` and `chart-block`.
+- Found: ten of the report's fixes would affect old users or fail; the plan has a compatible way for each.
+
+## 2026-12-28: "Load Google Fonts" setting
+
+- Status: on `development`, not released. Committed by the owner in 867d60b together with the three entries below; the switch colour and the font tests are not committed yet. Version unchanged (3.0.2). Part B of the [plan](plans/2026-12-28-remove-promos-and-google-fonts-permission.md).
+- Added: `includes/class-tsb-settings.php`, `src/utils/googleFonts.js`, `src/admin/Components/GoogleFontsSetting.js`; tests `fonts.mjs`, `fonts-scan.mjs`, `fixtures/roles.php`.
+- Changed: `index.php` (loads the class), `includes/teamBuilder/Block.php`, `includes/rootPlugin/AdminMenu.php`, `App.js`, `utils/data.js`, `dashboard.scss`, `index.js` of both blocks, `view.js` of Team Section, `readme.txt` (External Services).
+- Starts on when a saved block already uses a Google font, otherwise off. New sites: off.
+- `build/` is now fully rebuilt. The `bpl-icons-*.js` files are gone from it: they belong to an icon picker that this plugin does not use, and bpl-tools 3.1.2 leaves it out.
+- Old users: pages unchanged, Google Fonts included ([results](REGRESSION-TESTING.md)).
+
 ## 2026-12-28: new Blocks page in the dashboard
 
 - Status: on `development`, not committed, not released. Asked for by the owner, after the design of `pricing-table-free`.

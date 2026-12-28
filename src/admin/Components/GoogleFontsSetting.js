@@ -39,7 +39,7 @@ const GoogleFontsSetting = ({ enabled, onChange, nonce = '' }) => {
 	};
 
 	return <>
-		<section className='settingsCard'>
+		<section className='settingsCard tsbGoogleFonts'>
 			<header className='settingsCardHead'>
 				<div>
 					<h2>{__('Load Google Fonts', 'team-section')}</h2>

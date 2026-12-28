@@ -19,7 +19,8 @@ For anyone, human or AI, who works on this plugin. Start with [CURRENT-STATE.md]
 | Code structure | [PHP-ARCHITECTURE.md](PHP-ARCHITECTURE.md), [JAVASCRIPT-ARCHITECTURE.md](JAVASCRIPT-ARCHITECTURE.md), [COMPLETE-FILE-STRUCTURE.md](COMPLETE-FILE-STRUCTURE.md) |
 | Free and Pro | [FREE-PRO-INTEGRATION.md](FREE-PRO-INTEGRATION.md) |
 | Libraries and the build | [DEPENDENCIES-AND-LIBRARIES.md](DEPENDENCIES-AND-LIBRARIES.md) |
-| What is planned but not done? | [Plan: removals and Google Fonts permission](plans/2026-12-28-remove-promos-and-google-fonts-permission.md) |
+| What is planned but not done? | [Plan: WordPress.org checklist fails](plans/2026-12-28-fix-wporg-checklist-fails.md) |
+| What was planned and decided? | [Plan: removals and Google Fonts permission](plans/2026-12-28-remove-promos-and-google-fonts-permission.md) |
 | What was done when? | [CHANGELOG.md](CHANGELOG.md), older: [progress-log.md](progress-log.md) |
 
 ## Older notes, kept as history

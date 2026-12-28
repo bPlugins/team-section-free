@@ -64,16 +64,21 @@ check('all tabs: no JavaScript or PHP error, no broken image', !bad.length, bad.
 check('header buttons', true, JSON.stringify(result.tabs['welcome-1440'].header));
 check('outside requests', true, JSON.stringify([...new Set(Object.values(result.tabs).flatMap(t => t.outside))]));
 
+check('no setting that promises to delete data', !/Danger Zone|Delete plugin data/i.test(result.tabs['settings-1440'].text), result.tabs['settings-1440'].text.length);
+
 const page = await open(1440);
 await page.goto(`${dash}#/our-plugins`, { waitUntil: 'load' }); await page.waitForTimeout(1200);
 check('old #/our-plugins address', !page.errs.length, new URL(page.url()).hash);
-for (const [tab, name] of [['settings', 'Delete data setting'], ['blocks', 'block switch']]) {
+for (const [tab, name] of [['settings', 'Google Fonts setting'], ['blocks', 'block switch']]) {
 	// On the Blocks page only Team Builder has a switch.
-	const box = page.locator('.bPlDashboardMain input[type=checkbox]').first();
+	// Settings has only the Google Fonts switch (its effect is tested in fonts.mjs).
+	const boxes = page.locator('.bPlDashboardMain input[type=checkbox]'), box = 'settings' === tab ? boxes.last() : boxes.first();
 	const go = async () => { await page.goto('about:blank'); await page.goto(`${dash}#/${tab}`, { waitUntil: 'load' }); await box.waitFor({ state: 'attached' }); await page.waitForTimeout(1200); };
-	const flip = async () => { await box.evaluate(e => e.click()); const ask = page.locator('.bPlDashboardMain input:not([type=checkbox])'); if ('settings' === tab && await ask.count()) { await ask.fill('DELETE'); await page.getByRole('button', { name: 'Enable deletion' }).click(); } await page.waitForTimeout(1500); };
+	// Leaves the page only after the server has answered; a fixed pause was too short on a busy computer.
+	const flip = async () => { const saved = page.waitForResponse(r => r.url().includes('admin-ajax.php') && 'POST' === r.request().method(), { timeout: 30000 }).then(async r => `${r.status()} ${(await r.text()).slice(0, 80)}`, () => 'no save request'); await box.evaluate(e => e.click()); answers.push(await saved); await page.waitForTimeout(300); };
+	const answers = [];
 	await go(); const a = await box.isChecked(); await flip(); await go(); const b = await box.isChecked(); await flip(); await go();
-	check(`${name} saves and restores`, a !== b && a === await box.isChecked(), `${a} -> ${b} -> ${await box.isChecked()}`);
+	check(`${name} saves and restores`, a !== b && a === await box.isChecked(), `${a} -> ${b} -> ${await box.isChecked()} ${answers.join(' | ')}`);
 }
 page.errs.length = 0; page.outside.length = 0;
 await page.goto(`${base}/wp-admin/plugins.php`, { waitUntil: 'load' });

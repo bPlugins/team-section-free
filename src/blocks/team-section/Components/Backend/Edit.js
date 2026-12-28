@@ -21,6 +21,7 @@ import Style from "../Common/Style";
 
 import ClipBoard from "./ClipBoard";
 import { sanitizeURL } from "../../../../../../bpl-tools/utils/common";
+import { sanitizeClass } from "../../utils/sanitize";
 
 const Edit = (props) => {
   const {
@@ -185,7 +186,7 @@ const Edit = (props) => {
                                   }`}
                               >
                                 <a href={"#"}>
-                                  <i className={icon?.class} />
+                                  <i className={sanitizeClass(icon?.class)} />
                                 </a>
                               </li>
                             );
@@ -265,7 +266,7 @@ const Edit = (props) => {
                               setSelectedSocial(social.length);
                             }}
                           >
-                            <i className="fa fa-plus" /> Add new social
+                            <i className="fa fa-plus" /> {__("Add new social", "team-section")}
                           </Button>
                         </div>
                       )}
@@ -286,10 +287,11 @@ const Edit = (props) => {
     </>
   );
 };
-// export default Edit;`
 export default withSelect((select) => {
-  const currentPostId = select("core/editor").getCurrentPostId();
-  const CPTType = select("core/editor").getCurrentPostType?.();
+  // The Widgets screen and the Customizer have no core/editor store.
+  const editor = select("core/editor");
+  const currentPostId = editor?.getCurrentPostId?.();
+  const CPTType = editor?.getCurrentPostType?.();
 
   return {
     currentPostId,

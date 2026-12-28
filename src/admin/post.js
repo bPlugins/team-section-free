@@ -1,13 +1,22 @@
+import { __ } from '@wordpress/i18n';
+
 import './post.scss';
 
-window.copyBPlAdminShortcode = id => {
-	var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+// Shortcode column of the ShortCode list (includes/rootPlugin/CustomColumn.php): a click copies the shortcode.
+document.addEventListener('click', e => {
+	const input = e.target.closest?.('.bPlAdminShortcode input');
+
+	if (!input) {
+		return;
+	}
+
+	const tooltip = input.parentElement.querySelector('.tooltip');
+
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');
-	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'team-section');
+	tooltip.textContent = __('Copied Successfully!', 'team-section');
 	setTimeout(() => {
-		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'team-section');
+		tooltip.textContent = __('Copy To Clipboard', 'team-section');
 	}, 1500);
-}
+});

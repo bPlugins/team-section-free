@@ -8,8 +8,7 @@ All 228 files tracked by git on `main` at 6206984 (v3.0.2), before the documenta
 |---|---|---|
 | `.claude/` | 8 | Documentation (this folder). |
 | `assets/img/team/` | 30 | 10 sample portraits, each in three sizes (full, 300x300, 150x150). Saved Team Builder blocks reference these paths; never move or rename. |
-| `assets/vendor/fontawesome/` | 10 | Font Awesome 6.5.2, used by Team Builder (`bptm-fontawesome`). |
-| `assets/webfonts/` | 3 | Font files for the older Font Awesome stylesheet. |
+| `assets/vendor/fontawesome/` | 10 | Font Awesome 6.5.2, used by both blocks (`tsb-font-awesome`). |
 | `build/` | 34 | Compiled output that WordPress loads. **Committed on purpose** and shipped to users. Never edit by hand. |
 | `languages/` | 7 | `.pot`, `.po`, `.mo` and four JSON files for script translations. |
 | `src/admin/fonts/`, `src/admin/images/` | 15, 2 | Dashboard fonts (Lato, Roboto, with licences) and plugin icons, copied into `build/` |
@@ -21,8 +20,11 @@ All 228 files tracked by git on `main` at 6206984 (v3.0.2), before the documenta
 | `.eslintrc.js` (52) | ESLint rules for `src/` |
 | `.gitignore` (2) | Ignores `node_modules` |
 | `.vscode/settings.json` (3) | Editor settings |
-| `assets/css/font-awesome.min.css` (9) | Font Awesome 6.4.2 for `tsb/team` (style handle `fontAwesome`) |
+| `assets/css/font-awesome.min.css` (9) | Only imports `assets/vendor/fontawesome`, for cached pages |
 | `assets/img/placeholder.svg` (1) | Placeholder image |
+| `includes/class-tsb-settings.php` | "Load Google Fonts" setting (`TSB_Settings`) |
+| `src/utils/googleFonts.js` | Passes that setting to bpl-tools |
+| `src/admin/Components/GoogleFontsSetting.js` | Its card on the Settings page |
 | `includes/class-tsb-cleanup.php` | One-time removal of this plugin's old Freemius data (`TSB_Cleanup`) |
 | `src/admin/utils/product-21587.json` | Prices and features for the Pricing and Feature comparison pages. **Update by hand when prices change** |
 | `uninstall.php` | Deletes nothing; replaces the old SDK's uninstall callback. Do not remove |
@@ -76,8 +78,6 @@ All 228 files tracked by git on `main` at 6206984 (v3.0.2), before the documenta
 | `src/blocks/team-builder/Components/Backend/Preview.js` (67) | Canvas preview and empty state |
 | `src/blocks/team-builder/Components/Backend/Settings/Settings.js` (78) | Sidebar tabs and toolbar |
 | `src/blocks/team-builder/Components/Backend/Settings/Tabs/Layout.js` (177) | General tab |
-| `src/blocks/team-builder/Components/Backend/Settings/Tabs/Pagination.js` (14) | Pagination tab (Pro card only) |
-| `src/blocks/team-builder/Components/Backend/Settings/Tabs/Query.js` (25) | Query tab (Pro cards only) |
 | `src/blocks/team-builder/Components/Backend/Settings/Tabs/Style.js` (448) | Style tab |
 | `src/blocks/team-builder/Components/Common/Team/TeamMembers.js` (273) | Root renderer, used by editor and front end |
 | `src/blocks/team-builder/Components/Common/Team/bridge.js` (131) | Reads `window.bptmData` |
@@ -143,3 +143,14 @@ All 228 files tracked by git on `main` at 6206984 (v3.0.2), before the documenta
 ## Not in git
 
 `node_modules/`, and `../bpl-tools/` (a separate repository that `src/` imports from by relative path; the build fails without it).
+
+## Added with checklist phases 2 to 4 (not released)
+
+| File | Purpose |
+|---|---|
+| `includes/class-tsb-block-data.php` | Safe block data |
+| `src/components/ProCard.js` | Upgrade card at the end of each block's sidebar |
+| `src/admin/Components/Settings.js` | Settings page |
+| `src/blocks/team-section/utils/sanitize.js` | Cleans text, class names and CSS values |
+| `src/blocks/team-section/icons-compat.scss`, `fonts/` | Old drawings of redrawn icons |
+| `tools/` | Webpack loaders that adjust bpl-tools output without editing it |

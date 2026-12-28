@@ -44,8 +44,8 @@ Blocks that never set an alignment became wide, and unset sizes follow the defau
 2. Default members have malformed icon colours, so icons show without the intended colours.
 3. "Delete data on uninstall" has no effect.
 4. The link field cleans URLs while typing.
-5. `[tsb]` without an id triggers a PHP warning (read in the code, not run).
-6. `tsbGetBlocks` has no capability check; its nonce is only given to administrators.
+5. `[tsb]` without an id runs without end and takes the page down (run on 2026-12-28). Fixed on `development`, not released.
+6. `tsbGetBlocks` has no capability check; its nonce is only given to administrators. Fixed on `development`, not released.
 7. Choosing a theme again overwrites the user's sizes, columns and gaps.
 8. The plugin header description describes another plugin.
 9. Plugin Check: "Tested up to" 7.1 while 7.2 is out; missing `ABSPATH` check in `team-section/render.php`; banner icon loaded from `ps.w.org`.
@@ -61,3 +61,7 @@ Blocks that never set an alignment became wide, and unset sizes follow the defau
 - The dashboard and deal page in the browser.
 - Whether real Google font files display: outside requests were blocked, so only the request was checked.
 - Updating a live site from an older version. Old content was tested, the update process was not.
+
+## After checklist phases 1 to 4, 2026-12-28 (not released)
+
+The tested pages still match this baseline ([results](REGRESSION-TESTING.md)). Intended differences: `[tsb]` crash fixed; `[tsb id]` of another post type hidden from visitors; layout styles such as `position` in a name, title or bio are dropped; `.columns-*` no longer reaches elements outside the block.

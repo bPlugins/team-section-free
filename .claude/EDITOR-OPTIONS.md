@@ -88,7 +88,7 @@ All five also reset columns to 3/2/1 and both gaps to 30px. Font sizes become on
 | Member Social (if Show Social) | Icon Size | 22px | px, %, em | `socialSize` |
 | Member Social | Icon Margin | 10px / 10px | Two or four sides | `socialIconMargin` |
 
-The Typography control (bpl-tools) offers: font family (with a "Load Google Font" switch), weight or variant, size per device, style, transform, decoration, line height, letter spacing.
+The Typography control (bpl-tools) offers: font family (with a "Load Google Font" switch, replaced by a note while "Load Google Fonts" is off on the dashboard), weight or variant, size per device, style, transform, decoration, line height, letter spacing.
 
 ## On the canvas (`Edit.js`)
 
@@ -176,3 +176,9 @@ Empty means "use the theme's own design". Sliders show the number in the default
 # Block chooser (`tsb/team-section-selector`)
 
 Two buttons, Team Section and Team Builder. A block switched off on the dashboard is not offered.
+
+## Changed with checklist phases 2 to 4, 2026-12-28 (not released)
+
+- Team Builder: the Query and Pagination tabs (Pro cards only) and the "View type" label are gone. Saved attributes stay.
+- All Pro cards inside panels are replaced by one card at the end of the sidebar, shown to administrators.
+- ShortCode posts are not locked any more: other blocks can be added beside the team block.

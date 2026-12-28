@@ -13,6 +13,11 @@
 @import './fonts.scss';
 @import '../../../bpl-tools/Admin/style.scss';
 
+// The Settings page colours an "on" switch red, for deleting data. This one is an ordinary setting.
+.bPlDashboard .tsbGoogleFonts .settingsToggle input:checked + .toggleSlider {
+	background: var(--bpl-dashboard-primary-color);
+}
+
 // Blocks page: group title with an optional link.
 .bPlDashboard .tsbBlocksGroup {
 	+ .tsbBlocksGroup {

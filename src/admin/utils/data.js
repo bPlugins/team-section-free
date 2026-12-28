@@ -6,7 +6,7 @@ import { interactiveTeamProfilesIcon ,orbitTeamIcon,teamCardFlipIcon,teamMembers
 const slug = 'team-section';
 
 export const dashboardInfo = (info) => {
-	const { version, action, nonce, adminUrl, deleteDataOnUninstall, uninstallNonce, googleFonts = false, googleFontsNonce = '' } = info;
+	const { version, action, nonce, startNonce = '', adminUrl, googleFonts = false, googleFontsNonce = '' } = info;
 
 
 
@@ -42,20 +42,18 @@ export const dashboardInfo = (info) => {
 		action,
 		nonce,
 		adminUrl,
-		deleteDataOnUninstall,
-		uninstallNonce,
 		googleFonts,
 		googleFontsNonce,
 		startButton: {
 			label: "Start Now",
-			url: `wp-admin/post-new.php?post_type=page&title=Team Section Block&content=<!-- wp:tsb/team /-->&nonce=${nonce}`,
+			url: `${adminUrl}post-new.php?post_type=page&title=${encodeURIComponent('Team Section Block')}&content=${encodeURIComponent('<!-- wp:tsb/team /-->')}&nonce=${startNonce}`,
 		},
 	};
 }
 
 export const welcomeInfo = (adminUrl = "") => ({
 	// Hero card keyword chips
-	keywords: ["Team Grid", "Shortcode", "11+ Themes","7+ Blocks"],
+	keywords: ["Team Grid", "Shortcode", "43+ Themes", "2 Blocks"],
 	keywordsLabel: "Features",
 
 	// Getting Started tabbed steps
@@ -74,12 +72,12 @@ export const welcomeInfo = (adminUrl = "") => ({
 					{
 						num: 2,
 						title: "Pick a Layout",
-						body: "Choose a team layout or one of the <strong>11+ ready-made themes</strong>.",
+						body: "Choose one of the five Team Section themes, or a theme of the Team Builder block.",
 					},
 					{
 						num: 3,
-						title: "7+ New Built-in Blocks Added",
-						body: "Unlock 7+ new built-in blocks to create engaging and professional layouts with ease.",
+						title: "Try Team Builder",
+						body: "The <strong>Team Builder</strong> block has 43+ ready-made themes, and shows member details in a popup, side panel or drawer.",
 					},
 					{
 						num: 4,
@@ -242,25 +240,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
 	// Pro upsell bullets (free users only)
 	proFeatures: [
-		"Universal Shortcodes – Works with all page builders",
-		"Includes 11+ ready-to-use templates",
-		"Multiple Team Layouts – Modern and creative designs",
-		"Fully Responsive – Looks great on all devices",
-		"Member Styling – Customize photo, name, title, and bio",
-		"Typography & Color Controls – Full text and color customization",
-		"Photo Effects – Size, filter, and hover effects",
-		"Social Icons – Add and style social media links",
-		"Element Visibility – Show or hide any member content",
-		"Hover Effects & Animations – Smooth interactive effects",
-		"Layout Controls – Width, alignment, spacing options",
-		"Theme-Specific Features – Shapes, serials, stats, and more",
-		"Beginner Friendly – No coding required",
-		"7+ New Built-in Blocks – Orbit Team, Interactive Team Profiles, Our Team Cards, Team Card Flip, Team Card Glass Effect, Team Profile, Team Section With Hover Effect",
-		"Team Builder: 21+ Pro Themes – Grid 9–12, Circle 5–6, Horizontal 6–9, Flip 4–6, List 5–7, Grid Slider, Grid Filter Single, Grid Filter with vCard, Grid Panel Slide, Group Filter",
-		"Team Builder: Carousel View – Autoplay, loop, speed, arrows and dots",
-		"Team Builder: Filter View – Group tabs, search, dropdown filters and Ajax filter",
-		"Team Builder: Query Controls – Number of members, order by, include and exclude groups",
-		"Team Builder: Pagination – Numbered pages, Load More button and infinite scroll",
+		"7 more blocks: Orbit Team, Interactive Team Profiles, Our Team Cards, Team Card Flip, Team Card Glass Effect, Team Profile, Team Section With Hover Effect",
+		"Team Section: Themes 5 to 11, with their own settings such as shapes, serials and stats",
+		"Team Builder: 21+ more themes: Grid 9–12, Circle 5–6, Horizontal 6–9, Flip 4–6, List 5–7, Grid Slider, Grid Filter Single, Grid Filter with vCard, Grid Panel Slide, Group Filter",
+		"Team Builder: carousel view with autoplay, loop, speed, arrows and dots",
+		"Team Builder: filter view with group tabs, search, dropdown filters and Ajax filter",
+		"Team Builder: query controls for the number of members, order, and included or excluded groups",
+		"Team Builder: numbered pages, Load More button and infinite scroll",
 	],
 });
 

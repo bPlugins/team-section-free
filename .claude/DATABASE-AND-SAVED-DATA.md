@@ -14,10 +14,12 @@ The plugin creates no tables and writes no post meta or user meta.
 | Option | Written by | Meaning |
 |---|---|---|
 | `tsbBlocks` | Dashboard → Blocks | Folder names of disabled blocks |
-| `tsbDeleteDataOnUninstall` | Dashboard → Settings | Saved, never read |
+| `tsbDeleteDataOnUninstall` | Older versions only | No longer written or read; left in the database |
 | `bptm_settings` | **Nothing in this plugin** (read only) | Team Builder preferences and text overrides, possibly left by the standalone plugin |
 | `fs_lite_accounts`, `team-section-opt_in`, `-info-check`, `-marketing-allowed`, `-redirect` | Freemius Lite, up to 3.0.2 | Opt-in state. The clean-up removes `-redirect` and this plugin's entries in `fs_lite_accounts`; that option and `unique_id` are shared with other bPlugins plugins and must stay |
 | `tsb_cleanup_version` | `TSB_Cleanup` | Which one-time clean-up has run |
+
+`tsb_settings['google_fonts']` (bool, not released yet): "Load Google Fonts". Written once by `TSB_Settings::maybeAddGoogleFonts()`, then only by the dashboard switch. Deleting it makes the next request scan the saved blocks again.
 
 `bptm_settings` keys that are read: `multilingual`, `disable_google_fonts`, `disable_lazy_load`, `lazy_load_class`, `land_phone_link`, `cell_phone_link`, `email_link`, `custom_css`, and 25 text overrides.
 

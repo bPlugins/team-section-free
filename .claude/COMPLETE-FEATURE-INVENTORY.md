@@ -11,7 +11,7 @@ What v3.0.2 actually does, from the source. Options are listed one by one in [ED
 - Per member: card background (colour, gradient, image), border, shadows, photo border, and colours for name, designation, separator, bio and icons.
 - For the whole block: text alignment, padding, photo width, margins, typography for name, designation and bio, icon size and margin.
 - Show or hide designation, separator, bio, social. Links in the same or a new tab.
-- Google Fonts, Font Awesome icons, wide and full alignment.
+- Google Fonts (only while "Load Google Fonts" is on), Font Awesome icons, wide and full alignment.
 - Name, designation and bio accept inline formatting; HTML and links are cleaned before output.
 
 Not in this block: hover effects, animations, a custom CSS field, carousel, filters, pagination.
@@ -64,3 +64,7 @@ Switching a block off on the dashboard also removes it from pages that already u
 ## Patterns and templates
 
 The plugin registers no block patterns, no block styles, no variations and no page templates. The only template is the locked one of the `tsb` post type.
+
+## Changed with checklist phases 2 to 4, 2026-12-28 (not released)
+
+- Shortcodes `[tsb_team]` and `[tsb_team_sidebar]`: new names of `[bp_team]` and `[bp_team_sidebar]`, which still work.

@@ -2,7 +2,6 @@ import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { Button, Modal, SelectControl } from '@wordpress/components';
 
-import AdvertiseCard from '../../../../../../../bpl-tools/ProControls/AdvertiseCard';
 import ThemeThumb from './ThemeThumb';
 import { getThemesByFamily, FAMILY_LABELS } from '../../../utils/editorData';
 import { linkTypeOptions } from '../../../utils/options';
@@ -56,9 +55,6 @@ const ThemeSelect = ( { shown, value, onChange } ) => (
 	</SelectControl>
 );
 
-/** Families whose Pro themes are replaced by the upgrade card in Browse themes and the toolbar picker. */
-const PRO_FAMILIES = [ 'grid', 'circle', 'horizontal', 'flip', 'list', 'legacy' ];
-
 const ThemeGrid = ( { shown, value, onChange } ) => shown.map( ( f ) => (
 	<div className="bptm-ed-themes__family" key={ f.key }>
 		<div className="bptm-ed-themes__family-title">{ familyLabel( f ) }</div>
@@ -87,7 +83,6 @@ const ThemeGrid = ( { shown, value, onChange } ) => shown.map( ( f ) => (
 				);
 			} ) }
 		</div>
-		{ PRO_FAMILIES.includes( f.key ) && <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/> }
 	</div>
 ) );
 

@@ -41,10 +41,9 @@ class Init {
             'has_archive'           => false,
             'hierarchical'          => false,
             'capability_type'       => 'page',
-            'rewrite'               => [ 'slug' => 'team-section' ],
+            'rewrite'               => false,
             'supports'              => [ 'title', 'editor' ],
             'template'              => $template,
-            'template_lock'         => 'all',
         ] );
     }
 
@@ -112,12 +111,12 @@ class Init {
         if ( ! current_user_can( 'edit_pages' ) ) {
             return false;
         }
-        $nonce = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
-        return (bool) wp_verify_nonce( $nonce, 'tsb_admin_nonce' );
+        $nonce = isset( $_GET['nonce'] ) && is_string( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
+        return (bool) wp_verify_nonce( $nonce, 'tsb_start_page' );
     }
 
     function defaultTitle( $title, $post ) {
-        if ( 'page' === $post->post_type && isset( $_GET['title'] ) && $this->isValidStartRequest() ) {
+        if ( 'page' === $post->post_type && isset( $_GET['title'] ) && is_string( $_GET['title'] ) && $this->isValidStartRequest() ) {
             return sanitize_text_field( wp_unslash( $_GET['title'] ) );
         }
         return $title;
@@ -128,10 +127,11 @@ class Init {
      * and our own constant is returned so request input is never echoed into the editor.
      */
     function defaultContent( $content, $post ) {
-        if ( 'page' !== $post->post_type || ! isset( $_GET['content'] ) || ! $this->isValidStartRequest() ) {
+        if ( 'page' !== $post->post_type || ! isset( $_GET['content'] ) || ! is_string( $_GET['content'] ) || ! $this->isValidStartRequest() ) {
             return $content;
         }
         $allowed   = '<!-- wp:tsb/team /-->';
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only compared, never used.
         $requested = trim( wp_unslash( $_GET['content'] ) );
 
         return $requested === $allowed ? $allowed : $content;

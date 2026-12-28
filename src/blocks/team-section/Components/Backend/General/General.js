@@ -1,4 +1,4 @@
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 
 import {
   PanelBody,
@@ -36,7 +36,6 @@ import {
 import { primaryColor } from "../../../../../../../bpl-tools/utils/data";
 
 import { themes, layouts } from "../../../utils/options";
-import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
 
  
 const General = ({
@@ -169,7 +168,6 @@ const General = ({
   } = members[activeIndex] || {};
   return (
     <>
-    <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
       {["default", "theme1", "theme2", "theme3", "theme4"].includes(theme) && (
         <>
           <HelpPanel
@@ -184,7 +182,11 @@ const General = ({
             {null !== activeIndex && (
               <>
                 <h3 className="bplItemTitle">
-                  {__(`Member ${activeIndex + 1}:`, "team-section")}
+                  {sprintf(
+                    /* translators: %d: number of the member. */
+                    __("Member %d:", "team-section"),
+                    activeIndex + 1
+                  )}
                 </h3>
 
                 <Background
@@ -310,8 +312,6 @@ const General = ({
               </Button>
             </div>
 
-    <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
-
           </PanelBody>
 
           <PanelBody
@@ -324,7 +324,7 @@ const General = ({
               <Device />
             </PanelRow>
             <RangeControl
-              value={columns[device]}
+              value={columns?.[device]}
               onChange={(val) => {
                 setAttributes({
                   columns: { ...columns, [device]: val },
@@ -379,8 +379,6 @@ const General = ({
                 isIcon={true}
               />
             </PanelRow>
-    <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
-
 
             <PanelRow>
               <Label className="">{__("Theme:", "team-section")}</Label>
@@ -515,8 +513,6 @@ const General = ({
             title={__("Elements", "team-section")}
             initialOpen={false}
           >
-
-    <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
 
             <ToggleControl
               label={__("Show Title", "team-section")}

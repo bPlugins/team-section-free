@@ -1,0 +1,46 @@
+// The plugin ships one Font Awesome copy (assets/vendor/fontawesome, 6.5.2). Up to 3.0.2 this block used 6.4.2,
+// and some icons were redrawn in between, the default Facebook icon among them. These small fonts hold the old
+// drawings of just those icons, so existing pages keep their look. Every other icon comes from Font Awesome.
+@font-face {
+	font-family: "TSB Team Icons";
+	font-style: normal;
+	font-weight: 900;
+	font-display: block;
+	src: url("./fonts/tsb-team-icons-solid.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "TSB Team Icons";
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+	src: url("./fonts/tsb-team-icons-regular.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "TSB Team Icons Brands";
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+	src: url("./fonts/tsb-team-icons-brands.woff2") format("woff2");
+}
+
+.wp-block-tsb-team {
+	.fa,
+	.fas,
+	.far,
+	.fa-solid,
+	.fa-regular {
+		font-family: "TSB Team Icons", "Font Awesome 6 Free";
+	}
+
+	.fab,
+	.fa-brands {
+		font-family: "TSB Team Icons Brands", "Font Awesome 6 Brands";
+	}
+
+	// In 6.4.2, but not in 6.5.2.
+	.fa-arrow-turn-right::before {
+		content: "\f064";
+	}
+}

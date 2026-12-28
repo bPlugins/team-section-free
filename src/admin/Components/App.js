@@ -7,10 +7,9 @@ import Demos from '../../../../bpl-tools/Admin/Demos';
 // so the Pricing and Feature Comparison pages make no request to api.bplugins.com.
 import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
 import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
-import Settings from '../../../../bpl-tools/Admin/Settings';
 
 import BlocksList from './BlocksList';
-import GoogleFontsSetting from './GoogleFontsSetting';
+import Settings from './Settings';
 import Layout from './Layout';
 import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
 import product from '../utils/product-21587.json';
@@ -41,9 +40,7 @@ const App = (props) => {
 
 				{<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />}
 
-				<Route path='settings' element={<Settings {...props} ajaxAction='tsbSaveUninstallOption'>
-					<GoogleFontsSetting enabled={googleFonts} onChange={setGoogleFonts} nonce={props.googleFontsNonce} />
-				</Settings>} />
+				<Route path='settings' element={<Settings googleFonts={googleFonts} setGoogleFonts={setGoogleFonts} googleFontsNonce={props.googleFontsNonce} />} />
 
 				<Route path='*' element={<Navigate to='/welcome' replace />} />
 			</Route>

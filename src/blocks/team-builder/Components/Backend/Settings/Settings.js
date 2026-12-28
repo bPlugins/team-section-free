@@ -3,10 +3,9 @@
 	import { TabPanel, ToolbarGroup, ToolbarButton, Dropdown } from '@wordpress/components';
 
 	import Layout from './Tabs/Layout';
-	import Query from './Tabs/Query';
-	import Pagination from './Tabs/Pagination';
 	import Style from './Tabs/Style';
 	import ThemePicker from '../Controls/ThemePicker';
+	import ProCard from '../../../../../components/ProCard';
 	import { getTheme } from '../../../utils/editorData';
 	import { themeChange } from '../../../utils/logic';
     import { BBlocksAds } from "../../../../../../../bpl-tools/Components";
@@ -19,8 +18,6 @@
 
 		const tabs = [
 			{ name: 'layout', title: __( 'General', 'team-section' ) },
-			{ name: 'query', title: __( 'Query', 'team-section' ) },
-			{ name: 'pagination', title: __( 'Pagination', 'team-section' ) },
 			{ name: 'style', title: __( 'Style', 'team-section' ) },
 		];
 
@@ -36,12 +33,12 @@
 						{ ( tab ) => (
 							<div className={ `bptm-ed-tab bPlTabPanel bptm-ed-tab--${ tab.name }` }>
 								{ 'layout' === tab.name && <Layout { ...props } /> }
-								{ 'query' === tab.name && <Query { ...props } /> }
-								{ 'pagination' === tab.name && <Pagination { ...props } /> }
 								{ 'style' === tab.name && <Style { ...props } /> }
 							</div>
 						) }
 					</TabPanel>
+
+					<ProCard text={ __( 'More themes, carousel and filter views, member queries and pagination.', 'team-section' ) } />
 				</InspectorControls>
 
 				<BlockControls group="block">

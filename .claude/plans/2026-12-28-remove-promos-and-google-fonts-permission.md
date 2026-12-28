@@ -1,6 +1,6 @@
 # Plan: remove Freemius, Our Plugins, promo banner and Black Friday; add a Google Fonts permission
 
-Written 2026-12-28 for whoever implements it. **Status: part A done on 2026-12-28 (not committed); part B not started.** What was tested is in [REGRESSION-TESTING.md](../REGRESSION-TESTING.md).
+Written 2026-12-28 for whoever implements it. **Status: parts A and B done on 2026-12-28 (on `development`, not released).** What was tested is in [REGRESSION-TESTING.md](../REGRESSION-TESTING.md).
 
 Studied for this plan: `chart-block` 1.2.3, `click-to-copy` 2.0.8, `pricing-table-free` 2.1.8. Their code was read, not run.
 

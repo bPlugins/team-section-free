@@ -97,32 +97,6 @@
       .team-builder {
         background: linear-gradient(135deg, #4527a4, #7e57c2);
       }
-      
-
-      // --- Pro locked state ---
-      .pro-locked {
-        opacity: 0.6;
-        cursor: not-allowed;
-
-        &:hover {
-          transform: none;
-          opacity: 0.6;
-        }
-      }
-
-      .pro-badge {
-        position: absolute;
-        top: 6px;
-        right: 6px;
-        background: #ff9800;
-        color: #fff;
-        font-size: 0.65rem;
-        font-weight: 700;
-        padding: 2px 6px;
-        border-radius: 4px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
     }
   }
 

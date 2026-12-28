@@ -25,7 +25,7 @@ So the visible result depends on the **current** JavaScript, CSS and attribute d
 
 ## Build
 
-`npm run build` compiles `src/` to `build/`, which is committed and shipped. `src/` imports from `../bpl-tools`, a separate shared repository that must sit beside the plugin folder. See [DEPENDENCIES-AND-LIBRARIES.md](DEPENDENCIES-AND-LIBRARIES.md), including the Google Fonts risk when rebuilding.
+`npm run build` compiles `src/` to `build/`, which is committed and shipped. `src/` imports from `../bpl-tools`, a separate shared repository that must sit beside the plugin folder. See [DEPENDENCIES-AND-LIBRARIES.md](DEPENDENCIES-AND-LIBRARIES.md), including how Google Fonts depend on a call in `src/`.
 
 ## Branches
 

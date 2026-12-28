@@ -26,7 +26,7 @@ A user who moves from Pro to free and back keeps their data only while the free 
 
 ## Pro promotion in the free plugin
 
-- `AdvertiseCard` in sidebar panels, `BBlocksAds` at the top of the sidebar, both from bpl-tools.
+- One `ProCard` (`src/components/ProCard.js`) at the end of each block's sidebar, administrators only, `BBlocksAds` at the top of the sidebar, both from bpl-tools.
 - Dashboard: Pricing, Feature comparison, and seven Pro blocks on the Blocks page: Orbit Team, Interactive Team Profiles, Our Team Cards, Team Card Flip, Team Card Glass Effect, Team Profile, Team Section With Hover Effect.
 
 ## Standalone Team Builder plugin

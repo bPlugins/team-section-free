@@ -337,8 +337,7 @@ class Block {
 	 */
 	public static function fonts() {
 		$system = array( 'Arial', 'Tahoma', 'Verdana', 'Helvetica', 'Times New Roman', 'Trebuchet MS', 'Georgia' );
-		$raw    = file_exists( __DIR__ . '/data/google-fonts.php' ) ? (string) require __DIR__ . '/data/google-fonts.php' : '';
-		$google = array_values( array_filter( array_map( 'trim', explode( "\n", $raw ) ) ) );
+		$google = file_exists( __DIR__ . '/data/google-fonts.php' ) ? (array) require __DIR__ . '/data/google-fonts.php' : array();
 		return (array) apply_filters( 'bptm_fonts', array_merge( $system, $google ) );
 	}
 
@@ -379,8 +378,12 @@ class Block {
 	 * Register Font Awesome.
 	 */
 	public static function register_assets() {
+		// The same file and handle as the Team Section block (includes/rootPlugin/Enqueue.php).
+		if ( ! wp_style_is( 'tsb-font-awesome', 'registered' ) ) {
+			wp_register_style( 'tsb-font-awesome', TSB_DIR_URL . 'assets/vendor/fontawesome/css/all.min.css', array(), self::FA_VERSION );
+		}
 		if ( ! wp_style_is( self::FA_HANDLE, 'registered' ) ) {
-			wp_register_style( self::FA_HANDLE, TSB_DIR_URL . 'assets/vendor/fontawesome/css/all.min.css', array(), self::FA_VERSION );
+			wp_register_style( self::FA_HANDLE, false, array( 'tsb-font-awesome' ), self::FA_VERSION );
 		}
 	}
 

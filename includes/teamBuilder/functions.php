@@ -11,6 +11,9 @@
  * @package TSB\TeamBuilder
  */
 
+// In a namespace, because the standalone Team Builder plugin declares global functions with the same names.
+namespace TSB\TeamBuilder;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

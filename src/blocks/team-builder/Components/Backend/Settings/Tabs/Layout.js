@@ -16,7 +16,6 @@ import {
 	linkTypeOptions, linkTargetOptions, popupStyleOptions, popupColumnOptions,
 	panelStyleOptions, panelPositionOptions, drawerStyleOptions, imageFilterOptions,
 } from '../../../../utils/options';
-import AdvertiseCard from '../../../../../../../../bpl-tools/ProControls/AdvertiseCard';
 
 const optLabel = ( opts, v ) => ( opts.find( ( o ) => o.value === v ) || {} ).label || v;
 
@@ -83,13 +82,6 @@ const Layout = ( { attributes, setAttributes } ) => {
 			
 
 			<PanelBody title={ __( 'View & Columns', 'team-section' ) } initialOpen={ false }>
-				<label>
-					{ __( 'View type', 'team-section' ) }
-					
-				</label>
-				
-			<AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
-
 				{ 'table' === theme.layout || 'list' === theme.layout ? (
 					<Notice>{ __( 'Table and list themes use one row per member; columns do not apply.', 'team-section' ) }</Notice>
 				) : (

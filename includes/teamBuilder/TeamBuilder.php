@@ -6,7 +6,7 @@
  * PHP only prints the mount wrapper, the window.bptmData bridge, Font Awesome and the shortcodes.
  *
  * The standalone "Team Builder – Grid, List, Carousel & Popup" plugin ships the same block,
- * PHP API (bptm_* functions) and asset handles, so this copy stays off while that plugin is active.
+ * asset handles and window.bptmData, so this copy stays off while that plugin is active.
  *
  * @package TSB\TeamBuilder
  */

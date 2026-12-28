@@ -52,6 +52,10 @@ REG_NOPRO=1 node lifecycle.mjs /tmp/after out/life
 
 Also run: `npx eslint src`, `php -l` on changed files, `npm run build`, and, on `development` or `test`, `node .github/scripts/check-block-contract.js` and `check-integrity.js`.
 
+`security.mjs` has three modes: `html <plugin> <out> [php]` saves the server output of every test page, `diff <a> <b>` compares two of those, `attack <plugin> <out> [php]` runs the misuse checks.
+
+`REG_PHP=attack.php REG_THEN=hardening.mjs node capture.mjs <plugin> <out> <port> '^team-default$'` runs the hardening checks; `REG_ONLY=<pattern>` picks steps. `REG_WP=6.5 REG_PHPVER=7.4` runs any capture on the oldest supported versions.
+
 ## Test pages (`regression/fixtures/seed.php`)
 
 | Pages | Covers |
@@ -69,6 +73,89 @@ Add a page for every new option. Do not change existing pages: older results wou
 # Results
 
 Newest first. Never edit an older entry.
+
+## 2026-12-28: full old-user test repeated on the final uncommitted code of checklist phases 1 to 4
+
+No code change. Compared with released 3.0.2, WordPress 7.2, PHP 8.3 unless stated.
+
+| Check | Result |
+|---|---|
+| All Team Section, shortcode, Team Builder and `edge-*` pages, 3 widths | 255/258 identical. `edge-markup` x3: only `rel="noopener noreferrer"`, same picture |
+| New: 3.0.2 HTML from a page cache with the new files (14 pages at 1440px, 13 at 390px) | 26/27 without a visible pixel change. `edge-icons-redrawn` at 1440px: same drawings, small differences at the edges of 30 icons; its 390px run is missing |
+| New: open nine old blocks, change one name, save, reload | 9/9. Only that name changed |
+| `interact.mjs`, `hardening.mjs`, `fonts.mjs` | 44/44, 47/47, 29/29 |
+| `dashboard.mjs` | Pass |
+| `security.mjs attack`, `fonts-scan.mjs`, `lifecycle.mjs`, PHP 8.3 and 7.4 | 64/64, 34/34, no errors, each |
+
+The first cached-page run reported differences: photos had not loaded yet and the theme's button varied by one colour step. The repeat waits for the photos and compares 3.0.2 with itself first (0 differences). Those two scripts were temporary and are not in the repository. The scratch folder with older captures was deleted from drive C: during the run; tools were installed again on D:.
+
+## 2026-12-28: checklist phases 2 to 4 (not released)
+
+Compared with released 3.0.2, WordPress 7.2 and PHP 8.3 unless stated.
+
+| Check | Result |
+|---|---|
+| Team Section and shortcode pages, 3 widths | 60/60 identical |
+| Team Builder pages, 3 widths | 144/144 identical (`builder-flip-3-900` differed once by 0.86 % on an overloaded computer; 9/9 identical when captured alone) |
+| `edge-*` pages, 3 widths | 48/51 identical. `edge-markup` ×3: only `rel="noopener noreferrer"` on new-tab links, from the earlier bpl-tools rebuild |
+| Icons that Font Awesome redrew (`edge-icons-redrawn`) | 3/3 identical |
+| Server HTML, PHP 8.3 and 7.4 | Same, except the password form address (intended) and the new page |
+| WordPress 6.5 with PHP 7.4, 12 pages, 3 widths | 35/36 at first. `team-v1-1440` was 1px lower; 3.0.2 itself gives 501 or 500px there. Two repeats of both versions: identical |
+| `security.mjs attack`, PHP 8.3 and 7.4 | 64/64 each |
+| `hardening.mjs` (harmful data, Widgets, Customizer, ShortCode editor, standalone Team Builder stand-in) | 47/47. Harmful data and password steps on 3.0.2: 16/33, so the test does find the faults |
+| `interact.mjs` | All checks passed over two runs. In the first the browser could not take the last screenshot (three tests at once); that page passed 4/4 when repeated |
+| `fonts.mjs`, `fonts-scan.mjs` (8.3 and 7.4) | 29/29, 34/34 each |
+| `dashboard.mjs`, WordPress 7.2 and 6.5 | Pass. Two earlier runs failed on "saves and restores": the script left the page before the save had finished. It now waits for the answer |
+| `lifecycle.mjs`, PHP 8.3 and 7.4 | No errors, content kept |
+| ESLint, `php -l`, CI guards, no `.map` | Pass (6 old ESLint warnings) |
+
+The full Team Section and Team Builder captures were made before the last edit (the password form in `ShortCode.php`); shortcode and `edge-*` pages were repeated after it.
+
+Not tested: real Pro, multisite, live update from WordPress.org, real page builders, building from a clean clone.
+
+Note: when drive C: is full, WordPress Playground fails with "No space left on device". Set `TEMP` and `TMP` to a folder on another drive.
+
+## 2026-12-28: checklist phase 1, PHP security (not released)
+
+Compared with released 3.0.2, WordPress 7.2.
+
+| Test | Result |
+|---|---|
+| 68 pages at 1440, 900 and 390px | 204/204 identical |
+| New `edge-*` pages, 17 at three widths | 48/51 identical; `edge-markup` differs in HTML only |
+| Server HTML, font list, editor data (87 items), PHP 8.3 and 7.4 | 0 different |
+| `security.mjs attack`, PHP 8.3 and 7.4 | 64/64 each |
+| `interact.mjs` | 44/44 |
+| `fonts.mjs`, `fonts-scan.mjs` (8.3 and 7.4) | 29/29, 34/34 each |
+| `dashboard.mjs`, "Start Now" opens a page with a valid block | pass |
+| `lifecycle.mjs`, PHP 8.3 and 7.4, without Pro steps | pass |
+| CI guards, ESLint | pass, 0 errors |
+
+- `edge-markup`: links with `target="_blank"` now get `rel="noopener noreferrer"`. The build from before phase 1 gives the same HTML, so this comes from the earlier rebuild with bpl-tools 3.1.2.
+- First runs that were not clean: the attack test was 63/64, because WordPress itself prints `align` plus any saved value as a class. The check now tests only that the plugin adds nothing. The HTML comparison showed one difference in the editor data, because the test site had chosen its Google Fonts setting before the pages existed; the test now deletes that setting first.
+- 3.0.2 fails the attack test with "Maximum call stack size exceeded".
+- Not tested: real Pro, multisite, live update, page builders, WordPress 6.5.
+
+## 2026-12-28: "Load Google Fonts" setting, full rebuild with bpl-tools 3.1.2
+
+WordPress 7.2, PHP 8.3.37, theme Ipsum 1.0. The fixture site stands for an updated site: blocks saved, no font setting yet.
+
+| Check | Result |
+|---|---|
+| 3.0.2 against this build, 68 pages × 1440, 900, 390px, outside requests included | **204 identical, 0 different** |
+| First value of the setting, 34 cases of saved content (`fonts-scan.mjs`), PHP 7.4 and 8.3 | Passed; no post changed; 300 pages took 0.55 s, once |
+| On, off, on again: pages, editor, saving, permissions, cached pages (`fonts.mjs`) | 29 of 29 |
+| New site, setting off (18 captures) | Same as 3.0.2 except no request to Google |
+| Team Builder switched off on the dashboard (6 captures) | No error |
+| Popup, panel, drawer, editor (`interact.mjs`) | 44 of 44 |
+| Dashboard, 6 tabs × 3 widths (`dashboard.mjs`), lifecycle on PHP 7.4 and 8.3 | Passed |
+| ESLint `src`, CI guards | 0 errors, 7 existing warnings; passed |
+
+The 204 captures ran before a last change of the switch colour. Only the three `admin-dashboard` files differ between the two builds.
+
+Earlier runs of `fonts.mjs` failed because of the test itself (wrong selector, WordPress's "already being edited" dialog). `dashboard.mjs` pressed the first switch on Settings, which is now Google Fonts; it now presses the delete-data switch again.
+
+Not tested: real Google font files (requests are blocked in the tests), a real cache plugin, multisite, a live update, the real Pro, very large sites. Not covered by the scan: blocks in theme files or in page-builder data; there an administrator must turn the setting on.
 
 ## 2026-12-28: new Blocks page (not released)
 

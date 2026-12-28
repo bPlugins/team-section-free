@@ -2,7 +2,8 @@
 
 	import './style.scss';
 	import Style from './Components/Common/Style';
-	import { sanitizeURL, sanitizeHTML } from "../../../../bpl-tools/utils/common"
+	import { sanitizeURL } from "../../../../bpl-tools/utils/common"
+	import { sanitizeClass, sanitizeText } from './utils/sanitize';
 	import { applyGoogleFonts } from '../../utils/googleFonts';
 
 	document.addEventListener('DOMContentLoaded', () => {
@@ -10,7 +11,17 @@
 
 		const teamEls = document.querySelectorAll('.wp-block-tsb-team');
 		teamEls.forEach(teamEl => {
-			const attributes = JSON.parse(teamEl.dataset.attributes);
+			let attributes;
+			try {
+				attributes = JSON.parse(teamEl.dataset.attributes);
+			} catch (e) {
+				// One block with broken data must not stop the others on the page.
+				return;
+			}
+
+			if (!attributes || 'object' !== typeof attributes) {
+				return;
+			}
 			
 
 			const { members = [], columns, layout, isLinkNewTab, isTitle, isSep, isBio, isSocial, theme } = attributes;
@@ -31,10 +42,10 @@
 								{photo?.url && <img className='memberPhoto' src={photo.url} alt={photo?.alt} />}
 
 								<div className='memberDetails'>
-									{name && <h4 className='memberName' dangerouslySetInnerHTML={{ __html: sanitizeHTML(name) }} />}
-									{isTitle && title && <p className='memberTitle' dangerouslySetInnerHTML={{ __html: sanitizeHTML(title) }} />}
+									{name && <h4 className='memberName' dangerouslySetInnerHTML={{ __html: sanitizeText(name) }} />}
+									{isTitle && title && <p className='memberTitle' dangerouslySetInnerHTML={{ __html: sanitizeText(title) }} />}
 									{isSep && <span className='memberSeparator' />}
-									{isBio && bio && <p className='memberBio' dangerouslySetInnerHTML={{ __html: sanitizeHTML(bio) }} />}
+									{isBio && bio && <p className='memberBio' dangerouslySetInnerHTML={{ __html: sanitizeText(bio) }} />}
 
 									{isSocial && <ul className='memberSocial'>
 										{social?.map((socialItem, socialIndex) => {
@@ -43,7 +54,7 @@
 
 											return <li key={socialIndex} className={`icon icon-${index}-${socialIndex}`}>
 												<a href={safeUrl} target={isLinkNewTab ? '_blank' : '_self'} rel="noreferrer">
-													<i className={icon?.class} />
+													<i className={sanitizeClass(icon?.class)} />
 												</a>
 											</li>;
 										})}

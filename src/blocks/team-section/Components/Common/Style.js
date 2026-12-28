@@ -1,4 +1,5 @@
 import { escapeHTML } from "../../../../../../bpl-tools/utils/common";
+import { cssValue } from "../../utils/sanitize";
 import {
 	getBackgroundCSS,
 	getBorderCSS,
@@ -30,7 +31,7 @@ const Style = ({ attributes, id }) => {
 		socialIconMargin,
 	} = attributes;
 
-	const mainSl = `#${id}`;
+	const mainSl = `#${CSS.escape(id)}`;
 	const membersSl = `${mainSl} .tsbTeamMembers`;
 	const gMemberSl = `${membersSl} .tsbMember`;
 	const gMemberDetailsSl = `${gMemberSl} .memberDetails`;
@@ -48,14 +49,14 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS(`${gMemberDetailsSl} .memberBio`, bioTypo)?.styles}
 
 		${membersSl}{
-			grid-gap: ${rowGap} ${columnGap};
+			grid-gap: ${cssValue(rowGap)} ${cssValue(columnGap)};
 		}
 		${gMemberSl}{
-			text-align: ${textAlign};
+			text-align: ${cssValue(textAlign)};
 			padding: ${getSpaceCSS(padding)};
 		}
 		${gMemberSl} .memberPhoto{
-			width: ${photoWidth};
+			width: ${cssValue(photoWidth)};
 			margin: ${"horizontal" === layout ? "0 20px 0 0" : `${getSpaceCSS(photoMargin)}`};
 		}
 		${gMemberDetailsSl} .memberName{
@@ -76,8 +77,8 @@ const Style = ({ attributes, id }) => {
 		}
 		${gMemberSocialSl} .icon i,
 		${gMemberSocialSl} .memberSocialAdd i{
-			font-size: ${socialSize};
-			width: ${socialSize};
+			font-size: ${cssValue(socialSize)};
+			width: ${cssValue(socialSize)};
 		}
 
 		${members
@@ -108,16 +109,16 @@ const Style = ({ attributes, id }) => {
 					${getBorderCSS(photoBorder)}
 				}
 				${memberDetailsSl} .memberName{
-					color: ${nameColor};
+					color: ${cssValue(nameColor)};
 				}
 				${memberDetailsSl} .memberTitle{
-					color: ${titleColor};
+					color: ${cssValue(titleColor)};
 				}
 				${memberSl} .memberSeparator{
 					${getSeparatorCSS(separator)}
 				}
 				${memberDetailsSl} .memberBio{
-					color: ${bioColor};
+					color: ${cssValue(bioColor)};
 				}
 				${memberSocialSl}{
 					justify-content: ${"center" === textAlign
@@ -131,10 +132,10 @@ const Style = ({ attributes, id }) => {
 					${getColorsCSS(socialIconColors)}
 				}
 				${memberSocialSl} li.isSelected{
-					border: 2px solid ${socialIconColors?.bg};
+					border: 2px solid ${cssValue(socialIconColors?.bg)};
 				}
 				${memberSocialSl} li.memberSocialAdd button i{
-					color: ${socialIconColors?.bg};
+					color: ${cssValue(socialIconColors?.bg)};
 				}
 			`;
 					})

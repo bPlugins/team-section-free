@@ -3,7 +3,7 @@
 	"version": "1.0.0",
 	"description": "Showcase team members in various layouts and designs.",
 	"author": "Wasek Bellah",
-	"license": "ISC",
+	"license": "GPL-3.0-or-later",
 	"main": "build/index.js",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",
@@ -13,16 +13,13 @@
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/team-section.pot --exclude=\"src\" && cp ./languages/team-section.pot ./languages/team-section-en_US.po",
-		"i18n-json": "wp i18n make-json languages/ --no-purge",
-		"i18n-mo": "wp i18n make-mo languages/",
-		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+		"i18n-pot": "wp i18n make-pot . languages/team-section.pot --exclude=\"src\"",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
+		"bundle": "npm run lint && npm run build && npm run i18n-pot && npm run plugin-zip"
 	},
 	"dependencies": {
-		"immer": "^10.1.1",
-		"react-router-dom": "^7.9.5"
+		"immer": "^11.2.26",
+		"react-router-dom": "^7.18.8"
 	},
 	"devDependencies": {
 		"@wordpress/block-editor": "^14.0.0",

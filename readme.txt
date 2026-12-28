@@ -2,12 +2,12 @@
 Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, team, members, team members, team builder
-Requires at least: 6.5+
-Tested up to: 7.1
+Requires at least: 6.5
+Tested up to: 7.2
 Stable tag: 3.0.2
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Showcase your team members in various layouts and designs. 
 
@@ -40,33 +40,16 @@ This block plugin makes the displays fully customizable, so you can create uniqu
 * Typography & Color Controls.
 
 = Pro Features =
-* All Free features.
-* Includes 11+ ready-to-use templates.
-*  Added 1+ new built-in blocks.
-*  Orbit Team – A Unique New Block
-* Fully Responsive – Looks great on all devices.
-* Member Styling – Customize photo, name, title, and bio.
-* Typography & Color Controls – Full text and color customization.
-* Photo Effects – Size, filter, and hover effects.
-* Social Icons – Add and style social media links.
-* Element Visibility – Show or hide any member content.
-* Hover Effects & Animations – Smooth interactive effects.
-* Layout Controls – Width, alignment, spacing options.
-* Theme-Specific Features – Shapes, serials, stats, and more.
-* Beginner Friendly – No coding required.
-* Added 7+ New Blocks.
-* 7+ Premium Blocks – Orbit Team, Interactive Team Profiles, Our Team Cards, Team Card Flip, Team Card Glass Effect, Team Profile, Team Section With Hover Effect.
-* Team Builder: 21+ Premium Themes – Grid 9–12, Circle 5–6, Horizontal 6–9, Flip 4–6, List 5–7, Grid Slider, Grid Filter Single, Grid Filter with vCard, Grid Panel Slide, Group Filter.
+[Team Section Pro](https://bplugins.com/products/team-section/pricing/) is a separate plugin that adds:
+
+* 7 More Blocks – Orbit Team, Interactive Team Profiles, Our Team Cards, Team Card Flip, Team Card Glass Effect, Team Profile, Team Section With Hover Effect.
+* Team Section: Themes 5 to 11, with their own settings such as shapes, serials and stats.
+* Team Builder: 21+ More Themes – Grid 9–12, Circle 5–6, Horizontal 6–9, Flip 4–6, List 5–7, Grid Slider, Grid Filter Single, Grid Filter with vCard, Grid Panel Slide, Group Filter.
 * Team Builder: Carousel / Slider View – Autoplay, loop, speed, arrows and dots.
 * Team Builder: Filter View – Group tabs, search, dropdown filters and Ajax filter.
 * Team Builder: Query Controls – Number of members, order by, include and exclude groups.
 * Team Builder: Pagination – Numbered pages, Load More button and infinite scroll.
 * Team Builder: Carousel, Filter & Pagination Style Controls.
-
-
-
-
-
 
 = How to use =
 – First, install the Team Section plugin
@@ -153,9 +136,35 @@ Used only when "Load Google Fonts" is on (Team Section > Help And Demo > Setting
 A purchase button on the plugin's Pricing or Feature Comparison page opens the Freemius checkout (checkout.freemius.com) in a new tab to buy Team Section Pro. Your browser then sends its usual connection data, the product and plan you chose, and what you enter in the checkout form. Nothing is sent before that click.
 [Terms](https://freemius.com/terms/), [Privacy](https://freemius.com/privacy/)
 
+= YouTube =
+The Welcome page of the plugin links to a video on youtube.com. It opens in your browser when you click it. Nothing is sent before that click.
+[Terms](https://www.youtube.com/t/terms), [Privacy](https://policies.google.com/privacy)
+
 = bPlugins Websites =
 Demo, documentation, support and pricing links open pages on bblockswp.com and bplugins.com in your browser when clicked.
 [Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/)
+
+== Source Code and Build ==
+
+The files in the `build` folder are compiled from source code that is not included in the plugin zip. The source is public:
+
+* Plugin: https://github.com/bPlugins/team-section-free
+* bpl-tools, the shared bPlugins library: https://github.com/bPlugins/bpl-tools/tree/v3.1.2
+
+To build:
+
+1. Place both repositories side by side in the same parent folder and name the second one `bpl-tools`.
+2. In `bpl-tools`: `npm install --legacy-peer-deps`
+3. In the plugin folder: `npm ci && npm run build`
+
+Bundled libraries, fonts and icons:
+
+* bpl-tools 3.1.2, GPL-2.0-or-later
+* Immer 11.2.26, MIT: https://github.com/immerjs/immer
+* React Router 7.18.8, MIT: https://github.com/remix-run/react-router
+* Font Awesome Free 6.5.2, icons CC BY 4.0, fonts SIL OFL 1.1, code MIT: https://fontawesome.com (licence text in `assets/vendor/fontawesome`)
+* TSB Team Icons, a small subset of Font Awesome Free 6.4.2 under another name, SIL OFL 1.1 (licence text in `build/fonts`)
+* Lato and Roboto (dashboard only), SIL Open Font License 1.1 (licence texts in `build/fonts`)
 
 == Screenshots ==
 
@@ -166,20 +175,20 @@ Demo, documentation, support and pricing links open pages on bblockswp.com and b
 4. Team Section - Theme 3
 5. Team Section - Theme 4
 6. Team Section - Horizontal Layout & Theme 4
-7. Team Section - Theme 5
-8. Team Section - Theme 6
-9. Team Section - Theme 7
-10. Team Section - Theme 8
-11. Team Section - Theme 9
-12. Team Section - Theme 10
-13. Team Section - Theme 11
-14. Orbit Team 
-15. Interactive Team Profiles
-16. Our Team Cards
-17. Team Profile 
-18. Team Card Flip
-19. Team Card Glass Effects
-20. Team Section With Hover Effect
+7. Team Section - Theme 5 (Pro)
+8. Team Section - Theme 6 (Pro)
+9. Team Section - Theme 7 (Pro)
+10. Team Section - Theme 8 (Pro)
+11. Team Section - Theme 9 (Pro)
+12. Team Section - Theme 10 (Pro)
+13. Team Section - Theme 11 (Pro)
+14. Orbit Team (Pro)
+15. Interactive Team Profiles (Pro)
+16. Our Team Cards (Pro)
+17. Team Profile (Pro)
+18. Team Card Flip (Pro)
+19. Team Card Glass Effects (Pro)
+20. Team Section With Hover Effect (Pro)
 
 
 
@@ -251,10 +260,3 @@ Demo, documentation, support and pricing links open pages on bblockswp.com and b
 
 = 1.0.0 =
 * Initial Release.
-
-
-== Upgrade Notice ==
-
-= 1.1.0 =
-* Universal Shortcodes – Works with Gutenberg and all page builders.
-* Added 11+ ready-to-use templates. 

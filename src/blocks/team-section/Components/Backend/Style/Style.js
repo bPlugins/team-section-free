@@ -20,7 +20,6 @@ import {
 } from "../../../../../../../bpl-tools/utils/options";
 
 import { aligns } from "../../../utils/options";
-import AdvertiseCard from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
 
 
 const Style = ({
@@ -53,8 +52,6 @@ const Style = ({
 
   return (
     <>
-        <AdvertiseCard planLink="/wp-admin/edit.php?post_type=tsb&page=team-section-dashboard#/pricing"/>
-
       {["default", "theme1", "theme2", "theme3", "theme4"].includes(theme) && (
         <>
           <PanelBody

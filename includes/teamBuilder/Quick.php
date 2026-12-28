@@ -204,7 +204,7 @@ class Quick {
 		if ( ! self::is_builder_preview() ) {
 			return '';
 		}
-		return '<script>(function(s){var r=s&&s.parentNode;function go(){if(window.BPTM&&window.BPTM.init){window.BPTM.init(r||document);return true;}return false;}if(!go()){var n=0,t=setInterval(function(){if(go()||++n>40){clearInterval(t);}},250);}})(document.currentScript);</script>';
+		return wp_get_inline_script_tag( '(function(s){var r=s&&s.parentNode;function go(){if(window.BPTM&&window.BPTM.init){window.BPTM.init(r||document);return true;}return false;}if(!go()){var n=0,t=setInterval(function(){if(go()||++n>40){clearInterval(t);}},250);}})(document.currentScript);' );
 	}
 
 	/**
@@ -224,5 +224,8 @@ class Quick {
 	}
 }
 
+add_shortcode( 'tsb_team', array( __NAMESPACE__ . '\\Quick', 'shortcode' ) );
+add_shortcode( 'tsb_team_sidebar', array( __NAMESPACE__ . '\\Quick', 'sidebar_shortcode' ) );
+// Names up to 3.0.2. They are in saved content, so they keep working.
 add_shortcode( 'bp_team', array( __NAMESPACE__ . '\\Quick', 'shortcode' ) );
 add_shortcode( 'bp_team_sidebar', array( __NAMESPACE__ . '\\Quick', 'sidebar_shortcode' ) );

@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array(), 'version' => 'cef422f0383a1c7820bb');
+<?php if ( ! defined( 'ABSPATH' ) ) { exit; } return array('dependencies' => array('wp-i18n'), 'version' => '1c8f2f0532e1c909054f');

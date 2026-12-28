@@ -24,11 +24,12 @@ fs.writeFileSync(path.join(out, 'blueprint.json'), JSON.stringify({
 		// The fixtures stand for a site that is being updated: it has blocks but no font setting yet, so the next request
 		// chooses it. REG_FONTS=new keeps what activation chose on the still empty site (off).
 		...('new' === process.env.REG_FONTS ? [] : [{ step: 'runPHP', code: "<?php require '/wordpress/wp-load.php'; delete_option('tsb_settings');" }]),
+		...(process.env.REG_PHP ? [{ step: 'runPHP', code: `<?php require '/fixtures/${process.env.REG_PHP}';` }] : []),
 	],
 }));
 const cli = path.join(path.dirname(require.resolve('@wp-playground/cli/package.json')), 'wp-playground.js');
 const log = fs.openSync(path.join(out, 'server.log'), 'w');
-const server = spawn(process.execPath, [cli, 'server', '--port', port, '--workers', '2', '--login', '--wp', process.env.REG_WP || 'latest',
+const server = spawn(process.execPath, [cli, 'server', '--port', port, '--workers', '2', '--login', '--wp', process.env.REG_WP || 'latest', '--php', process.env.REG_PHPVER || '8.3',
 	'--mount-dir', path.resolve(pluginDir), '/wordpress/wp-content/plugins/team-section',
 	'--mount-dir', path.join(here, 'fixtures'), '/fixtures', '--mount-dir', out, '/out',
 	'--blueprint', path.join(out, 'blueprint.json')], { stdio: ['ignore', log, log] });

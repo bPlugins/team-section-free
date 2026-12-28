@@ -195,7 +195,7 @@ class TSB_Settings {
 	 */
 	private function builderShowsGoogleFont( $attrs ) {
 		// This older preference already keeps the block from loading Google Fonts.
-		if ( function_exists( 'bptm_is_on' ) && bptm_is_on( bptm_get_option( 'disable_google_fonts', false ) ) ) {
+		if ( function_exists( '\TSB\TeamBuilder\bptm_is_on' ) && \TSB\TeamBuilder\bptm_is_on( \TSB\TeamBuilder\bptm_get_option( 'disable_google_fonts', false ) ) ) {
 			return false;
 		}
 
