@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+/**
+ * Old-user protection: the blocks save only non-default attributes, so renaming/removing
+ * an attribute, changing its type, or changing a default silently changes every existing
+ * block on users' sites.
+ *
+ * Fails when, compared with .github/baseline/block-contract.json:
+ *  - a block was removed, or its name / apiVersion / supports changed
+ *  - an existing attribute was removed, its type changed, or its default changed
+ * Adding NEW attributes is allowed.
+ *
+ * Checks both src/blocks/<block>/block.json and build/blocks/<block>/block.json.
+ */
+const fs = require('fs');
+const path = require('path');
+const { isDeepStrictEqual } = require('util');
+
+const root = path.resolve(__dirname, '..', '..');
+const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
+
+const { blocks } = read('.github/baseline/block-contract.json');
+const errors = [];
+let locked = 0;
+
+for (const [folder, baseline] of Object.entries(blocks)) {
+	locked += Object.keys(baseline.attributes).length;
+
+	for (const file of [`src/blocks/${folder}/block.json`, `build/blocks/${folder}/block.json`]) {
+		if (!fs.existsSync(path.join(root, file))) {
+			errors.push(`${file}: missing`);
+			continue;
+		}
+		const cur = read(file);
+
+		for (const key of ['name', 'apiVersion', 'supports']) {
+			if (!isDeepStrictEqual(cur[key], baseline[key])) {
+				errors.push(`${file}: "${key}" changed (was ${JSON.stringify(baseline[key])}, now ${JSON.stringify(cur[key])})`);
+			}
+		}
+
+		for (const [attr, def] of Object.entries(baseline.attributes)) {
+			const now = cur.attributes?.[attr];
+			if (!now) {
+				errors.push(`${file}: attribute "${attr}" was removed or renamed`);
+				continue;
+			}
+			if (!isDeepStrictEqual(now.type, def.type)) {
+				errors.push(`${file}: attribute "${attr}" type changed (${def.type} -> ${now.type})`);
+			}
+			if (!isDeepStrictEqual(now.default, def.default)) {
+				errors.push(`${file}: attribute "${attr}" default changed`);
+			}
+		}
+
+		const added = Object.keys(cur.attributes || {}).filter((a) => !(a in baseline.attributes));
+		if (added.length) {
+			console.log(`${file}: new attributes (allowed): ${added.join(', ')}`);
+		}
+	}
+}
+
+if (errors.length) {
+	console.error('Block contract check FAILED. Existing users\' saved blocks would change:\n');
+	errors.forEach((e) => console.error(`  ✖ ${e}`));
+	console.error('\nIf this change is explicitly authorized by the owner, update .github/baseline/block-contract.json in the same commit.');
+	process.exit(1);
+}
+
+console.log(`Block contract OK: ${locked} locked attributes in ${Object.keys(blocks).length} blocks unchanged in src/ and build/.`);

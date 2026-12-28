@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main, test, development]
+  pull_request:
+    branches: [main, test, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  old-user-guard:
+    name: Old-user guard (block contract + integrity)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Block attributes and defaults unchanged
+        run: node .github/scripts/check-block-contract.js
+      - name: src and build in step, build files present, versions equal
+        run: node .github/scripts/check-integrity.js
+
+  php-lint:
+    name: PHP lint (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - run: bash .github/scripts/stage-dist.sh "$RUNNER_TEMP/dist"
+      - run: find "$RUNNER_TEMP/dist" -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  build:
+    name: ESLint and clean build
+    runs-on: ubuntu-latest
+    steps:
+      # src/ imports ../bpl-tools, so both are checked out side by side.
+      - uses: actions/checkout@v5
+        with:
+          path: team-section
+      - uses: actions/checkout@v5
+        with:
+          repository: bPlugins/bpl-tools
+          ref: v3.1.2 # Keep equal to the bpl-tools version used for the release build.
+          path: bpl-tools
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: team-section/package-lock.json
+      - working-directory: team-section
+        run: npm ci --ignore-scripts --legacy-peer-deps
+      # bpl-tools resolves its own packages (immer, @dnd-kit, react-ace, ...) from its own folder.
+      - working-directory: bpl-tools
+        run: npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+      - working-directory: team-section
+        run: npx eslint src
+      - name: Build into a temporary folder
+        working-directory: team-section
+        run: npx wp-scripts build --webpack-copy-php --output-path="$RUNNER_TEMP/fresh"
+      # Report only: the committed build/ was not made from a tagged bpl-tools version.
+      - name: Compare committed build/ with the clean build (report only)
+        working-directory: team-section
+        continue-on-error: true
+        run: diff -rq --strip-trailing-cr build "$RUNNER_TEMP/fresh"
+
+  phpcs:
+    name: PHPCS (report only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer
+      - name: Install PHPCS and standards
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --quiet \
+            squizlabs/php_codesniffer:"^3.10" wp-coding-standards/wpcs:"^3.1" \
+            phpcompatibility/phpcompatibility-wp:"^2.1" dealerdirect/phpcodesniffer-composer-installer:"^1.0"
+      - run: |
+          "$(composer global config bin-dir --absolute --quiet)/phpcs" --standard=.github/phpcs.xml.dist \
+            index.php includes src/blocks

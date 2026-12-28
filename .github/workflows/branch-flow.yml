@@ -1,0 +1,31 @@
+name: Branch flow
+
+# Changes move one way: development -> test -> main.
+
+on:
+  pull_request:
+    branches: [main, test]
+
+permissions:
+  contents: read
+
+jobs:
+  branch-flow:
+    name: development -> test -> main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull request comes from the previous branch
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          case "$BASE" in
+            test) want=development ;;
+            main) want=test ;;
+          esac
+          if [ "$HEAD" != "$want" ] || [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::Pull requests into '$BASE' must come from '$want', not '$HEAD_REPO:$HEAD'."
+            exit 1
+          fi
+          echo "OK: $HEAD -> $BASE"
