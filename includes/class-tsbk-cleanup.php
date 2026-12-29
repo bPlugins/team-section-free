@@ -14,9 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  * `fs_lite_accounts` is shared by every bPlugins plugin that uses the same SDK: only the `team-section` entries
  * go. The shared `users` section and option `unique_id`, all content and all plugin settings are never touched.
  */
-class TSB_Cleanup {
+class TSBK_Cleanup {
 	// Records which cleanup ran. Raise VERSION to run a new cleanup once more.
-	const OPTION  = 'tsb_cleanup_version';
+	const OPTION  = 'tsbk_cleanup_version';
 	const VERSION = 1;
 
 	// Key of this plugin in fs_lite_accounts.
@@ -70,4 +70,4 @@ class TSB_Cleanup {
 		}
 	}
 }
-new TSB_Cleanup();
+new TSBK_Cleanup();

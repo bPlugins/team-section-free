@@ -58,9 +58,12 @@ $n = $as( 'editor', "[tsb id=$page]" ); $check( 'editor gets a note for a page I
 $check( 'contributor gets nothing for a page ID', '' === $as( 'contributor', "[tsb id=$page]" ) );
 $check( 'no note for a page without a team', '' === $as( 'editor', "[tsb id=$plain]" ) );
 foreach ( array( '[tsb]', '[tsb id=""]', '[tsb id=0]', '[tsb id=abc]', '[tsb 12]', '[tsb id=999999]', '[tsb id=99999999999999999999]' ) as $code ) { $pid = $make( 'post', "before $code after" ); wp_set_current_user( 0 ); $GLOBALS['post'] = get_post( $pid ); setup_postdata( $GLOBALS['post'] ); $h = apply_filters( 'the_content', $GLOBALS['post']->post_content ); $check( "$code in a published post is empty and does not loop", $has( $h, 'before' ) && $has( $h, 'after' ) && ! $has( $h, '[tsb' ), $h ); }
-$self = $make( 'tsb', 'x' ); wp_update_post( array( 'ID' => $self, 'post_content' => "SECRETNAME [tsb id=$self]" ) );
+// A ShortCode post shows only its teams, so a loop is only possible through the text of a member.
+$loop = function ( $name, $id ) { return wp_slash( serialize_block( array( 'blockName' => 'tsb/team', 'attrs' => array( 'members' => array( array( 'name' => $name, 'bio' => "[tsb id=$id]" ) ) ), 'innerBlocks' => array(), 'innerContent' => array() ) ) ); };
+$self = $make( 'tsb', 'x' ); wp_update_post( array( 'ID' => $self, 'post_content' => $loop( 'SECRETNAME', $self ) ) );
 $check( 'post that contains itself is shown once', 1 === substr_count( $as( '', "[tsb id=$self]" ), 'SECRETNAME' ) );
-$x = $make( 'tsb', 'x' ); $y = $make( 'tsb', "ONE [tsb id=$x]" ); wp_update_post( array( 'ID' => $x, 'post_content' => "SECRETNAME [tsb id=$y]" ) );
+$x = $make( 'tsb', 'x' ); $y = $make( 'tsb', 'x' ); wp_update_post( array( 'ID' => $y, 'post_content' => $loop( 'ONE', $x ) ) ); wp_update_post( array( 'ID' => $x, 'post_content' => $loop( 'SECRETNAME', $y ) ) );
+$text = $make( 'tsb', "SECRETNAME text [tsb id=$tsb]" ); $check( 'text and shortcodes beside the team of a ShortCode post are not shown', ! $has( $as( '', "[tsb id=$text]" ) ) );
 $check( 'two posts that contain each other end', 1 === substr_count( $as( '', "[tsb id=$x]" ), 'SECRETNAME' ) );
 $check( 'and both still work afterwards', $has( $as( '', "[tsb id=$x]" ) ) && $has( $as( '', "[tsb id=$tsb]" ) ) );
 $thrower = function ( $c ) { throw new Exception( 'other plugin' ); }; add_filter( 'the_content', $thrower ); try { $as( '', "[tsb id=$tsb]" ); } catch ( Exception $e ) { unset( $e ); } remove_filter( 'the_content', $thrower );
@@ -72,7 +75,7 @@ $check( 'attribute named "this" is harmless', $has( $div( array( 'this' => 1 ) )
 $h = $div( array( 'id' => 'x{}body{background:red}', 'attributes' => 'gone', 'tsb_id' => 'evil', 'members' => array( array( 'name' => 'SECRETNAME' ) ) ) );
 $check( 'saved id does not replace the element id', (bool) preg_match( "/id='tsbTeamMembers-\d+'/", $h ), $h ); $check( 'saved "attributes" does not blank the block', $has( $h ) );
 // WordPress itself prints "align" + the saved value for every block; the plugin must not add to that.
-preg_match( '/class="([^"]*)"/', $div( array( 'align' => 'wide evil-class' ) ), $m ); $check( 'free text in align: printed by WordPress only, not by the plugin', 1 === substr_count( $m[1], 'evil-class' ), $m[1] ); $check( 'array in align is harmless', $has( $div( array( 'align' => array( 'x' ) ) ), 'wp-block-tsb-team' ) );
+preg_match( '/class="([^"]*)"/', $div( array( 'align' => 'wide evil-class' ) ), $m ); $check( 'free text in align adds no class', 0 === substr_count( $m[1], 'evil-class' ), $m[1] ); $check( 'array in align is harmless', $has( $div( array( 'align' => array( 'x' ) ) ), 'wp-block-tsb-team' ) );
 
 // AJAX.
 class Reg_Stop extends Exception {}
@@ -94,14 +97,14 @@ delete_option( 'tsbBlocks' );
 // "Start Now".
 require_once ABSPATH . 'wp-admin/includes/post.php';
 $start = function ( $who, $get, $type = 'page' ) use ( $user ) { wp_set_current_user( $user( $who ) ); if ( isset( $get['nonce'] ) && is_string( $get['nonce'] ) && 0 === strpos( $get['nonce'], 'make:' ) ) { $get['nonce'] = wp_create_nonce( substr( $get['nonce'], 5 ) ); } $_GET = $get; $p = new WP_Post( (object) array( 'ID' => 0, 'post_type' => $type ) ); $r = array( apply_filters( 'default_title', '', $p ), apply_filters( 'default_content', '', $p ) ); $_GET = array(); return $r; };
-$ok = array( 'title' => 'Team Section Block', 'content' => '<!-- wp:tsb/team /-->', 'nonce' => 'make:tsb_start_page' );
+$ok = array( 'title' => 'Team Section Block', 'content' => '<!-- wp:tsb/team /-->', 'nonce' => 'make:tsbk_start_page' );
 $check( 'Start Now fills title and block', array( 'Team Section Block', '<!-- wp:tsb/team /-->' ) === $start( 'administrator', $ok ) );
 $check( 'other content is refused', '' === $start( 'administrator', array( 'content' => '<script>1</script>' ) + $ok )[1] );
 $check( 'settings nonce does not work for Start Now', array( '', '' ) === $start( 'administrator', array( 'nonce' => 'make:tsb_admin_nonce' ) + $ok ) );
 $check( 'arrays in the address are harmless', array( '', '' ) === $start( 'administrator', array( 'title' => array( 'x' ), 'content' => array( 'x' ) ) + $ok ) && array( '', '' ) === $start( 'administrator', array( 'nonce' => array( 'x' ) ) + $ok ) );
 $check( 'contributor cannot use it', array( '', '' ) === $start( 'contributor', $ok ) );
-wp_set_current_user( 1 ); $r = $ajax( 'tsbGetBlocks', 'administrator', array( '_wpnonce' => wp_create_nonce( 'tsb_start_page' ), 'data' => '["team-builder"]' ) ); $check( 'nonce of the Start Now address cannot save settings', false === $r['success'] );`;
-fs.writeFileSync(path.join(out, 'blueprint.json'), JSON.stringify({ steps: [{ step: 'activatePlugin', pluginPath: 'team-section/index.php' }, ...('html' === mode ? [{ step: 'runPHP', code: "<?php require '/fixtures/seed.php';" }, { step: 'runPHP', code: "<?php require '/wordpress/wp-load.php'; delete_option('tsb_settings');" }] : []), { step: 'runPHP', code: 'html' === mode ? html : attack }] }));
+wp_set_current_user( 1 ); $r = $ajax( 'tsbGetBlocks', 'administrator', array( '_wpnonce' => wp_create_nonce( 'tsbk_start_page' ), 'data' => '["team-builder"]' ) ); $check( 'nonce of the Start Now address cannot save settings', false === $r['success'] );`;
+fs.writeFileSync(path.join(out, 'blueprint.json'), JSON.stringify({ steps: [{ step: 'activatePlugin', pluginPath: 'team-section/index.php' }, ...('html' === mode ? [{ step: 'runPHP', code: "<?php require '/fixtures/seed.php';" }, { step: 'runPHP', code: "<?php require '/wordpress/wp-load.php'; delete_option('tsbk_settings');" }] : []), { step: 'runPHP', code: 'html' === mode ? html : attack }] }));
 const cli = path.join(path.dirname(require.resolve('@wp-playground/cli/package.json')), 'wp-playground.js');
 const p = spawnSync(process.execPath, [cli, 'run-blueprint', '--php', php, '--wp', process.env.REG_WP || 'latest', '--mount-dir', path.resolve(a), '/wordpress/wp-content/plugins/team-section', '--mount-dir', path.join(here, 'fixtures'), '/fixtures', '--mount-dir', out, '/out', '--blueprint', path.join(out, 'blueprint.json')], { encoding: 'utf8' });
 const file = path.join(out, 'html' === mode ? 'html.json' : 'rows.json');

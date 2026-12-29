@@ -151,7 +151,8 @@ const SYSTEM = [ 'Arial', 'Tahoma', 'Verdana', 'Helvetica', 'Times New Roman', '
  * @return {string} URL.
  */
 export const googleFontsUrl = ( atts ) => {
-	if ( pref( 'disable_google_fonts' ) ) {
+	// Off unless PHP says that an administrator turned them on (TSBK_Settings). Also off on pages cached before that.
+	if ( pref( 'disable_google_fonts' ) || ! pref( 'google_fonts' ) ) {
 		return '';
 	}
 	const known = knownFonts();

@@ -228,3 +228,26 @@ WordPress 7.2, PHP 8.3.37, theme Ipsum 1.0. Evidence in [baseline/2026-12-28-v3.
 The comparisons with 1.0.9, 2.0.0 and 2.0.5 used an earlier version of the capture script that still showed the test theme's search button. The few pixel differences there (at most 0.3%) come from it.
 
 Not run: see "Not verified" in [OLD-USER-BASELINE.md](OLD-USER-BASELINE.md).
+
+## Results of 2026-12-29 (3.0.3, uncommitted, against released 3.0.2)
+
+Page comparison with Google Fonts turned on, so only other differences show. `REG_FONTS=on` does that; without it the setting starts off.
+
+| Test | Result |
+|---|---|
+| 86 pages, 3 widths | 249 of 258 identical. The other 9: `edge-markup` (only `rel` on links), `edge-sc-group` and `edge-sc-nested` (hand-made ShortCode posts, the editor of 3.0.2 could not save them) |
+| `builder-circle-1` at 1440 | Differed from the first reference; two new captures of 3.0.2 equal the new build, so the reference was the odd one |
+| WordPress 6.5, PHP 7.4 | 57 of 57 identical |
+| Server HTML, PHP 8.3 and 7.4 | 84 of 88 the same; the rest intended (the two above, redirect of the password form, a new editor setting) |
+| Cached 3.0.2 pages with new files | 27 of 27 |
+| Edit and save 9 old blocks | 9 of 9, only the edited name changed |
+| `interact` / `hardening` / `fonts` | 44/44, 57/57, 40/40 |
+| `security` attack, PHP 8.3 and 7.4 | 65/65 each |
+| `fonts-scan`, PHP 8.3 and 7.4 | 36 cases each, 0 bad |
+| `dashboard`, `lifecycle` | Pass, content kept |
+| Real Pro 3.0.0 (copy, no network), PHP 8.3 and 7.4 | Free then Pro, Pro then free, each alone: no fatal error, blocks shown |
+| Build from a clean folder | Same as `build/` |
+
+Failed first, then fixed: Team Builder ids changed (attributes put back), left/center/right became wide (accepted again), fatal error when Pro was activated beside free (compatibility file).
+
+Not tested: multisite, a live WordPress.org update, page builders, Pro with a licence, and Pro's editor and dashboard screens.

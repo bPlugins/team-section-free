@@ -65,11 +65,9 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: team-section/package-lock.json
+      # As in readme.txt: every package comes from this plugin's package-lock.json, also those that bpl-tools uses.
       - working-directory: team-section
-        run: npm ci --ignore-scripts --legacy-peer-deps
-      # bpl-tools resolves its own packages (immer, @dnd-kit, react-ace, ...) from its own folder.
-      - working-directory: bpl-tools
-        run: npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+        run: npm ci --ignore-scripts
       - working-directory: team-section
         run: npx eslint src
       - name: Build into a temporary folder

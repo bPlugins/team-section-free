@@ -5,7 +5,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-class TSB_Block_Data {
+class TSBK_Block_Data {
 
 	/**
 	 * JSON without <, >, &, ' and ", so that no saved value can end or extend it.

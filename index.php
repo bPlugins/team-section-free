@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Team Section - Block
  * Description: Showcase your team members in various layouts and designs.
- * Version: 3.0.2
+ * Version: 3.0.3
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -15,35 +15,25 @@
 // ABS PATH
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
+// Team Section Pro holds everything in this plugin and loads first. When both are active, this copy stays out of its way.
+if ( class_exists( 'TSBPlugin', false ) ) { return; }
+
 // Constant
-define( 'TSB_VERSION', '3.0.2' );
+define( 'TSB_VERSION', '3.0.3' );
 define( 'TSB_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'TSB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
-require_once TSB_DIR_PATH . 'includes/class-tsb-cleanup.php';
-require_once TSB_DIR_PATH . 'includes/class-tsb-settings.php';
-require_once TSB_DIR_PATH . 'includes/class-tsb-block-data.php';
+require_once TSB_DIR_PATH . 'includes/class-tsbk-cleanup.php';
+require_once TSB_DIR_PATH . 'includes/class-tsbk-settings.php';
+require_once TSB_DIR_PATH . 'includes/class-tsbk-block-data.php';
 require_once TSB_DIR_PATH . 'includes/plugin.php';
 
-function tsbPluginActionLinks( $links, $file ) {
-	if ( plugin_basename( __FILE__ ) === $file ) {
-		$goProLink = 'https://bplugins.com/products/team-section/pricing/?utm_source=admin&utm_medium=plugins';
-
-		$links['help-and-demos'] = sprintf(
-			'<a href="%s" target="_blank" rel="noopener noreferrer" class="tsb-upgrade-link">%s</a>',
-			esc_url( $goProLink ),
-			esc_html__( 'Upgrade to Pro', 'team-section' )
-		);
-	}
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $links ) {
+	$links['help-and-demos'] = sprintf(
+		'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+		esc_url( 'https://bplugins.com/products/team-section/pricing/?utm_source=admin&utm_medium=plugins' ),
+		esc_html__( 'Upgrade to Pro', 'team-section' )
+	);
 
 	return $links;
-}
-
-add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'tsbPluginActionLinks', 10, 2 );
-
-
-add_action( 'admin_enqueue_scripts', function ( $hook ) {
-	if ( 'plugins.php' === $hook ) {
-		wp_add_inline_style( 'common', '.row-actions .tsb-upgrade-link{color:#d63638;font-weight:bold}' );
-	}
 } );

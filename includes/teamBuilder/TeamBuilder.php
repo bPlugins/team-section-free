@@ -5,7 +5,7 @@
  * The block is rendered in the browser (build/blocks/team-builder/view.js) from its attributes;
  * PHP only prints the mount wrapper, the window.bptmData bridge, Font Awesome and the shortcodes.
  *
- * The standalone "Team Builder – Grid, List, Carousel & Popup" plugin ships the same block,
+ * The standalone "Team Builder – Grid, List & Popup" plugin ships the same block,
  * asset handles and window.bptmData, so this copy stays off while that plugin is active.
  *
  * @package TSB\TeamBuilder

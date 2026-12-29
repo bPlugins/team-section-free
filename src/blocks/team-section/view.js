@@ -7,7 +7,7 @@
 	import { applyGoogleFonts } from '../../utils/googleFonts';
 
 	document.addEventListener('DOMContentLoaded', () => {
-		applyGoogleFonts(true);
+		applyGoogleFonts();
 
 		const teamEls = document.querySelectorAll('.wp-block-tsb-team');
 		teamEls.forEach(teamEl => {

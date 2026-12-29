@@ -15,7 +15,7 @@ export default [
 	},
 	{
 		name: 'team-builder',
-		title: 'Team Builder – Grid, List, Carousel & Popup',
+		title: 'Team Builder – Grid, List & Popup',
 		icon: teamBuilderIcon,
 		demo: 'https://bblockswp.com/demo/team-section-team-builder/',
 		isPremium: false,

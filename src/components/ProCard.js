@@ -11,8 +11,6 @@ const ProCard = ({ text }) => {
 	const url = window.TSB_BLOCK_DATA?.pricingUrl;
 
 	return url ? <div className='bPlAdvertiseCard getPro'>
-		<div className='badge'>{__('Pro', 'team-section')}</div>
-
 		<h4>{__('Team Section Pro', 'team-section')}</h4>
 		<p>{text}</p>
 

@@ -65,3 +65,7 @@ Blocks that never set an alignment became wide, and unset sizes follow the defau
 ## After checklist phases 1 to 4, 2026-12-28 (not released)
 
 The tested pages still match this baseline ([results](REGRESSION-TESTING.md)). Intended differences: `[tsb]` crash fixed; `[tsb id]` of another post type hidden from visitors; layout styles such as `position` in a name, title or bio are dropped; `.columns-*` no longer reaches elements outside the block.
+
+## Intended difference from 2026-12-29 (not released)
+
+By the owner's decision, a team with a Google font shows the theme's font after the update until an administrator turns Google Fonts on. The saved choice stays.

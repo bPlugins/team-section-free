@@ -8,12 +8,12 @@ import { checkCircleIcon, closeIcon } from '../../../../bpl-tools/Admin/utils/ic
  * "Load Google Fonts" card on the Settings page, in the style of the bpl-tools Settings page.
  *
  * `enabled` and `onChange` belong to App, so that the switch is still right after visiting another tab.
- * Saved by the AJAX action tsbSaveGoogleFonts (includes/class-tsb-settings.php).
+ * Saved by the AJAX action tsbkSaveGoogleFonts (includes/class-tsbk-settings.php).
  */
 const GoogleFontsSetting = ({ enabled, onChange, nonce = '' }) => {
 	const [notice, setNotice] = useState(null);
 
-	const { data, saveData, isLoading, error } = useWPAjax('tsbSaveGoogleFonts', { nonce }, false) || {};
+	const { data, saveData, isLoading, error } = useWPAjax('tsbkSaveGoogleFonts', { nonce }, false) || {};
 
 	useEffect(() => {
 		if (data) {
@@ -39,7 +39,7 @@ const GoogleFontsSetting = ({ enabled, onChange, nonce = '' }) => {
 	};
 
 	return <>
-		<section className='settingsCard tsbGoogleFonts'>
+		<section className='settingsCard tsbkGoogleFonts'>
 			<header className='settingsCardHead'>
 				<div>
 					<h2>{__('Load Google Fonts', 'team-section')}</h2>

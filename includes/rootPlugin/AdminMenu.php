@@ -36,10 +36,11 @@ class AdminMenu {
                 'action' => 'tsbGetBlocks',
                 'nonce' => wp_create_nonce( 'tsb_admin_nonce' ),
                 // Goes into the "Start Now" link, so it must not be the nonce that saves settings.
-                'startNonce' => wp_create_nonce( 'tsb_start_page' ),
+                'startNonce' => wp_create_nonce( 'tsbk_start_page' ),
                 'adminUrl' => admin_url(),
-                'googleFonts' => \TSB_Settings::googleFonts(),
-                'googleFontsNonce' => wp_create_nonce( \TSB_Settings::NONCE ),
+                'googleFonts' => \TSBK_Settings::googleFonts(),
+                'googleFontsNote' => \TSBK_Settings::showNote(),
+                'googleFontsNonce' => wp_create_nonce( \TSBK_Settings::NONCE ),
             ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
         ></div>
 	<?php }

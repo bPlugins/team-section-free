@@ -1,5 +1,5 @@
 import { escapeHTML } from "../../../../../../bpl-tools/utils/common";
-import { cssValue } from "../../utils/sanitize";
+import { cleanStyles, cssValue } from "../../utils/sanitize";
 import {
 	getBackgroundCSS,
 	getBorderCSS,
@@ -29,7 +29,7 @@ const Style = ({ attributes, id }) => {
 		bioMargin,
 		socialSize,
 		socialIconMargin,
-	} = attributes;
+	} = cleanStyles(attributes);
 
 	const mainSl = `#${CSS.escape(id)}`;
 	const membersSl = `${mainSl} .tsbTeamMembers`;

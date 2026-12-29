@@ -10,6 +10,7 @@ import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base'
 
 import BlocksList from './BlocksList';
 import Settings from './Settings';
+import GoogleFontsNote from './GoogleFontsNote';
 import Layout from './Layout';
 import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
 import product from '../utils/product-21587.json';
@@ -19,10 +20,16 @@ const App = (props) => {
 	const {   adminUrl, action, nonce } = props;
 	const { data, internalStatus, saveToBackend } = useBlocksSettings(action, nonce);
 	const [googleFonts, setGoogleFonts] = useState(true === props.googleFonts);
+	// The note goes away once a choice is made here or on the Settings page.
+	const [hasFontsNote, setHasFontsNote] = useState(true === props.googleFontsNote);
+	const chooseGoogleFonts = enabled => {
+		setGoogleFonts(enabled);
+		setHasFontsNote(false);
+	};
 
 	return <Router>
 		<Routes>
-			<Route path='/' element={<Layout {...props} />}>
+			<Route path='/' element={<Layout {...props} note={hasFontsNote && <GoogleFontsNote nonce={props.googleFontsNonce} onEnable={() => chooseGoogleFonts(true)} />} />}>
 				<Route index element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 				<Route path='welcome' element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 
@@ -40,7 +47,7 @@ const App = (props) => {
 
 				{<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />}
 
-				<Route path='settings' element={<Settings googleFonts={googleFonts} setGoogleFonts={setGoogleFonts} googleFontsNonce={props.googleFontsNonce} />} />
+				<Route path='settings' element={<Settings googleFonts={googleFonts} setGoogleFonts={chooseGoogleFonts} googleFontsNonce={props.googleFontsNonce} />} />
 
 				<Route path='*' element={<Navigate to='/welcome' replace />} />
 			</Route>

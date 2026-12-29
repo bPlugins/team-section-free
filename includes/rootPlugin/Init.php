@@ -112,7 +112,7 @@ class Init {
             return false;
         }
         $nonce = isset( $_GET['nonce'] ) && is_string( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
-        return (bool) wp_verify_nonce( $nonce, 'tsb_start_page' );
+        return (bool) wp_verify_nonce( $nonce, 'tsbk_start_page' );
     }
 
     function defaultTitle( $title, $post ) {

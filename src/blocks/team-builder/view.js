@@ -1,5 +1,5 @@
 /**
- * Team Builder – Grid, List, Carousel & Popup front end (block viewScript + style).
+ * Team Builder – Grid, List & Popup front end (block viewScript + style).
  *
  * src/render.php prints only a wrapper `<div class="wp-block-tsb-team-members …" data-bptm-uid data-attributes="{json}">`;
  * this script renders the block in the browser from those attributes with React (the same component the editor uses).
@@ -56,7 +56,7 @@ function init( scope ) {
 			mount( el );
 		} catch ( e ) {
 			// eslint-disable-next-line no-console
-			console.error( 'Team Builder – Grid, List, Carousel & Popup:', e );
+			console.error( 'Team Builder – Grid, List & Popup:', e );
 		}
 	} );
 	return els;

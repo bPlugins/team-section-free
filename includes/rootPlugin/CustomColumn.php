@@ -19,9 +19,9 @@ class CustomColumn {
 
 	function manageTSBPostsCustomColumns($column_name, $post_ID){
 		if ($column_name == 'shortcode') {
-			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
+			echo '<div class="tsb-admin-shortcode" id="tsb-admin-shortcode-' . esc_attr($post_ID) . '">
 				<input value="[tsb id=' . esc_attr($post_ID) . ']">
-				<span class="tooltip">' . esc_html__('Copy To Clipboard', 'team-section') . '</span>
+				<span class="tsb-tooltip">' . esc_html__('Copy To Clipboard', 'team-section') . '</span>
 			</div>';
 		}
 	}

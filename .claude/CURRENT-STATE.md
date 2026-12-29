@@ -1,6 +1,6 @@
 # Current state
 
-Updated 2026-12-28. Read this first, then [DEVELOPMENT-RULES.md](DEVELOPMENT-RULES.md).
+Updated 2026-12-29. Read this first, then [DEVELOPMENT-RULES.md](DEVELOPMENT-RULES.md).
 
 - **Released:** 3.0.2 (git `main` 6206984). The files in `build/`, `includes/`, `vendor/`, `assets/`, `languages/` and `index.php` match the WordPress.org package.
 - **On `development`** (the owner committed and pushed it as 867d60b, not released): Freemius, Our Plugins, the promo banner and the deal page are removed, the dashboard has a new Blocks page, and Google Fonts follow the new "Load Google Fonts" setting. All tested ([details](CHANGELOG.md)).
@@ -8,6 +8,13 @@ Updated 2026-12-28. Read this first, then [DEVELOPMENT-RULES.md](DEVELOPMENT-RUL
 - **Pro:** the free plugin has no Pro conditions any more ([consequence](FREE-PRO-INTEGRATION.md)).
 - **Uncommitted:** phases 1 to 4 of the checklist plan, the blue colour of the Google Fonts switch, tests and these documents.
 - **Branches:** `development` and `test` hold the CI files (403a2c6); `main` does not yet.
+
+## Since 2026-12-29 (newer than the notes below and above)
+
+- `development`, `test` and `main` are at 1d7e79f; tag `v3.0.2` is on the released commit 6206984.
+- **Uncommitted:** the fixes for the second report, as 3.0.3 ([log](CHANGELOG.md), [results](REGRESSION-TESTING.md)). No commit, push, tag or SVN without the owner's request.
+- **Google Fonts are off by default everywhere.** Statements elsewhere that updated sites keep them on are out of date.
+- **Open on purpose:** ADM-5 (menu position 14, owner), LIC-3 and RDM-5 (tag and SVN at release), LIB-1 (Font Awesome 6.5.2 stays, reason in the readme), LIB-4 (unused attributes stay, see the log), STD-8 for shipped names.
 
 ## Checklist of WordPress.org
 

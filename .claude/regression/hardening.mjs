@@ -25,7 +25,7 @@ for (const slug of Object.keys(ids).filter(s => s.startsWith('x-'))) await step(
 		return { good: B.some(b => b.textContent.includes('GOODBLOCK')), text: B.map(b => b.querySelector('.memberName')?.textContent), color: cs(B[0]?.querySelector('.memberName'))?.color, body: cs(document.body).backgroundColor, pwned: !!window.PWNED,
 			fixed: B.flatMap(b => [...b.querySelectorAll('*')]).filter(e => 'fixed' === cs(e).position).length, links: B.flatMap(b => [...b.querySelectorAll('a')].map(a => a.getAttribute('href'))), styles: B.flatMap(b => [...b.querySelectorAll('.memberDetails [style]')].map(e => e.getAttribute('style'))), icons: B.flatMap(b => [...b.querySelectorAll('.memberSocial i')].map(e => e.className)),
 			grid: cs(document.querySelector('#outside'))?.gridTemplateColumns.split(' ').length, dash: cs(document.querySelector('#outside i'))?.fontFamily, lists: [...document.querySelectorAll('[data-bptm-uid]')].map(e => e.querySelectorAll('.bptm-item').length + ' ' + e.offsetHeight) }; });
-	if ('x-aliases' !== slug) check(`${slug}: the good block beside it is shown`, r.good, JSON.stringify(r.text));
+	check(`${slug}: the good block beside it is shown`, r.good, JSON.stringify(r.text));
 	check(`${slug}: no script, no outside request, page not restyled, nothing laid over it`, !r.pwned && !p.outside.length && 'rgb(9, 9, 9)' !== r.body && !r.fixed && !r.links.some(l => /script:/i.test(l || '')), JSON.stringify([p.outside, r.body, r.fixed]));
 	check(`${slug}: no JS error`, !p.errs.length, p.errs[0] || '');
 	if ('x-quote' === slug) check('a quote is shown as text', 'A"}x' === r.text[0], r.text[0]);
@@ -33,7 +33,9 @@ for (const slug of Object.keys(ids).filter(s => s.startsWith('x-'))) await step(
 	if ('x-overlay' === slug) check('only text styling is kept', r.styles.every(s => /^color:#cc0000$/.test(s)) && r.styles.length === 1, JSON.stringify(r.styles));
 	if ('x-script' === slug) check('icon classes are plain names', r.icons.every(c => !/[^\w\s-]/.test(c)), JSON.stringify(r.icons));
 	if ('x-theme-css' === slug) check('a .columns-3 or .dashicons outside the block is left alone', 1 === r.grid && 'serif' === r.dash, `${r.grid} ${r.dash}`);
-	if ('x-aliases' === slug) check('old and new shortcode names show the same', 4 === r.lists.length && r.lists[0] === r.lists[1] && r.lists[2] === r.lists[3] && !/^0/.test(r.lists[0] + r.lists[2]), r.lists.join(' | '));
+	if ('x-balance' === slug) { const n = await p.evaluate(() => [...document.querySelectorAll('.wp-block-tsb-team style')].map(e => e.sheet.cssRules.length)); check('a broken bracket or quote drops only its own value', 7 === n.length && n.every(c => c === n[6]), n.join(' ')); check('the other half of the padding is kept', '9px 0px' === await p.locator('.wp-block-tsb-team').nth(2).locator('.tsbMember').evaluate(e => getComputedStyle(e).padding), ''); }
+	if ('x-align' === slug) { const c = await p.evaluate(() => [...document.querySelectorAll('.wp-block-tsb-team, .wp-block-tsb-team-members')].map(e => e.className)); check('align adds no class of its own', 4 === c.length && !/tsbx|onmouse/.test(c.join()) && /alignwide/.test(c[0]) && /alignwide/.test(c[1]), c.join(' | ')); }
+	if ('x-extra' === slug) { const t = await p.locator('body').innerText(); check('the shortcode shows only the teams of its post', !/EXTRA/.test(t) && 2 === (t.match(/GOODBLOCK/g) || []).length, (t.match(/EXTRA \w+/g) || []).join()); }
 	await p.close();
 });
 
@@ -64,12 +66,12 @@ await step('new shortcode post', async () => {
 	const b = await p.evaluate(() => wp.data.select('core/block-editor').getBlocks().map(x => x.name)); check('a click inserts the block', 'tsb/team' === b.join() && !p.errs.length, b.join() + (p.errs[0] || '')); await p.close();
 });
 await step('shortcode list', async () => {
-	const p = await open(); await p.goto(`${base}/wp-admin/edit.php?post_type=tsb`, { waitUntil: 'load' }); const i = p.locator('.bPlAdminShortcode input').first(); const v = await i.inputValue(); await i.click(); await p.waitForTimeout(200);
-	const t = await p.locator('.bPlAdminShortcode .tooltip').first().textContent(), clip = await p.evaluate(() => navigator.clipboard.readText()).catch(() => 'n/a'); check('a click in the list copies the shortcode', /Copied/.test(t) && !p.errs.length && ('n/a' === clip || v === clip), `${v} | ${t} | ${clip}`); await p.close();
+	const p = await open(); await p.goto(`${base}/wp-admin/edit.php?post_type=tsb`, { waitUntil: 'load' }); const i = p.locator('.tsb-admin-shortcode input').first(); const v = await i.inputValue(); await i.click(); await p.waitForTimeout(200);
+	const t = await p.locator('.tsb-admin-shortcode .tsb-tooltip').first().textContent(), clip = await p.evaluate(() => navigator.clipboard.readText()).catch(() => 'n/a'); check('a click in the list copies the shortcode', /Copied/.test(t) && !p.errs.length && ('n/a' === clip || v === clip), `${v} | ${t} | ${clip}`); await p.close();
 });
 const admin = async (name, url) => { const p = await open(); await p.goto(`${base}${url}`, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(1000); const h = await p.content(); check(name, !/critical error|Fatal error/i.test(h) && !p.errs.length, p.errs[0] || ''); return p; };
 await step('standalone Team Builder', async () => {
-	let p = await admin('Plugins page', '/wp-admin/plugins.php'); const link = p.locator('.row-actions .tsb-upgrade-link'); const c = await link.evaluate(e => [getComputedStyle(e).color, getComputedStyle(e).fontWeight].join(' ')).catch(() => 'no class'); check('upgrade link keeps its look', 'rgb(214, 54, 56) 700' === c, c);
+	let p = await admin('Plugins page', '/wp-admin/plugins.php'); const link = p.locator('tr[data-plugin="team-section/index.php"] .row-actions a', { hasText: /upgrade/i }); check('one plain upgrade link', 1 === await link.count() && !(await link.getAttribute('style')), await link.count());
 	await p.locator('tr[data-plugin="zz-team-builder/index.php"] .activate a').click(); await p.waitForLoadState('load'); const h = await p.content(); check('activating a standalone Team Builder: no fatal error', /Plugin activated/.test(h) && !/fatal error/i.test(h)); await p.close();
 	p = await admin('site works with both', `/?page_id=${ids['builder-default']}`); check('Team Builder still shows', await p.locator('.bptm-item').count() > 0); await p.close();
 });

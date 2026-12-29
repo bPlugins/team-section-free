@@ -75,14 +75,14 @@ const ClipBoard = ({ shortCode }) => {
     };
 
     return (
-        <div className="pfbFrontShortCode">
-            <div className="pfbFrontShortCodeInner">
-                <div className="pfbFrontShortCodeInputWrapper">
+        <div className="tsbkFrontShortCode">
+            <div className="tsbkFrontShortCodeInner">
+                <div className="tsbkFrontShortCodeInputWrapper">
                     <span ref={tooltip} className="tooltip">
                         Copy To Clipboard
                     </span>
 
-                    <div className="pfbFrontShortCodeInput">
+                    <div className="tsbkFrontShortCodeInput">
                         <input
                             ref={inputRef}
                             readOnly
@@ -91,7 +91,7 @@ const ClipBoard = ({ shortCode }) => {
                         />
                     </div>
 
-                    <div className="pfbFrontShortCodeCopyBtn" onClick={handleCopy}>
+                    <div className="tsbkFrontShortCodeCopyBtn" onClick={handleCopy}>
                         {copied ? (
                             "✓"
                         ) : (
@@ -111,7 +111,7 @@ const ClipBoard = ({ shortCode }) => {
                         )}
                     </div>
                 </div>
-                <div className="pfbFrontShortCodeHeader">
+                <div className="tsbkFrontShortCodeHeader">
                     <span>Copy the shortcode and use it anywhere.</span>
                 </div>
             </div>

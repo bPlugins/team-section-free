@@ -2,10 +2,10 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "tsb/team-members",
-  "version": "1.0.0",
-  "title": "Team Builder – Grid, List, Carousel & Popup",
+  "version": "1.0.1",
+  "title": "Team Builder – Grid, List & Popup",
   "category": "team-section",
-  "description": "Showcase your team beautifully with grid, list, carousel and popup layouts.",
+  "description": "Showcase your team beautifully with grid, list and popup layouts.",
   "keywords": [
     "Team Members",
     "team",
@@ -16,6 +16,14 @@
   "attributes": {
     "align": {
       "type": "string",
+      "enum": [
+        "",
+        "left",
+        "center",
+        "right",
+        "wide",
+        "full"
+      ],
       "default": "wide"
     },
     "alignment": {

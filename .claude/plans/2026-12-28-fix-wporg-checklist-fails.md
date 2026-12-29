@@ -138,3 +138,7 @@ After **each** phase:
 5. Opening an old block must not change its saved content.
 
 One phase per commit, so that a phase can be taken back alone.
+
+## Second report, 2026-12-29
+
+Fixed locally in 3.0.3; see the log of that date in `../CHANGELOG.md`. The owner chose Google Fonts off with a dashboard note, and kept menu position 14.

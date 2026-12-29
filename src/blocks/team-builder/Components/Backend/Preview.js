@@ -16,7 +16,7 @@ import { blockIcon } from '../../utils/icons';
 export const EmptyState = ( { onAdd } ) => (
 	<Placeholder
 		icon={ blockIcon }
-		label={ __( 'Team Builder – Grid, List, Carousel & Popup', 'team-section' ) }
+		label={ __( 'Team Builder – Grid, List & Popup', 'team-section' ) }
 		instructions={ __( 'This block has no team members yet. Add your first member, then fill in its details in the sidebar (General → Team Members).', 'team-section' ) }
 		className="bptm-ed-empty"
 	>

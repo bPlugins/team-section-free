@@ -40,22 +40,22 @@ await Promise.all([1440, 900, 390].map(async width => {
 		await page.goto('about:blank');
 		await page.goto(`${dash}#/${tab}`, { waitUntil: 'load', timeout: 60000 });
 		// The small test server sometimes drops a request under load: reload once.
-		await page.waitForSelector('.bPlDashboardMain > *', { timeout: 15000 }).catch(async () => { page.errs.length = 0; await page.reload({ waitUntil: 'load' }); await page.waitForSelector('.bPlDashboardMain > *', { timeout: 30000 }).catch(async e => { console.log(`STUCK ${tab}-${width}`, page.url(), page.errs, (await page.content()).replace(/\s+/g, ' ').slice(0, 300)); await page.screenshot({ path: path.join(out, 'stuck.png') }); throw e; }); });
+		await page.waitForSelector('.tsbkDashboardMain > *', { timeout: 15000 }).catch(async () => { page.errs.length = 0; await page.reload({ waitUntil: 'load' }); await page.waitForSelector('.tsbkDashboardMain > *', { timeout: 30000 }).catch(async e => { console.log(`STUCK ${tab}-${width}`, page.url(), page.errs, (await page.content()).replace(/\s+/g, ' ').slice(0, 300)); await page.screenshot({ path: path.join(out, 'stuck.png') }); throw e; }); });
 		await page.waitForTimeout(1500);
 		await page.evaluate(() => document.fonts.ready);
 		const html = await page.content();
 		result.tabs[`${tab}-${width}`] = {
 			errors: [...page.errs], outside: [...new Set(page.outside)], php: /<b>(Warning|Fatal error|Notice|Deprecated)<\/b>/.test(html),
 			...(await page.evaluate(() => ({
-				header: [...document.querySelectorAll('.bPlDashboardHeader a, .bPlDashboardHeader button')].map(e => e.textContent.trim()).filter(Boolean),
-				text: document.querySelector('.bPlDashboardMain').innerText,
-				links: [...document.querySelectorAll('.bPlDashboardMain a')].map(a => a.getAttribute('href')),
-				font: getComputedStyle(document.querySelector('.bPlDashboardMain h1, .bPlDashboardMain h2') || document.body).fontFamily,
+				header: [...document.querySelectorAll('.tsbkDashboardHeader a, .tsbkDashboardHeader button')].map(e => e.textContent.trim()).filter(Boolean),
+				text: document.querySelector('.tsbkDashboardMain').innerText,
+				links: [...document.querySelectorAll('.tsbkDashboardMain a')].map(a => a.getAttribute('href')),
+				font: getComputedStyle(document.querySelector('.tsbkDashboardMain h1, .tsbkDashboardMain h2') || document.body).fontFamily,
 				loaded: [...document.fonts].filter(f => 'loaded' === f.status).map(f => f.family).filter((f, i, a) => a.indexOf(f) === i).sort(),
-				broken: [...document.querySelectorAll('.bPlDashboard img')].filter(i => i.complete && !i.naturalWidth).length,
+				broken: [...document.querySelectorAll('.tsbkDashboard img')].filter(i => i.complete && !i.naturalWidth).length,
 			}))),
 		};
-		await page.locator('.bPlDashboard').screenshot({ path: path.join(out, `dash-${tab}-${width}.png`) });
+		await page.locator('.tsbkDashboard').screenshot({ path: path.join(out, `dash-${tab}-${width}.png`) });
 	}
 	await page.close();
 }));
@@ -72,7 +72,7 @@ check('old #/our-plugins address', !page.errs.length, new URL(page.url()).hash);
 for (const [tab, name] of [['settings', 'Google Fonts setting'], ['blocks', 'block switch']]) {
 	// On the Blocks page only Team Builder has a switch.
 	// Settings has only the Google Fonts switch (its effect is tested in fonts.mjs).
-	const boxes = page.locator('.bPlDashboardMain input[type=checkbox]'), box = 'settings' === tab ? boxes.last() : boxes.first();
+	const boxes = page.locator('.tsbkDashboardMain input[type=checkbox]'), box = 'settings' === tab ? boxes.last() : boxes.first();
 	const go = async () => { await page.goto('about:blank'); await page.goto(`${dash}#/${tab}`, { waitUntil: 'load' }); await box.waitFor({ state: 'attached' }); await page.waitForTimeout(1200); };
 	// Leaves the page only after the server has answered; a fixed pause was too short on a busy computer.
 	const flip = async () => { const saved = page.waitForResponse(r => r.url().includes('admin-ajax.php') && 'POST' === r.request().method(), { timeout: 30000 }).then(async r => `${r.status()} ${(await r.text()).slice(0, 80)}`, () => 'no save request'); await box.evaluate(e => e.click()); answers.push(await saved); await page.waitForTimeout(300); };

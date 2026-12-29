@@ -32,3 +32,13 @@ A user who moves from Pro to free and back keeps their data only while the free 
 ## Standalone Team Builder plugin
 
 If that plugin is active (`BPTM_FILE` or `\BPTM\Block` exists), Team Builder in this plugin switches itself off.
+
+## Real Pro, tested 2026-12-29
+
+Source on the owner's computer: `D:/Local/plugins-pro/app/public/wp-content/plugins/team-section-pro` (3.0.0, read only).
+
+- Pro checks `class_exists( 'TSBPlugin' )`, so the free class must keep that name.
+- Pro loads before free. Free then sees the class and does nothing.
+- When Pro is activated while free runs, Pro loads `TSB_DIR_PATH . 'includes/utils/functions.php'` from the free folder. That file is empty and must stay.
+- 3.0.2 was switched off by Pro's activation. 3.0.3 stays active but idle.
+- Pro's Filter tab uses `enableMultiSelect` and `multiSelectEllipsis`.

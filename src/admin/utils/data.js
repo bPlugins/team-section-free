@@ -6,7 +6,7 @@ import { interactiveTeamProfilesIcon ,orbitTeamIcon,teamCardFlipIcon,teamMembers
 const slug = 'team-section';
 
 export const dashboardInfo = (info) => {
-	const { version, action, nonce, startNonce = '', adminUrl, googleFonts = false, googleFontsNonce = '' } = info;
+	const { version, action, nonce, startNonce = '', adminUrl, googleFonts = false, googleFontsNote = false, googleFontsNonce = '' } = info;
 
 
 
@@ -43,6 +43,7 @@ export const dashboardInfo = (info) => {
 		nonce,
 		adminUrl,
 		googleFonts,
+		googleFontsNote,
 		googleFontsNonce,
 		startButton: {
 			label: "Start Now",
@@ -178,7 +179,18 @@ export const welcomeInfo = (adminUrl = "") => ({
 
 
 	changelogs: [
-
+		{
+			version: "3.0.3",
+			type: "update",
+			list: [
+				"<strong>Important:</strong> Google Fonts are now off until an administrator turns them on in Settings. Your font choices stay saved.",
+				"<strong>New:</strong> “Load Google Fonts” setting, and a note here when a team uses a Google font.",
+				"<strong>Security:</strong> Safer shortcode, block data and block styles.",
+				"<strong>Fix:</strong> The <code>[tsb]</code> shortcode without an ID no longer stops the page.",
+				"<strong>Update:</strong> The shortcode shows only the team blocks of its post.",
+				"<strong>Removed:</strong> Opt-in screen, deal page, promotional banner, and the “delete data” switch, which had no effect.",
+			],
+		},
 		{
 			version: "3.0.2",
 			type: "new",
@@ -214,7 +226,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 		{
 			version: "2.0.4",
 			type: "new",
-			list: ["<strong>New:</strong> 7+ New Built-in Blocks Added"],
+			list: ["<strong>New:</strong> 7+ New Built-in Blocks Added (Pro)"],
 		},
 		{
 			version: "2.0.3",
@@ -302,7 +314,7 @@ export const demoInfo = {
 				},
 				{
 					icon: '',
-					title: 'Theme-5 ',
+					title: 'Theme-5 (Pro)',
 					description: '',
 					category: '',
 					type: 'iframe',
@@ -310,7 +322,7 @@ export const demoInfo = {
 				},
 				{
 					icon: '',
-					title: 'Theme-6',
+					title: 'Theme-6 (Pro)',
 					description: '',
 					category: '',
 					type: 'iframe',
@@ -320,7 +332,7 @@ export const demoInfo = {
 
 				{
 					icon: '',
-					title: 'Theme-7',
+					title: 'Theme-7 (Pro)',
 					description: '',
 					category: '',
 					type: 'iframe',
@@ -328,7 +340,7 @@ export const demoInfo = {
 				},
 				{
 					icon: '',
-					title: 'Theme-8',
+					title: 'Theme-8 (Pro)',
 					description: '',
 					category: '',
 					type: 'iframe',
@@ -336,7 +348,7 @@ export const demoInfo = {
 				},
 				{
 					icon: '',
-					title: 'Theme-9',
+					title: 'Theme-9 (Pro)',
 					description: '',
 					category: '',
 					type: 'iframe',
@@ -345,7 +357,7 @@ export const demoInfo = {
 
 				{
 					icon: '',
-					title: 'Theme-10',
+					title: 'Theme-10 (Pro)',
 					description: '',
 					category: '',
 					type: 'iframe',
@@ -354,7 +366,7 @@ export const demoInfo = {
 
 				{
 					icon: '',
-					title: 'Theme-11',
+					title: 'Theme-11 (Pro)',
 					description: '',
 					category: '',
 					type: 'iframe',
@@ -365,7 +377,7 @@ export const demoInfo = {
 
 		{
 			icon: orbitTeamIcon,
-			title: "Orbit Team",
+			title: "Orbit Team (Pro)",
 			type: "iframe",
 			category: "basic",
 			description: "Clean and minimal default layout design.",
@@ -375,7 +387,7 @@ export const demoInfo = {
 
 		{
 			icon: teamCardFlipIcon,
-			title: "Team Card Flip",
+			title: "Team Card Flip (Pro)",
 			type: "iframe",
 			category: "basic",
 			description: "Clean and minimal default layout design.",
@@ -385,7 +397,7 @@ export const demoInfo = {
 
 		{
 			icon: teamSectionHoverEffectIcon,
-			title: "Team Section With Hover Effect",
+			title: "Team Section With Hover Effect (Pro)",
 			type: "iframe",
 			category: "basic",
 			description: "Clean and minimal default layout design.",
@@ -395,7 +407,7 @@ export const demoInfo = {
 
 		{
 			icon: teamCardGlassEffectIcon,
-			title: "Team Card Glass Effect",
+			title: "Team Card Glass Effect (Pro)",
 			type: "iframe",
 			category: "basic",
 			description: "Clean and minimal default layout design.",
@@ -405,7 +417,7 @@ export const demoInfo = {
 
 		{
 			icon: teamProfileIcon,
-			title: "Team Profile",
+			title: "Team Profile (Pro)",
 			type: "iframe",
 			category: "basic",
 			description: "Clean and minimal default layout design.",
@@ -415,7 +427,7 @@ export const demoInfo = {
 
 		{
 			icon: interactiveTeamProfilesIcon,
-			title: "Interactive Team Profiles",
+			title: "Interactive Team Profiles (Pro)",
 			type: "iframe",
 			category: "basic",
 			description: "Clean and minimal default layout design.",
@@ -425,7 +437,7 @@ export const demoInfo = {
 
 		{
 			icon: ourTeamsIcon,
-			title: "Our Teams",
+			title: "Our Teams (Pro)",
 			type: "iframe",
 			category: "basic",
 			description: "Clean and minimal default layout design.",

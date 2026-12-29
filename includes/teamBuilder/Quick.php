@@ -224,8 +224,5 @@ class Quick {
 	}
 }
 
-add_shortcode( 'tsb_team', array( __NAMESPACE__ . '\\Quick', 'shortcode' ) );
-add_shortcode( 'tsb_team_sidebar', array( __NAMESPACE__ . '\\Quick', 'sidebar_shortcode' ) );
-// Names up to 3.0.2. They are in saved content, so they keep working.
 add_shortcode( 'bp_team', array( __NAMESPACE__ . '\\Quick', 'shortcode' ) );
 add_shortcode( 'bp_team_sidebar', array( __NAMESPACE__ . '\\Quick', 'sidebar_shortcode' ) );

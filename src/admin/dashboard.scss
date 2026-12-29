@@ -14,8 +14,47 @@
 @import '../../../bpl-tools/Admin/style.scss';
 
 // The Settings page colours an "on" switch red, for deleting data. This one is an ordinary setting.
-.bPlDashboard .tsbGoogleFonts .settingsToggle input:checked + .toggleSlider {
+.bPlDashboard .tsbkGoogleFonts .settingsToggle input:checked + .toggleSlider {
 	background: var(--bpl-dashboard-primary-color);
+}
+
+// Note on every page while a saved block uses a Google font and Google Fonts are off.
+.bPlDashboard .tsbkFontsNote {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 16px 24px;
+	max-width: 1200px;
+	box-sizing: border-box;
+	margin: 0 auto 24px;
+	padding: 16px 20px;
+	background: #fff;
+	border: 1px solid rgba(var(--bpl-dashboard-primary-color-rgb), 0.3);
+	border-left-width: 4px;
+	border-radius: 6px;
+
+	> div:first-child {
+		flex: 1 1 320px;
+	}
+
+	h2 {
+		margin: 0 0 4px;
+		font-size: 16px;
+		color: var(--bpl-dashboard-title-color);
+	}
+
+	p {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.5;
+	}
+
+	.noteActions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
 }
 
 // Blocks page: group title with an optional link.

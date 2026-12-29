@@ -2,6 +2,17 @@
 
 Newest first. This is not the public changelog; that is in `readme.txt`. Earlier work is in [progress-log.md](progress-log.md). Items marked "not released" have not reached users.
 
+## 2026-12-29: second WordPress.org report
+
+- Status: local only, not committed, not released. Version set to 3.0.3 in the code, because the report asks for it.
+- **Google Fonts are off for every site until an administrator turns them on** (owner's decision, replaces "stay on for updated sites"). The dashboard shows a note when a team uses a Google font (`src/admin/Components/GoogleFontsNote.js`).
+- **Security:** `align` accepts only empty, left, center, right, wide, full. Style values with an open bracket or quote are dropped one by one. The `[tsb]` shortcode prints only the team blocks of its post.
+- **Names:** what 3.0.2 did not have uses `tsbk` (options `tsbk_settings`, `tsbk_cleanup_version`, classes `TSBK_*`, `window.tsbkGoogleFonts`). `tsb_team*` aliases removed. bpl-tools classes get the prefix `tsbk` at build time (`tools/prefix-classes-plugin.js`). Shipped names stay.
+- **Dashboard and editor:** no lock, crown or key icons (`tools/drop-lock-icons-loader.js`), no "Pro" badge, plain upgrade link on the Plugins page, demos of Pro themes say "(Pro)", Team Builder is titled "Grid, List & Popup".
+- **Pro:** `index.php` returns when `TSBPlugin` exists; the empty `includes/utils/functions.php` stops a fatal error when Pro is activated beside free.
+- **Build:** packages that bpl-tools needs are pinned in `package.json`; CI follows the readme.
+- **Tried and undone:** removing five unused attributes of `tsb/team-members`. The id of the block is a hash of all attributes, so every old id (`#bptm-…`, used in custom CSS and popup links) would have changed.
+
 ## 2026-12-28: WordPress.org checklist, phases 2 to 4
 
 - Status: not committed, not released. Version unchanged (3.0.2; only the `tsb/team` block version went to 2.0.1 to renew cached CSS). [Plan](plans/2026-12-28-fix-wporg-checklist-fails.md): 36 rules fixed, 4 partly, 4 open.

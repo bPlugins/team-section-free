@@ -290,7 +290,7 @@ class Block {
 			$prefs[ $key ] = bptm_is_on( bptm_get_option( $key, false ) );
 		}
 		// "Load Google Fonts" on the dashboard. The older preference still switches them off as well.
-		$prefs['disable_google_fonts'] = $prefs['disable_google_fonts'] || ! \TSB_Settings::googleFonts();
+		$prefs['google_fonts'] = ! $prefs['disable_google_fonts'] && \TSBK_Settings::googleFonts();
 		$prefs['lazy_load_class'] = (string) bptm_get_option( 'lazy_load_class', 'skip-lazy' );
 
 		$data = array(

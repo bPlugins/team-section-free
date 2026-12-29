@@ -1,5 +1,5 @@
 /**
- * First value of "Load Google Fonts" for many kinds of saved content:  node fonts-scan.mjs <plugin-dir> <out-dir> [php-version]
+ * "Load Google Fonts" must start off for every kind of saved content, and the dashboard note must show for the right ones:  node fonts-scan.mjs <plugin-dir> <out-dir> [php-version]
  * Every case starts from an empty site without the setting. Also checks that the scan runs once and changes no post.
  */
 import { createRequire } from 'node:module';
@@ -40,7 +40,7 @@ $cases = array(
 	'shortcode post (tsb)' => array( true, $p( $font, array( 'post_type' => 'tsb' ) ) ),
 	'synced pattern' => array( true, $p( $font, array( 'post_type' => 'wp_block' ) ) ),
 	'site editor template' => array( true, $p( $font, array( 'post_type' => 'wp_template' ) ) ),
-	'draft' => array( true, $p( $font, array( 'post_status' => 'draft' ) ) ),
+	'draft' => array( false, $p( $font, array( 'post_status' => 'draft' ) ) ),
 	'private page' => array( true, $p( $font, array( 'post_status' => 'private' ) ) ),
 	'scheduled post' => array( true, $p( $font, array( 'post_type' => 'post', 'post_status' => 'future', 'post_date' => '2099-01-01 00:00:00' ) ) ),
 	'trash only' => array( false, $p( $font, array( 'post_status' => 'trash' ) ) ),
@@ -52,24 +52,29 @@ $cases = array(
 	'last of 300 pages' => array( true, array_merge( array_fill( 0, 299, $p( $t( array( 'nameTypo' => array( 'fontFamily' => 'Default' ) ) ) )[0] ), $p( $font ) ) ),
 );
 $rows = array();
-$s = new TSB_Settings();
+$s = new TSBK_Settings();
 foreach ( $cases as $name => $case ) {
 	$wpdb->query( "DELETE FROM {$wpdb->posts}" );
-	foreach ( array( 'tsb_settings', 'bptm_settings', 'widget_block' ) as $o ) { delete_option( $o ); }
+	foreach ( array( 'tsbk_settings', 'bptm_settings', 'widget_block' ) as $o ) { delete_option( $o ); }
 	foreach ( $case[1] as $post ) { $wpdb->insert( $wpdb->posts, $post ); }
 	foreach ( $case[2] ?? array() as $o => $v ) { update_option( $o, $v ); }
 	wp_cache_flush();
 	$sum = md5( serialize( $wpdb->get_results( "SELECT * FROM {$wpdb->posts}" ) ) );
 	$start = microtime( true );
 	$s->maybeAddGoogleFonts();
+	$note = TSBK_Settings::showNote();
 	$ms = round( 1000 * ( microtime( true ) - $start ) );
-	$rows[] = array( $name, $case[0], TSB_Settings::googleFonts(), $sum === md5( serialize( $wpdb->get_results( "SELECT * FROM {$wpdb->posts}" ) ) ), $ms );
+	$rows[] = array( $name, $case[0], TSBK_Settings::googleFonts() ? 'ON BY ITSELF' : $note, $sum === md5( serialize( $wpdb->get_results( "SELECT * FROM {$wpdb->posts}" ) ) ), $ms );
 }
-// The administrator's choice is final: a later scan must not turn it back on. The last case has a font.
-update_option( 'tsb_settings', array( 'google_fonts' => false ) ); $s->maybeAddGoogleFonts();
-$rows[] = array( 'switched off by hand stays off', false, TSB_Settings::googleFonts(), true, 0 );
-update_option( 'tsb_settings', array( 'other' => 5 ) ); $s->maybeAddGoogleFonts();
-$rows[] = array( 'other keys of the option are kept', 5, get_option( 'tsb_settings' )['other'] ?? null, true, 0 );
+update_option( 'tsbk_settings', array( 'google_fonts' => false, 'google_fonts_note_hidden' => true ) );
+$rows[] = array( 'no note once it was dismissed', false, TSBK_Settings::showNote(), true, 0 );
+update_option( 'tsbk_settings', array( 'google_fonts' => true ) ); $s->maybeAddGoogleFonts();
+$rows[] = array( 'a saved ON stays on, without a note', true, TSBK_Settings::googleFonts() && ! TSBK_Settings::showNote(), true, 0 );
+// The administrator's choice is final.
+update_option( 'tsbk_settings', array( 'google_fonts' => false ) ); $s->maybeAddGoogleFonts();
+$rows[] = array( 'switched off by hand stays off', false, TSBK_Settings::googleFonts(), true, 0 );
+update_option( 'tsbk_settings', array( 'other' => 5 ) ); $s->maybeAddGoogleFonts();
+$rows[] = array( 'other keys of the option are kept', 5, get_option( 'tsbk_settings' )['other'] ?? null, true, 0 );
 file_put_contents( '/out/rows.json', json_encode( array( 'php' => PHP_VERSION, 'rows' => $rows, 'errors' => $php_errors ) ) );`;
 fs.writeFileSync(path.join(out, 'blueprint.json'), JSON.stringify({ steps: [{ step: 'activatePlugin', pluginPath: 'team-section/index.php' }, { step: 'runPHP', code }] }));
 const cli = path.join(path.dirname(require.resolve('@wp-playground/cli/package.json')), 'wp-playground.js');

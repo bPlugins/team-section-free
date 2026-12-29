@@ -23,7 +23,7 @@ fs.writeFileSync(path.join(out, 'blueprint.json'), JSON.stringify({
 		{ step: 'runPHP', code: "<?php require '/fixtures/seed.php';" },
 		// The fixtures stand for a site that is being updated: it has blocks but no font setting yet, so the next request
 		// chooses it. REG_FONTS=new keeps what activation chose on the still empty site (off).
-		...('new' === process.env.REG_FONTS ? [] : [{ step: 'runPHP', code: "<?php require '/wordpress/wp-load.php'; delete_option('tsb_settings');" }]),
+		...[{ step: 'runPHP', code: `<?php require '/wordpress/wp-load.php'; ${'on' === process.env.REG_FONTS ? "update_option('tsbk_settings', ['google_fonts' => true]);" : "delete_option('tsbk_settings');"}` }],
 		...(process.env.REG_PHP ? [{ step: 'runPHP', code: `<?php require '/fixtures/${process.env.REG_PHP}';` }] : []),
 	],
 }));

@@ -12,8 +12,8 @@
 | `rootPlugin/CustomColumn.php` | `manage_tsb_posts_columns`, `manage_tsb_posts_custom_column` | Shortcode column |
 | `rootPlugin/BlockCategory.php` | `block_categories_all` | Category "Team Blocks". The title must not contain "section" ([ADR-001](decisions/ADR-001-rename-block-category-title.md)) |
 | `rootPlugin/RestApi.php` | `wp_ajax_tsbGetBlocks`, `wp_ajax_tsbSaveUninstallOption` | Dashboard AJAX. The plugin has no REST routes |
-| `class-tsb-settings.php` | `init` 5 and 20, `wp_ajax_tsbSaveGoogleFonts` | "Load Google Fonts": first value from saved blocks, prints `window.tsbGoogleFonts`, saves the switch |
-| `class-tsb-cleanup.php` | `admin_init` | Removes this plugin's old Freemius data once |
+| `class-tsbk-settings.php` | `init` 5 and 20, `wp_ajax_tsbkSaveGoogleFonts` | "Load Google Fonts": starts off; dashboard note when a team uses a Google font, prints `window.tsbkGoogleFonts`, saves the switch |
+| `class-tsbk-cleanup.php` | `admin_init` | Removes this plugin's old Freemius data once |
 | `teamBuilder/TeamBuilder.php` | – | Loads Team Builder unless `BPTM_FILE` or `\BPTM\Block` exists |
 | `teamBuilder/Block.php` | `init`, `wp_enqueue_scripts`, `enqueue_block_assets`, `enqueue_block_editor_assets` | Wrapper markup, assets, script data, custom CSS |
 | `teamBuilder/Quick.php` | shortcodes `tsb_team`, `tsb_team_sidebar` and the older `bp_team`, `bp_team_sidebar` | Maps shortcode attributes to block attributes |
@@ -41,6 +41,6 @@ The points about `tsbGetBlocks`, `[tsb]` and `ABSPATH` below describe 3.0.2. The
 
 ## Added with checklist phases 2 to 4 (not released)
 
-- `includes/class-tsb-block-data.php`: `TSB_Block_Data::json()` prints block data for `data-attributes`. It decodes entities once per string, because the browser did that with old content. Do not remove that step.
+- `includes/class-tsbk-block-data.php`: `TSBK_Block_Data::json()` prints block data for `data-attributes`. It decodes entities once per string, because the browser did that with old content. Do not remove that step.
 - Functions in `includes/teamBuilder/functions.php` are in the namespace `TSB\TeamBuilder`. Hook, option and shortcode names did not change.
 - `ShortCode.php`, `passwordForm()`: a password sent on a page returns to that page.

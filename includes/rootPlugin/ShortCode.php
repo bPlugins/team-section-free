@@ -72,10 +72,45 @@ class ShortCode {
         $this->rendering[ $post->ID ] = true;
 
         try {
-            return apply_filters( 'the_content', $post->post_content );
+            return apply_filters( 'the_content', $this->onlyTeams( $post->post_content ) );
         } finally {
             unset( $this->rendering[ $post->ID ] );
         }
+    }
+
+    /**
+     * The team blocks of a ShortCode post, without anything else that was added around them.
+     * A post that holds nothing else, as every post made with 3.0.2 and earlier, is returned unchanged.
+     */
+    private function onlyTeams( $content ) {
+        $teams = [];
+        $other = false;
+
+        foreach ( parse_blocks( $content ) as $block ) {
+            if ( $this->isTeam( $block ) ) {
+                $teams[] = $block;
+            } elseif ( null !== $block['blockName'] || '' !== trim( $block['innerHTML'] ) ) {
+                $other = true;
+                $teams = array_merge( $teams, $this->findTeams( $block['innerBlocks'] ) );
+            }
+        }
+
+        return $other ? serialize_blocks( $teams ) : $content;
+    }
+
+    // Teams inside another block, for example a group.
+    private function findTeams( $blocks ) {
+        $teams = [];
+
+        foreach ( $blocks as $block ) {
+            $teams = array_merge( $teams, $this->isTeam( $block ) ? [ $block ] : $this->findTeams( $block['innerBlocks'] ) );
+        }
+
+        return $teams;
+    }
+
+    private function isTeam( $block ) {
+        return in_array( $block['blockName'], [ 'tsb/team', 'tsb/team-members' ], true );
     }
 
     // Tells people who can edit the other post why its team is not shown. Visitors see nothing.

@@ -29,6 +29,7 @@ const Layout = (props) => {
 		</Header>
 
 		<main className='bPlDashboardMain'>
+			{props.note}
 			<Outlet />
 		</main>
 	</div>

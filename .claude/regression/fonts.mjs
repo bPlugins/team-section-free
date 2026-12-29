@@ -53,7 +53,7 @@ const edit = async (slug, ctx) => {
 	{ await page.getByRole('link', { name: 'Take over' }).or(page.getByRole('button', { name: 'Take over' })).first().click({ timeout: 4000 }).catch(() => {}); await page.waitForLoadState('load'); }
 	await page.waitForFunction(() => (document.querySelector('iframe[name="editor-canvas"]')?.contentDocument || document).querySelector('.tsbMember, .bptm-item'), null, { timeout: 60000 });
 	await page.waitForTimeout(2000);
-	const r = await page.evaluate(() => { const s = wp.data.select('core/block-editor'); return { valid: s.getBlocks()[0].isValid, dirty: wp.data.select('core/editor').isEditedPostDirty(), setting: window.tsbGoogleFonts }; });
+	const r = await page.evaluate(() => { const s = wp.data.select('core/block-editor'); return { valid: s.getBlocks()[0].isValid, dirty: wp.data.select('core/editor').isEditedPostDirty(), setting: window.tsbkGoogleFonts }; });
 	// Open every Typography control of the block and look for the note about Google Fonts.
 	await page.evaluate(() => { const d = wp.data; d.dispatch('core/preferences')?.set('core/edit-post', 'welcomeGuide', false); d.dispatch('core/block-editor').selectBlock(d.select('core/block-editor').getBlocks()[0].clientId); d.dispatch('core/edit-post')?.openGeneralSidebar?.('edit-post/block'); });
 	await page.waitForTimeout(1000);
@@ -63,7 +63,7 @@ const edit = async (slug, ctx) => {
 	const closed = side.locator('button.components-panel__body-toggle[aria-expanded=false]');
 	for (let i = 0; i < 25 && await closed.count(); i++) await closed.first().click();
 	// The control whose text has the Google font.
-	const typo = side.locator('.bPlDropdown .bPlDropdownContainer button:has(.dashicons-admin-customizer)'), family = page.locator('.bPlDropdownPopover .bPlTypoFontSelect input');
+	const typo = side.locator('.tsbkDropdown .tsbkDropdownContainer button:has(.dashicons-admin-customizer)'), family = page.locator('.tsbkDropdownPopover .tsbkTypoFontSelect input');
 	r.typo = 0;
 	for (let i = 0; i < await typo.count() && !r.typo; i++) { await typo.nth(i).click(); await page.waitForTimeout(300); if (/Lobster/.test(await family.first().getAttribute('placeholder').catch(() => ''))) r.typo = 1; else { await typo.nth(i).click(); await page.waitForTimeout(200); } }
 	r.note = await page.evaluate(() => [...document.querySelectorAll('.components-popover, .interface-complementary-area')].map(e => e.innerText).join(' ').match(/[^\n]*Google Fonts[^\n]*/)?.[0] || '');
@@ -76,9 +76,22 @@ const editorCheck = async (on) => { for (const [slug, ctx, who] of [['team-googl
 	check(`editor ${on ? 'on' : 'off'} ${slug} (${who}): valid, unchanged, ${on ? 'font loads, no note' : 'no Google request, note shown'}`, r.valid && !r.dirty && !r.errs.length && r.typo && on === r.google > 0 && on === !r.note && (r.link > 0) === (!on && 'admin' === who), JSON.stringify(r));
 } };
 
+const note = page => page.locator('.tsbkFontsNote');
 let page = await settings();
-check('updated site with a Google font starts ON', await box(page).isChecked());
+check('updated site with a Google font starts OFF, with the note', !(await box(page).isChecked()) && 1 === await note(page).count());
+for (const width of [390, 900, 1440]) { await page.setViewportSize({ width, height: 1000 }); await page.waitForTimeout(300); check(`note fits @${width}`, await note(page).evaluate(e => e.getBoundingClientRect().right <= innerWidth && e.scrollWidth <= e.clientWidth)); await page.screenshot({ path: path.join(out, `note-${width}.png`) }); }
+const first = await pages('updated, untouched', false);
+let hideForm = '';
+await page.route('**/admin-ajax.php', r => { hideForm = r.request().postData(); return r.fulfill({ json: { success: true } }); });
+await note(page).getByRole('button', { name: 'Keep them off' }).click(); await page.waitForTimeout(300);
+check('"Keep them off" hides the note and sends its own request', 0 === await note(page).count() && /tsbkHideGoogleFontsNote/.test(hideForm), hideForm.replace(/nonce=\w+/, 'nonce'));
+await page.close(); page = await settings();
+await note(page).getByRole('button', { name: 'Turn on Google Fonts' }).click(); await note(page).waitFor({ state: 'detached', timeout: 15000 });
+check('"Turn on" in the note turns the switch on', await box(page).isChecked());
+await page.close(); page = await settings();
+check('on after reload, no note', await box(page).isChecked() && 0 === await note(page).count());
 const before = await pages('on', true);
+check('member HTML is the same before and after turning on', Object.keys(FONT).every(k => first[k].html === before[k].html));
 await editorCheck(true);
 
 let text = await flip(page);
@@ -86,22 +99,24 @@ check('switch off saves', !(await box(page).isChecked()) && /off/i.test(text), t
 await page.evaluate(() => { location.hash = '#/welcome'; }); await page.waitForTimeout(500); await page.evaluate(() => { location.hash = '#/settings'; }); await card(page).waitFor();
 check('still off after visiting another tab', !(await box(page).isChecked()));
 await page.close(); page = await settings();
-check('still off after reload', !(await box(page).isChecked()) && !page.errs.length, page.errs);
+check('still off after reload, and the note stays away', 0 === await note(page).count() && !(await box(page).isChecked()) && !page.errs.length, page.errs);
 await card(page).screenshot({ path: path.join(out, 'card-off.png') });
 
 const off = await pages('off', false);
 check('off: member HTML is the same as on', Object.keys(FONT).every(s => off[s].html === before[s].html));
 await editorCheck(false);
 
-// Pages stored by a cache before the update have no window.tsbGoogleFonts, but load the new script.
-const tag = /<script[^>]*>\s*window\.tsbGoogleFonts[\s\S]*?<\/script>/;
+// Pages stored by a cache before the update have no window.tsbkGoogleFonts, but load the new script.
+const tag = /<script[^>]*>\s*window\.tsbkGoogleFonts[\s\S]*?<\/script>/;
 const old = await visit('team-googlefont', h => h.replace(tag, ''));
-check('old cached page still loads its font', old.google > 0 && !old.errs.length, old.google);
+check('old cached page (Team Section): nothing from Google', 0 === old.google && !old.errs.length, old.google);
+const oldB = await visit('builder-custom', h => h.replace(/"google_fonts":(true|false),?/, ''));
+check('old cached page (Team Builder): nothing from Google', 0 === oldB.google && !oldB.errs.length, oldB.google);
 const late = await visit('team-googlefont', h => { const m = h.match(tag); return m ? h.replace(tag, '').replace('</body>', m[0] + '</body>') : h; });
 check('inline script moved to the end of the page: setting still obeyed', 0 === late.google && !late.errs.length, late.google);
 
 // Saving is refused without a valid nonce and for people who are not administrators.
-const post = (ctx, form) => ctx.request.post(`${base}/wp-admin/admin-ajax.php`, { form: { action: 'tsbSaveGoogleFonts', ...form } });
+const post = (ctx, form) => ctx.request.post(`${base}/wp-admin/admin-ajax.php`, { form: { action: 'tsbkSaveGoogleFonts', ...form } });
 const a = await post(admin, { enabled: 'true' }), b = await post(admin, { enabled: 'true', nonce: 'bad' });
 check('save without / with a wrong nonce refused', 403 === a.status() && 403 === b.status(), `${a.status()} ${b.status()}`);
 const own = await open(editor); await own.goto(`${dash}`, { waitUntil: 'load' });
@@ -118,7 +133,8 @@ check('failed save says so and keeps the switch', await page.locator('.settingsT
 await page.close(); page = await settings();
 await flip(page); check('switch on again saves', await box(page).isChecked());
 await pages('on again', true);
-for (const width of [1440, 900, 390]) { await page.setViewportSize({ width, height: 1000 }); await page.waitForTimeout(300); check(`settings page fits @${width}`, await card(page).evaluate(e => e.getBoundingClientRect().right <= innerWidth && e.scrollWidth <= e.clientWidth), await page.evaluate(() => `page ${document.documentElement.scrollWidth}, cards ${[...document.querySelectorAll('.settingsCard')].map(e => Math.round(e.getBoundingClientRect().left) + '-' + Math.round(e.getBoundingClientRect().right))}, wide ${[...document.querySelectorAll('.bPlDashboard *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 4).map(e => e.className)}`)); await page.screenshot({ path: path.join(out, `settings-${width}.png`), fullPage: true }); }
+{ const r = await admin.request.post(`${base}/wp-admin/admin-ajax.php`, { headers: { 'content-type': 'application/x-www-form-urlencoded' }, data: hideForm }), e = await editor.request.post(`${base}/wp-admin/admin-ajax.php`, { headers: { 'content-type': 'application/x-www-form-urlencoded' }, data: hideForm }); check('hiding the note: administrator yes, editor no', r.ok() && (await r.json()).success && 403 === e.status(), `${r.status()} ${e.status()}`); }
+for (const width of [1440, 900, 390]) { await page.setViewportSize({ width, height: 1000 }); await page.waitForTimeout(300); check(`settings page fits @${width}`, await card(page).evaluate(e => e.getBoundingClientRect().right <= innerWidth && e.scrollWidth <= e.clientWidth), await page.evaluate(() => `page ${document.documentElement.scrollWidth}, cards ${[...document.querySelectorAll('.settingsCard')].map(e => Math.round(e.getBoundingClientRect().left) + '-' + Math.round(e.getBoundingClientRect().right))}, wide ${[...document.querySelectorAll('.tsbkDashboard *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 4).map(e => e.className)}`)); await page.screenshot({ path: path.join(out, `settings-${width}.png`), fullPage: true }); }
 fs.writeFileSync(path.join(out, 'fonts.json'), JSON.stringify(rows, null, 1));
 console.log(`${rows.filter(r => r.ok).length}/${rows.length} passed`);
 await browser.close();

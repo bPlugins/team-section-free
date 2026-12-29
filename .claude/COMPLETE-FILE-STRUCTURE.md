@@ -22,10 +22,10 @@ All 228 files tracked by git on `main` at 6206984 (v3.0.2), before the documenta
 | `.vscode/settings.json` (3) | Editor settings |
 | `assets/css/font-awesome.min.css` (9) | Only imports `assets/vendor/fontawesome`, for cached pages |
 | `assets/img/placeholder.svg` (1) | Placeholder image |
-| `includes/class-tsb-settings.php` | "Load Google Fonts" setting (`TSB_Settings`) |
+| `includes/class-tsbk-settings.php` | "Load Google Fonts" setting (`TSBK_Settings`) |
 | `src/utils/googleFonts.js` | Passes that setting to bpl-tools |
 | `src/admin/Components/GoogleFontsSetting.js` | Its card on the Settings page |
-| `includes/class-tsb-cleanup.php` | One-time removal of this plugin's old Freemius data (`TSB_Cleanup`) |
+| `includes/class-tsbk-cleanup.php` | One-time removal of this plugin's old Freemius data (`TSBK_Cleanup`) |
 | `src/admin/utils/product-21587.json` | Prices and features for the Pricing and Feature comparison pages. **Update by hand when prices change** |
 | `uninstall.php` | Deletes nothing; replaces the old SDK's uninstall callback. Do not remove |
 | `includes/plugin.php` (35) | `TSBPlugin`: loads and starts every PHP class |
@@ -148,9 +148,13 @@ All 228 files tracked by git on `main` at 6206984 (v3.0.2), before the documenta
 
 | File | Purpose |
 |---|---|
-| `includes/class-tsb-block-data.php` | Safe block data |
+| `includes/class-tsbk-block-data.php` | Safe block data |
 | `src/components/ProCard.js` | Upgrade card at the end of each block's sidebar |
 | `src/admin/Components/Settings.js` | Settings page |
 | `src/blocks/team-section/utils/sanitize.js` | Cleans text, class names and CSS values |
 | `src/blocks/team-section/icons-compat.scss`, `fonts/` | Old drawings of redrawn icons |
 | `tools/` | Webpack loaders that adjust bpl-tools output without editing it |
+
+## Added on 2026-12-29
+
+`includes/utils/functions.php` (empty, for Pro), `src/admin/Components/GoogleFontsNote.js`, `tools/drop-lock-icons-loader.js`, `tools/prefix-classes-plugin.js`.

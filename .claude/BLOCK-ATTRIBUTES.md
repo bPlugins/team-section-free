@@ -207,3 +207,7 @@ New keys: `fontFamily, fontWeight, fontVariant, fontSize{desktop,tablet,mobile},
 ## `tsb/team-section-selector`
 
 One attribute added by WordPress through `supports.align`. It is a chooser that replaces itself with one of the two real blocks, only inside the `tsb` post type, and is hidden from the inserter.
+
+## Do not remove or change defaults in `tsb/team-members`
+
+`Block::uid()` hashes all attributes with their defaults. Removing one, adding one with a default, or reordering them changes the id of every saved block.
