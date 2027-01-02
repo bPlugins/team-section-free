@@ -14,11 +14,39 @@ const isTextStyle = declaration => {
 	return 0 < at && TEXT_STYLES.includes(declaration.slice(0, at).trim().toLowerCase()) && '' !== value && value === sanitizeCSSValue(value);
 };
 
+// Formats of the text toolbar that bpl-tools removes together with their words, and the look they get in a <span>.
+const FORMATS = {
+	mark: 'background-color:#ff0;color:#000', s: 'text-decoration:line-through', del: 'text-decoration:line-through', code: 'font-family:monospace', kbd: 'font-family:monospace',
+	sub: 'vertical-align:sub;font-size:smaller', sup: 'vertical-align:super;font-size:smaller', bdo: ''
+};
+const FORMAT_TAGS = Object.keys(FORMATS).join(',');
+
+const parse = html => new DOMParser().parseFromString(String(html ?? ''), 'text/html').body;
+
+export const hasFormats = html => null !== parse(html).querySelector(FORMAT_TAGS);
+
+const formatsToSpans = html => {
+	const body = parse(html);
+
+	body.querySelectorAll(FORMAT_TAGS).forEach(node => {
+		const span = node.ownerDocument.createElement('span');
+		span.className = node.className;
+		span.setAttribute('style', [FORMATS[node.localName], node.getAttribute('style')].filter(Boolean).join(';'));
+		span.append(...node.childNodes);
+		node.replaceWith(span);
+	});
+
+	return body.innerHTML;
+};
+
 /**
  * Name, title and bio of a member. The markup is cleaned by bpl-tools; of the inline styles only text styling is kept.
+ *
+ * withFormats: also show the words in FORMATS. Up to 3.0.3 they were missing on the page, and published pages must not
+ * change by themselves, so this is on only for a text that was edited since (shownFormats of the member, see Edit.js).
  */
-export const sanitizeText = input => {
-	const html = sanitizeHTML(input);
+export const sanitizeText = (input, withFormats = false) => {
+	const html = sanitizeHTML(withFormats ? formatsToSpans(input) : input);
 
 	if (!/\sstyle=/i.test(html)) {
 		return html;
@@ -74,11 +102,20 @@ const NOT_CSS = ['name', 'title', 'bio', 'photo', 'social', 'url', 'link', 'alt'
  * applies. The saved attributes are not changed.
  */
 export const cleanStyles = (value, key = '') => {
+	// bpl-tools calls text functions on both, so any other type would stop the block.
+	if ('fontFamily' === key && value && 'string' !== typeof value) {
+		return undefined;
+	}
+	if ('fontVariant' === key && 'number' === typeof value && 400 !== value) {
+		return String(value);
+	}
 	if (NOT_CSS.includes(key)) {
 		return value;
 	}
 	if ('string' === typeof value) {
-		const isBad = !isBalanced(sanitizeCSSValue(value)) || ('fontCategory' === key && /[^\w\s,-]/.test(value));
+		const clean = sanitizeCSSValue(value);
+		// A comment sign that is left after cleaning was put together from parts, as in "/<*".
+		const isBad = !isBalanced(clean) || /\/\*|\*\//.test(clean) || ('fontCategory' === key && /[^\w\s,-]/.test(value));
 
 		return isBad ? undefined : value;
 	}

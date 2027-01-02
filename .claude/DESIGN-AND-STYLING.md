@@ -5,7 +5,7 @@
 - Static CSS: `src/blocks/team-section/style.scss` → `build/blocks/team-section/view.css`.
 - Dynamic CSS: `Components/Common/Style.js` prints a `<style>` element inside each block, scoped by the wrapper id (`#tsbTeamMembers-N`). The editor uses the same component, so editor and page match.
 - Helpers come from bpl-tools `utils/getCSS.js`: background, border, colours, multi-shadow, separator, space, typography. **A behaviour change in bpl-tools is a behaviour change here.**
-- Icons: Font Awesome 6.5.2, handle `tsb-font-awesome` (alias `fontAwesome`). Icons that 6.5.2 draws differently come from `src/blocks/team-section/fonts/` (6.4.2 drawings) through `icons-compat.scss`. Do not remove it: the default Facebook icon would change.
+- Icons: Font Awesome 6.7.2 with the 6.5.2 drawings, handle `tsbk-font-awesome` (alias `fontAwesome`). Icons that 6.5.2 draws differently come from `src/blocks/team-section/fonts/` (6.4.2 drawings) through `icons-compat.scss`. Do not remove it: the default Facebook icon would change.
 - Themes 1–4 have no CSS of their own. They are saved presets (see [EDITOR-OPTIONS.md](EDITOR-OPTIONS.md)).
 - Hover effects and animations: none in the free block's member markup.
 
@@ -21,7 +21,7 @@ Things to know before touching the stylesheet:
 
 - Static CSS: `styles/` partials, one per theme family plus popup, panel and drawer styles.
 - Dynamic CSS: `Components/Common/Team/css.js`. It validates every value (colour, length, keyword) and writes CSS variables (`--bptm-*`) plus a few direct rules, scoped to the block **and** to its popup, which is moved to the end of the page.
-- Icons: Font Awesome 6.5.2, `assets/vendor/fontawesome/`, the same file; `bptm-fontawesome` is an alias.
+- Icons: Font Awesome 6.7.2 with the 6.5.2 drawings, `assets/vendor/fontawesome/`, the same file; `bptm-fontawesome` is an alias.
 - Shadow presets: `sm`, `md`, `lg`, `xl` are defined in `css.js` (`SHADOWS`).
 - Animations: `bptm-fade-up` on scroll, `bptm-modal-swap`, `bptm-drawer-in`, `bptm-dv-skill`, and `bptm-ta-blob` in the circle themes. All are reduced under `prefers-reduced-motion`.
 - Extra CSS can come from `bptm_settings['custom_css']`, an option that has no screen in this plugin.

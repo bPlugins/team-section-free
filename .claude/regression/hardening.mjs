@@ -66,8 +66,8 @@ await step('new shortcode post', async () => {
 	const b = await p.evaluate(() => wp.data.select('core/block-editor').getBlocks().map(x => x.name)); check('a click inserts the block', 'tsb/team' === b.join() && !p.errs.length, b.join() + (p.errs[0] || '')); await p.close();
 });
 await step('shortcode list', async () => {
-	const p = await open(); await p.goto(`${base}/wp-admin/edit.php?post_type=tsb`, { waitUntil: 'load' }); const i = p.locator('.tsb-admin-shortcode input').first(); const v = await i.inputValue(); await i.click(); await p.waitForTimeout(200);
-	const t = await p.locator('.tsb-admin-shortcode .tsb-tooltip').first().textContent(), clip = await p.evaluate(() => navigator.clipboard.readText()).catch(() => 'n/a'); check('a click in the list copies the shortcode', /Copied/.test(t) && !p.errs.length && ('n/a' === clip || v === clip), `${v} | ${t} | ${clip}`); await p.close();
+	const p = await open(); await p.goto(`${base}/wp-admin/edit.php?post_type=tsb`, { waitUntil: 'load' }); const i = p.locator('.tsbk-admin-shortcode input').first(); const v = await i.inputValue(); await i.click(); await p.waitForTimeout(200);
+	const t = await p.locator('.tsbk-admin-shortcode .tsbk-tooltip').first().textContent(), clip = await p.evaluate(() => navigator.clipboard.readText()).catch(() => 'n/a'); check('a click in the list copies the shortcode', /Copied/.test(t) && !p.errs.length && ('n/a' === clip || v === clip), `${v} | ${t} | ${clip}`); await p.close();
 });
 const admin = async (name, url) => { const p = await open(); await p.goto(`${base}${url}`, { waitUntil: 'load', timeout: 60000 }); await p.waitForTimeout(1000); const h = await p.content(); check(name, !/critical error|Fatal error/i.test(h) && !p.errs.length, p.errs[0] || ''); return p; };
 await step('standalone Team Builder', async () => {

@@ -4,6 +4,10 @@ import "./style.scss";
 const BlockPreview = ({ options, value, onChange }) => {
   const [activeIndex, setActiveIndex] = useState(null);
   const handleButtonClick = (blockValue) => {
+    // Choosing a theme resets its settings. The active one must keep what was changed since.
+    if (blockValue === value) {
+      return;
+    }
     onChange(blockValue);
     // setActiveIndex(idx);
     handleBlockReplace(blockValue);

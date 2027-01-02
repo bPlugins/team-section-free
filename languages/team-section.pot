@@ -1,22 +1,22 @@
-# Copyright (C) 2026 bPlugins
+# Copyright (C) 2027 bPlugins
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Team Section - Block 3.0.3\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/team-section-free\n"
+"Project-Id-Version: Team Section Block – Showcase Team Members with Layout Options 3.0.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/team-section\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T02:40:32+00:00\n"
+"POT-Creation-Date: 2027-01-02T05:50:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: team-section\n"
 
 #. Plugin Name of the plugin
 #: index.php
-msgid "Team Section - Block"
+msgid "Team Section Block – Showcase Team Members with Layout Options"
 msgstr ""
 
 #. Description of the plugin
@@ -31,7 +31,11 @@ msgstr ""
 
 #. Author URI of the plugin
 #: index.php
-msgid "http://bplugins.com"
+msgid "https://bplugins.com"
+msgstr ""
+
+#: includes/class-tsbk-rest-controller.php:24
+msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #: includes/class-tsbk-settings.php:128
@@ -60,7 +64,7 @@ msgid "Team Blocks"
 msgstr ""
 
 #: includes/rootPlugin/CustomColumn.php:15
-#: includes/rootPlugin/Init.php:25
+#: includes/rootPlugin/Init.php:27
 msgid "ShortCode"
 msgstr ""
 
@@ -70,35 +74,44 @@ msgstr ""
 
 #: includes/rootPlugin/CustomColumn.php:24
 #: build/admin-post.js:1
+#: build/blocks/team-builder/index.js:1
+#: build/blocks/team-section/index.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:24
+#: includes/rootPlugin/Init.php:26
+#: build/admin-dashboard.js:2
+#: build/blocks/parent/index.js:1
 msgid "Team Section"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:26
+#: includes/rootPlugin/Init.php:28
+#: build/admin-dashboard.js:2
 msgid "Add New ShortCode"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:27
+#: includes/rootPlugin/Init.php:29
 msgid "Edit ShortCode"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:28
+#: includes/rootPlugin/Init.php:30
 msgid "New ShortCode"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:29
+#: includes/rootPlugin/Init.php:31
 msgid "View ShortCode"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:30
+#: includes/rootPlugin/Init.php:32
 msgid "Search ShortCodes"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:31
+#: includes/rootPlugin/Init.php:33
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
+msgstr ""
+
+#: includes/rootPlugin/RestApi.php:29
+msgid "Invalid request. Reload the page and try again."
 msgstr ""
 
 #: includes/rootPlugin/RestApi.php:46
@@ -109,23 +122,23 @@ msgstr ""
 msgid "Team Section: this shortcode has the ID of a page or post. Create a ShortCode under Team Section and use its ID. Only editors see this message."
 msgstr ""
 
-#: includes/teamBuilder/Block.php:353
+#: includes/teamBuilder/Block.php:403
 #: build/blocks/team-builder/index.js:1
 msgid "Thumbnail"
 msgstr ""
 
-#: includes/teamBuilder/Block.php:354
+#: includes/teamBuilder/Block.php:404
 #: build/blocks/team-builder/index.js:1
 msgid "Medium"
 msgstr ""
 
-#: includes/teamBuilder/Block.php:355
+#: includes/teamBuilder/Block.php:405
 #: build/blocks/team-builder/index.js:1
 msgid "Large"
 msgstr ""
 
-#: includes/teamBuilder/Block.php:356
-#: includes/teamBuilder/Block.php:368
+#: includes/teamBuilder/Block.php:406
+#: includes/teamBuilder/Block.php:418
 msgid "Full Size"
 msgstr ""
 
@@ -279,630 +292,992 @@ msgstr ""
 msgid "No team member found."
 msgstr ""
 
-#: index.php:35
-#: build/admin-dashboard.js:1
+#: index.php:51
+#: build/admin-dashboard.js:2
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Plugin active"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "Welcome to %s"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "Hi <strong>%s</strong>,"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Watch the quick start video (opens in a new tab)"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Watch quick start · 2 min"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #: build/blocks/team-section/index.js:1
 msgid "Read Documentation"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "View Demos"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Free Plan"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Getting Started"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "Read the %s Documentation"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Read the Full Documentation"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Browse guides, settings reference, and examples for every feature."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Read Documentation →"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Watch Tutorial (opens in a new tab)"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Watch Tutorial"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "What %s Pro adds"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "View Pricing Plan"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "%s Pro features"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Release Notes(Changelog)..."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Need any Assistance?"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Our Expert Support Team is always ready to help you out promptly."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #: build/blocks/team-section/index.js:1
 msgid "Contact Support"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Join Our Community"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Join Now →"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Request a Feature"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Submit Request →"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Loving This Plugin? ⭐"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Leave a Review"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "<strong>%1$d</strong> demo in %2$s"
 msgid_plural "<strong>%1$d</strong> demos in %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "<strong>%d</strong> demo matching \"<search />\""
 msgid_plural "<strong>%d</strong> demos matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "<strong>%d</strong> demo"
 msgid_plural "<strong>%d</strong> demos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Live Demos"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "See the %s in action"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Search demos…"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Clear search"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #: build/blocks/team-builder/index.js:1
 msgid "All"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "No demos found"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Try a different search or category."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Open demo"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Monthly"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Yearly"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Lifetime"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "Save %d%%"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Pricing"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Pick the plan that fits your project"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Same on every plan"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Everything you get, on every license"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "14 days money back"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Risk-free purchase"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Lifetime updates"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Plugins updates"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "On every plan"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Priority support"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Get help when you need it"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Secure checkout"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Powered by Freemius"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Can I upgrade my plan later?"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Will I receive updates if I purchase a lifetime license?"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "What happens after my license expires?"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Do you offer refunds?"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "/mo"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "/yr"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Single Site"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "%d Site"
 msgid_plural "%d Sites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Unlimited Sites"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "For solo creators"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "For freelancers"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "For agencies & enterprise"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Most Popular"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "≈ $%s per site"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Use on every site you build."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "Billed yearly · $%s/mo"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "One-time payment, pay once forever."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Billed monthly, cancel anytime."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "No plans available right now."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Frequently asked questions"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "/mo · billed monthly"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "/yr · billed yearly"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "one-time"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Compare"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Want the Pro features?"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Get Pro now →"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "See what Pro adds to the free plugin."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "<strong>%d</strong> feature is exclusive to Pro."
 msgid_plural "<strong>%d</strong> features are exclusive to Pro."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Free forever — all the essentials to get started."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Everything in Free, plus advanced features and priority support."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "forever"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "You Already Have It"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Get Pro →"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Feature breakdown"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Filter features…"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Clear filter"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Feature"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Free"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Pro"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "No features match your search."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Pro only"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Included"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Not included"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "%s demo"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Loading..."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Saved successfully!"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Failed to save"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Saving changes..."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "All Blocks"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Search..."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "In this plugin"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #, js-format
 msgid "%d more blocks in Team Section Pro"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "View pricing"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "No blocks found matching your search..."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Failed to save setting."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Load Google Fonts"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "When this is on, a Google font chosen in a block's Typography is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) on the pages that show the block and in the editor. Each visitor's browser then sends its IP address and the requested font to Google. When it is off, nothing is loaded from Google, and the text uses the chosen font only if the theme or the visitor's device has it."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "If your site uses a cache plugin, clear the cache after changing this."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Google Fonts are ON"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Google Fonts are OFF"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Chosen fonts load from Google"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Nothing is loaded from Google"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Saving…"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Dismiss"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Settings"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Manage plugin preferences"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Control how Team Section Block behaves on your site. Your team sections and settings stay in the database when you deactivate or delete the plugin."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Google Fonts"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Your team uses a Google font"
 msgstr ""
 
-#: build/admin-dashboard.js:1
-msgid "Google Fonts are off, so visitors see the font of your theme instead. Your font choice is still saved. If you turn them on, each visitor's browser loads the font from Google and sends Google its IP address."
+#: build/admin-dashboard.js:2
+msgid "Google Fonts are off, so visitors see a standard font instead. Your font choice is still saved. If you turn them on, each visitor's browser loads the font from Google and sends Google its IP address."
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 #: build/blocks/team-builder/index.js:1
 #: build/blocks/team-section/index.js:1
 msgid "Turn on Google Fonts"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Keep them off"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Plugin from bPlugins"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Toggle navigation"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Our Plugins"
 msgstr ""
 
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:2
 msgid "Upgrade Pro"
 msgstr ""
 
+#: build/admin-dashboard.js:2
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/blocks/parent/index.js:1
+msgid "Team Builder"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/blocks/team-builder/index.js:1
+msgid "Team Builder – Grid, List & Popup"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Orbit Team"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Interactive Team Profiles"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Our Team Cards"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Card Flip"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Card Glass Effect"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Profile"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Section With Hover Effect"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "This block plugin makes the displays fully customizable, so you can create unique team showcases for your site. This is the best WordPress team plugin that displays in a fantastic way of your team members on your site. It is 100% responsive and mobile-friendly, which guarantees the best views across all devices."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Start Now"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Grid"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "43 Themes"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "2 Blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Features"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Add the Block"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open the block editor. Click <strong>+</strong> or type <strong>/Team Section</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Pick a Layout"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Choose one of the five Team Section themes, or a theme of the Team Builder block."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Try Team Builder"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "The <strong>Team Builder</strong> block has 43 ready-made themes, and shows member details in a popup, side panel or drawer."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Add Team Members"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Add members and customize photo, name, title, bio, and social links."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Style & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Adjust colors, typography, spacing, and hover effects, then publish."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Create a Team Section"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Go to <strong>Team Section</strong> in your admin menu and click <strong>Add New ShortCode</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Build & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Add your team members, configure the layout, and <strong>Publish</strong> the post."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open the <strong>Team Section</strong> list to find and copy the shortcode (e.g. <code>[tsb id=\"123\"]</code>)."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Paste & Display"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Paste the shortcode into any post, page, widget, or page builder layout."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Go to <strong>Team Section -> Add New ShortCode</strong> to build and publish a team section, then copy its shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Edit with Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open any post or page in the <strong>Elementor</strong> editor."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Paste your shortcode (e.g., <code>[tsb id=\"123\"]</code>) into the widget input field and save your changes."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "PHP"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Get the ID"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open the <strong>Team Section</strong> list and note the <strong>ID</strong> in the shortcode of the section you want to embed."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Copy PHP Function"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[tsb id=\"YOUR_ID\"]'); ?&gt;</code></pre>"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Insert in Template"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Replace ID & Save"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your team section."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "7 more blocks: Orbit Team, Interactive Team Profiles, Our Team Cards, Team Card Flip, Team Card Glass Effect, Team Profile, Team Section With Hover Effect"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Section: Themes 5 to 11, with their own settings such as shapes, serials and stats"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Builder: 21 more themes: Grid 9–12, Circle 5–6, Horizontal 6–9, Flip 4–6, List 5–7, Grid Slider, Grid Filter Single, Grid Filter with vCard, Grid Panel Slide, Group Filter"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Builder: carousel view with autoplay, loop, speed, arrows and dots"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Builder: filter view with group tabs, search, dropdown filters and Ajax filter"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Builder: query controls for the number of members, order, and included or excluded groups"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Builder: numbered pages, Load More button and infinite scroll"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/blocks/team-builder/index.js:1
+#: build/blocks/team-section/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/blocks/team-section/index.js:1
+msgid "Theme-1"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/blocks/team-section/index.js:1
+msgid "Theme-2"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/blocks/team-section/index.js:1
+msgid "Theme-3"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/blocks/team-section/index.js:1
+msgid "Theme-4"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Theme-5 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Theme-6 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Theme-7 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Theme-8 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Theme-9 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Theme-10 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Theme-11 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Orbit Team (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Clean and minimal default layout design."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Card Flip (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Section With Hover Effect (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Card Glass Effect (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Team Profile (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Interactive Team Profiles (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Our Teams (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Build team sections with 43 ready-made themes and member popups."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Upgrade to Pro and get every feature and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
 #: build/admin-post.js:1
+#: build/blocks/team-builder/index.js:1
+#: build/blocks/team-section/index.js:1
 msgid "Copied Successfully!"
 msgstr ""
 
@@ -1168,11 +1543,6 @@ msgstr ""
 
 #: build/blocks/team-builder/index.js:1
 msgid "Tags"
-msgstr ""
-
-#: build/blocks/team-builder/index.js:1
-#: build/blocks/team-section/index.js:1
-msgid "Default"
 msgstr ""
 
 #: build/blocks/team-builder/index.js:1
@@ -2466,15 +2836,16 @@ msgid "Close"
 msgstr ""
 
 #: build/blocks/team-builder/index.js:1
-msgid "Team Builder – Grid, List & Popup"
-msgstr ""
-
-#: build/blocks/team-builder/index.js:1
 msgid "This block has no team members yet. Add your first member, then fill in its details in the sidebar (General → Team Members)."
 msgstr ""
 
 #: build/blocks/team-builder/index.js:1
 msgid "Add member"
+msgstr ""
+
+#: build/blocks/team-builder/index.js:1
+#: build/blocks/team-section/index.js:1
+msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/blocks/team-section/index.js:1

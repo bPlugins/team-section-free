@@ -1,5 +1,4 @@
-
-
+import { __ } from '@wordpress/i18n';
 
 import { interactiveTeamProfilesIcon, orbitTeamIcon, ourTeamCardsIcon, teamCardFlipIcon, teamCardGlassEffectIcon, teamMembersIcon, teamProfileIcon, teamSectionHoverEffectIcon } from '../../utils/options';
 import { blockIcon as teamBuilderIcon } from '../../blocks/team-builder/utils/icons';
@@ -7,7 +6,7 @@ import { blockIcon as teamBuilderIcon } from '../../blocks/team-builder/utils/ic
 export default [
 	{
 		name: 'team-section',
-		title: 'Team Section',
+		title: __('Team Section', 'team-section'),
 		icon: teamMembersIcon,
 		demo: 'https://bblockswp.com/demo/team-section-default/',
 		isPremium: false,
@@ -15,7 +14,7 @@ export default [
 	},
 	{
 		name: 'team-builder',
-		title: 'Team Builder – Grid, List & Popup',
+		title: __('Team Builder – Grid, List & Popup', 'team-section'),
 		icon: teamBuilderIcon,
 		demo: 'https://bblockswp.com/demo/team-section-team-builder/',
 		isPremium: false,
@@ -23,7 +22,7 @@ export default [
 	},
 	{
 		name: 'orbit-team',
-		title: 'Orbit Team',
+		title: __('Orbit Team', 'team-section'),
 		icon: orbitTeamIcon,
 		demo: 'https://bblockswp.com/demo/team-section-orbit-team/',
 		isPremium: true,
@@ -31,7 +30,7 @@ export default [
 	},
 	{
 		name: 'interactive-team-profiles',
-		title: 'Interactive Team Profiles',
+		title: __('Interactive Team Profiles', 'team-section'),
 		icon: interactiveTeamProfilesIcon,
 		demo: 'https://bblockswp.com/demo/team-section-interactive-team-profiles/',
 		isPremium: true,
@@ -39,7 +38,7 @@ export default [
 	},
 	{
 		name: 'our-team-cards',
-		title: 'Our Team Cards',
+		title: __('Our Team Cards', 'team-section'),
 		icon: ourTeamCardsIcon,
 		demo: 'https://bblockswp.com/demo/team-section-our-teams/',
 		isPremium: true,
@@ -47,7 +46,7 @@ export default [
 	},
 	{
 		name: 'team-card-flip',
-		title: 'Team Card Flip',
+		title: __('Team Card Flip', 'team-section'),
 		icon: teamCardFlipIcon,
 		demo: 'https://bblockswp.com/demo/team-section-team-card-flip/',
 		isPremium: true,
@@ -55,7 +54,7 @@ export default [
 	},
 	{
 		name: 'team-card-glass-effect',
-		title: 'Team Card Glass Effect',
+		title: __('Team Card Glass Effect', 'team-section'),
 		icon: teamCardGlassEffectIcon,
 		demo: 'https://bblockswp.com/demo/team-card-glass-effect/',
 		isPremium: true,
@@ -63,7 +62,7 @@ export default [
 	},
 	{
 		name: 'team-profile',
-		title: 'Team Profile',
+		title: __('Team Profile', 'team-section'),
 		icon: teamProfileIcon,
 		demo: 'https://bblockswp.com/demo/team-section-team-profile/',
 		isPremium: true,
@@ -71,7 +70,7 @@ export default [
 	},
 	{
 		name: 'team-section-hover-effect',
-		title: 'Team Section With Hover Effect',
+		title: __('Team Section With Hover Effect', 'team-section'),
 		icon: teamSectionHoverEffectIcon,
 		demo: 'https://bblockswp.com/demo/team-section-hover-effect/',
 		isPremium: true,

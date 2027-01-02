@@ -22,6 +22,7 @@ import { getMultiShadowCSS } from '../../../../../../../../bpl-tools/utils/getCS
 
 import { Unit } from '../../Controls/Fields';
 import { effectiveLinkType } from '../../../../utils/logic';
+import { needsModern } from '../../../Common/Team/css';
 
 const CLEAR = '__bptm_clear__';
 
@@ -241,7 +242,9 @@ const PADDING_UNITS = [
 	{ value: '%', label: '%', default: 0 },
 ];
 
-const Style = ( { attributes, setAttributes } ) => {
+const Style = ( { attributes, setAttributes: save } ) => {
+	// Colours and shadows in a newer CSS format show on the page only in a block that was edited with one: see css.js.
+	const setAttributes = ( patch ) => save( Object.values( patch ).some( needsModern ) ? { ...patch, modernColors: true } : patch );
 	const f = { attributes, setAttributes };
 	const link = effectiveLinkType( attributes );
 	const color = ( attr, label ) => <Color label={ label } value={ attributes[ attr ] } onChange={ ( v ) => setAttributes( { [ attr ]: v } ) } />;
@@ -307,7 +310,7 @@ const Style = ( { attributes, setAttributes } ) => {
 
 	return (
 		<div className="bptm-ed-style">
-			<PanelBody className="bPlPanelBody" title={ __( '', 'team-section' ) } >
+			<PanelBody className="bPlPanelBody" title="" >
 				{ color( 'accentColor', __( 'Accent color', 'team-section' ) ) }
 				{ /* Only the Grid 8 theme has a tooltip (the name / designation bubble). */ }
 				{ 'grid-8' === attributes.theme && color( 'tooltipBg', __( 'Tooltip background', 'team-section' ) ) }

@@ -15,8 +15,9 @@ const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, 
 const out = path.resolve(outDir);
 fs.mkdirSync(out, { recursive: true });
 // Left over from an earlier run it would make the server look ready too soon.
-fs.rmSync(path.join(out, 'pages.json'), { force: true });
+if (!process.env.REG_BASE) fs.rmSync(path.join(out, 'pages.json'), { force: true });
 const base = `http://127.0.0.1:${port}`;
+// REG_BASE=1: a site with these fixtures already runs on that port, and its pages.json is in <out>.
 fs.writeFileSync(path.join(out, 'blueprint.json'), JSON.stringify({
 	steps: [
 		{ step: 'activatePlugin', pluginPath: 'team-section/index.php' },
@@ -29,16 +30,17 @@ fs.writeFileSync(path.join(out, 'blueprint.json'), JSON.stringify({
 }));
 const cli = path.join(path.dirname(require.resolve('@wp-playground/cli/package.json')), 'wp-playground.js');
 const log = fs.openSync(path.join(out, 'server.log'), 'w');
-const server = spawn(process.execPath, [cli, 'server', '--port', port, '--workers', '2', '--login', '--wp', process.env.REG_WP || 'latest', '--php', process.env.REG_PHPVER || '8.3',
+const server = process.env.REG_BASE ? { kill() {}, exitCode: null } : spawn(process.execPath, [cli, 'server', '--port', port, '--workers', '2', '--login', '--wp', process.env.REG_WP || 'latest', '--php', process.env.REG_PHPVER || '8.3',
 	'--mount-dir', path.resolve(pluginDir), '/wordpress/wp-content/plugins/team-section',
 	'--mount-dir', path.join(here, 'fixtures'), '/fixtures', '--mount-dir', out, '/out',
 	'--blueprint', path.join(out, 'blueprint.json')], { stdio: ['ignore', log, log] });
 const stop = () => { try { server.kill(); } catch (e) { /* already gone */ } };
 process.on('exit', stop);
 
-const until = Date.now() + 150000;
+const until = Date.now() + Number(process.env.REG_WAIT || 150000);
 for (;;) {
 	if (Date.now() > until || null !== server.exitCode) { console.error('server did not start:\n' + fs.readFileSync(path.join(out, 'server.log'), 'utf8').slice(-1500)); process.exit(1); }
+	if (process.env.REG_BASE) break;
 	if (fs.existsSync(path.join(out, 'pages.json')) && /ready|running/i.test(fs.readFileSync(path.join(out, 'server.log'), 'utf8'))) break;
 	await new Promise(r => setTimeout(r, 500));
 }

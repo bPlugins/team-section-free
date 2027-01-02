@@ -8,7 +8,8 @@ All 228 files tracked by git on `main` at 6206984 (v3.0.2), before the documenta
 |---|---|---|
 | `.claude/` | 8 | Documentation (this folder). |
 | `assets/img/team/` | 30 | 10 sample portraits, each in three sizes (full, 300x300, 150x150). Saved Team Builder blocks reference these paths; never move or rename. |
-| `assets/vendor/fontawesome/` | 10 | Font Awesome 6.5.2, used by both blocks (`tsb-font-awesome`). |
+| `assets/vendor/fontawesome/` | 10 | Font Awesome 6.7.2, used by both blocks (`tsbk-font-awesome`). |
+| `assets/vendor/fontawesome-compat/` | 6 | 6.5.2 drawing of the icons that 6.7.2 redraws. Made by `tools/build-icon-compat.py`. |
 | `build/` | 34 | Compiled output that WordPress loads. **Committed on purpose** and shipped to users. Never edit by hand. |
 | `languages/` | 7 | `.pot`, `.po`, `.mo` and four JSON files for script translations. |
 | `src/admin/fonts/`, `src/admin/images/` | 15, 2 | Dashboard fonts (Lato, Roboto, with licences) and plugin icons, copied into `build/` |

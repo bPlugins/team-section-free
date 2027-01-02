@@ -17,6 +17,7 @@
       "type": "string",
       "enum": [
         "",
+        "none",
         "left",
         "center",
         "right",
@@ -618,7 +619,7 @@
   "editorStyle": "file:./index.css",
   "style": [
     "file:./view.css",
-    "tsb-font-awesome"
+    "tsbk-font-awesome"
   ],
   "render": "file:./render.php",
   "viewScript": "file:./view.js"

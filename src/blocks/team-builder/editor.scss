@@ -752,3 +752,12 @@ $bpl-primary: #146EF5;
 		}
 	}
 }
+
+// bpl-tools sets these two for the whole editor; tools/scope-utility-classes-loader.js drops them there.
+:where([class*='tsbk']) .components-button.has-icon .dashicon {
+	margin: 0;
+}
+
+.wp-block[data-type^='tsb/'][data-align='full'] {
+	max-width: 100% !important;
+}

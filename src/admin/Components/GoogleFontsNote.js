@@ -26,7 +26,7 @@ const GoogleFontsNote = ({ nonce = '', onEnable }) => {
 	return isHidden ? null : <section className='tsbkFontsNote' aria-label={__('Google Fonts', 'team-section')}>
 		<div>
 			<h2>{__('Your team uses a Google font', 'team-section')}</h2>
-			<p>{__('Google Fonts are off, so visitors see the font of your theme instead. Your font choice is still saved. If you turn them on, each visitor\'s browser loads the font from Google and sends Google its IP address.', 'team-section')}</p>
+			<p>{__('Google Fonts are off, so visitors see a standard font instead. Your font choice is still saved. If you turn them on, each visitor\'s browser loads the font from Google and sends Google its IP address.', 'team-section')}</p>
 			{error && <p role='alert'>{__('Failed to save setting.', 'team-section')}</p>}
 		</div>
 

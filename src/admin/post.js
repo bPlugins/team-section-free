@@ -4,13 +4,13 @@ import './post.scss';
 
 // Shortcode column of the ShortCode list (includes/rootPlugin/CustomColumn.php): a click copies the shortcode.
 document.addEventListener('click', e => {
-	const input = e.target.closest?.('.tsb-admin-shortcode input');
+	const input = e.target.closest?.('.tsbk-admin-shortcode input');
 
 	if (!input) {
 		return;
 	}
 
-	const tooltip = input.parentElement.querySelector('.tsb-tooltip');
+	const tooltip = input.parentElement.querySelector('.tsbk-tooltip');
 
 	input.select();
 	input.setSelectionRange(0, 30);

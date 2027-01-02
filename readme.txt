@@ -28,8 +28,8 @@ This block plugin makes the displays fully customizable, so you can create uniqu
 * Social Media Icons – Add social links for each member.
 * It does not require much technical knowledge to use.
 * It is lightweight because it relies on JavaScript.
-* Team Builder Block – Build team sections with 43+ ready-made themes.
-* 43+ Themes – Grid, Circle, Horizontal, Flip, Table, List, Special and Sidebar layouts.
+* Team Builder Block – Build team sections with 43 ready-made themes.
+* 43 Themes – Grid, Circle, Horizontal, Flip, Table, List, Special and Sidebar layouts. "Filter" in a free theme's name describes its design. Filtering members by group or search is in Pro.
 * Member Details – Open member info in a Popup, Side Panel or Inline Drawer.
 * Block Selector – Choose Team Section or Team Builder when adding a new shortcode.
 * Shortcode Copy Box – Copy the [tsb id=X] shortcode with one click.
@@ -44,7 +44,7 @@ This block plugin makes the displays fully customizable, so you can create uniqu
 
 * 7 More Blocks – Orbit Team, Interactive Team Profiles, Our Team Cards, Team Card Flip, Team Card Glass Effect, Team Profile, Team Section With Hover Effect.
 * Team Section: Themes 5 to 11, with their own settings such as shapes, serials and stats.
-* Team Builder: 21+ More Themes – Grid 9–12, Circle 5–6, Horizontal 6–9, Flip 4–6, List 5–7, Grid Slider, Grid Filter Single, Grid Filter with vCard, Grid Panel Slide, Group Filter.
+* Team Builder: 21 More Themes – Grid 9–12, Circle 5–6, Horizontal 6–9, Flip 4–6, List 5–7, Grid Slider, Grid Filter Single, Grid Filter with vCard, Grid Panel Slide, Group Filter.
 * Team Builder: Carousel / Slider View – Autoplay, loop, speed, arrows and dots.
 * Team Builder: Filter View – Group tabs, search, dropdown filters and Ajax filter.
 * Team Builder: Query Controls – Number of members, order by, include and exclude groups.
@@ -164,7 +164,8 @@ Bundled libraries, fonts and icons:
 * Immer 11.2.26, MIT: https://github.com/immerjs/immer
 * React Router 7.18.8, MIT: https://github.com/remix-run/react-router
 * dnd kit (core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2, accessibility 3.1.1), MIT: https://github.com/clauderic/dnd-kit
-* Font Awesome Free 6.5.2, icons CC BY 4.0, fonts SIL OFL 1.1, code MIT: https://fontawesome.com (licence text in `assets/vendor/fontawesome`). It stays at this version on purpose: later ones redraw icons that existing team sections use
+* Font Awesome Free 6.7.2, icons CC BY 4.0, fonts SIL OFL 1.1, code MIT: https://fontawesome.com (licence text in `assets/vendor/fontawesome`)
+* TSB Icons, a subset of Font Awesome Free 6.5.2 under another name, SIL OFL 1.1 (licence text in `assets/vendor/fontawesome-compat`). It holds the icons that 6.7.2 redraws, so existing team sections keep their look. Made by `tools/build-icon-compat.py`
 * TSB Team Icons, a small subset of Font Awesome Free 6.4.2 under another name, SIL OFL 1.1 (licence text in `build/fonts`)
 * Lato and Roboto (dashboard only), SIL Open Font License 1.1 (licence texts in `build/fonts`)
 
@@ -203,7 +204,7 @@ Bundled libraries, fonts and icons:
 
 
 = 3.0.3 – 29 Dec 2026 =
-* Important: Google Fonts are now off, also on updated sites, until an administrator turns them on under Team Section > Help And Demo > Settings. Until then a team with a Google font shows the font of your theme. Font choices stay saved.
+* Important: Google Fonts are now off, also on updated sites, until an administrator turns them on under Team Section > Help And Demo > Settings. Until then a team with a Google font shows a standard font. Font choices stay saved.
 * New: "Load Google Fonts" setting, and a note on the plugin's dashboard when a team uses a Google font.
 * Security: The [tsb] shortcode shows only ShortCode posts, and settings can be saved only by administrators.
 * Security: Saved block data and styles are checked more strictly before they are printed.
@@ -211,6 +212,15 @@ Bundled libraries, fonts and icons:
 * Fixed: "Start Now" on the Welcome page opened a missing page.
 * Update: A ShortCode post can hold other blocks now. The shortcode shows only its team blocks.
 * Update: One copy of Font Awesome. The style handle "fontAwesome" still works, but will be removed in a later version. Themes that use it should load their own copy.
+* Security: Contact fields that are switched off everywhere, CC and BCC are no longer in the page source, and ShortCode posts can be read through the REST API only by users who can edit them.
+* Fixed: A shortcode in a member's text, or an empty member entry, no longer hides the block.
+* Fixed: Team Section now shows when a speed plugin delays its script.
+* Fixed: Strikethrough, code, highlight, subscript and superscript in a name, title or bio show on the page after the text is edited.
+* Fixed: Team Builder accepts newer colour formats, such as color-mix() and oklch(), for colours and shadows you choose from now on.
+* Fixed: The Blocks page reported a failed save as saved. Clicking the active theme no longer resets its settings.
+* Fixed: Activating Team Section Pro or an older copy beside this plugin no longer fails.
+* Update: Font Awesome 6.7.2. Icons keep their look.
+* Update: More texts can be translated. Social links have names for screen readers.
 * Update: New Blocks page in the dashboard. Requires WordPress 6.5 and PHP 7.4.
 * Removed: Opt-in screen, "Our Plugins" page, Black Friday deal page and promotional banner, and data they had stored.
 * Removed: "Delete data on uninstall" switch, which had no effect. Deleting the plugin keeps your team sections.
@@ -222,7 +232,7 @@ Bundled libraries, fonts and icons:
 * New: Added Black Friday promotional banner and upgrade link.
 
 = 3.0.0 – 11 Nov 2026 =
-* New: 43+ ready-made themes across Grid, Circle, Horizontal, Flip, Table, List, Special and Sidebar layouts.
+* New: 43 ready-made themes across Grid, Circle, Horizontal, Flip, Table, List, Special and Sidebar layouts.
 * New: Team Builder block — build beautiful team sections with the new themes.
 * New: Member details in a Popup, Side Panel or Inline Drawer.
 * New: Block selector on "Add New Shortcode" — choose Team Section or Team Builder for each shortcode.
@@ -247,7 +257,7 @@ Bundled libraries, fonts and icons:
 
 = 2.0.0 – 17 Dec 2025 =
 * Universal Shortcodes: Compatible with all page builders
-* 11+ ready-made themes.
+* Ready-made themes: 5 in the free plugin, 11 in Pro.
 
 = 1.0.9 – 4 Mar 2024 =
 * Update Icon Library

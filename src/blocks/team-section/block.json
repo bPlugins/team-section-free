@@ -15,7 +15,7 @@
   "attributes": {
     "align": {
       "type": "string",
-      "enum": ["", "left", "center", "right", "wide", "full"],
+      "enum": ["", "none", "left", "center", "right", "wide", "full"],
       "default": "wide"
     },
     "members": {
@@ -611,7 +611,7 @@
   "editorStyle": "file:./index.css",
   "style": [
     "file:./view.css",
-    "tsb-font-awesome"
+    "tsbk-font-awesome"
   ],
   "render": "file:./render.php",
   "viewScript": "file:./view.js"

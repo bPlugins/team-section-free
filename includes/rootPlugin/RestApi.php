@@ -26,7 +26,7 @@ class RestApi {
         $nonce = sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ?? '' ) );
 
         if ( ! wp_verify_nonce( $nonce, 'tsb_admin_nonce' ) ) {
-            wp_send_json_error( 'Invalid Request' );
+            wp_send_json_error( __( 'Invalid request. Reload the page and try again.', 'team-section' ), 403 );
         }
 
         if ( ! current_user_can( 'manage_options' ) ) {

@@ -60,8 +60,31 @@ const MEDIA = {
 
 const isNum = ( v ) => ( 'number' === typeof v && isFinite( v ) ) || ( 'string' === typeof v && '' !== v.trim() && isFinite( Number( v.trim() ) ) );
 
-/** CSS colour or ''. */
-export const color = ( c ) => {
+const MODERN = /^(?:(?:repeating-)?(?:linear|radial|conic)-gradient|color|color-mix|light-dark|hwb|lab|lch|oklab|oklch|rgba?|hsla?|var)\(/i;
+const SAFE_FUNCTIONS = /^(?:(?:repeating-)?(?:linear|radial|conic)-gradient|color|color-mix|light-dark|hwb|lab|lch|oklab|oklch|rgba?|hsla?|var|calc|min|max|clamp)$/i;
+
+/** Only harmless functions, closed brackets, and no character that could end the value or start a comment. */
+const isSafeCss = ( v ) => {
+	if ( ! /^[#a-z0-9(),.%\s/_+*-]+$/i.test( v ) || /\/\*|\*\/|\/\//.test( v ) || ! [ ...v.matchAll( /([a-z-]*)\(/gi ) ].every( ( m ) => SAFE_FUNCTIONS.test( m[ 1 ] ) ) ) {
+		return false;
+	}
+	let open = 0;
+	for ( const ch of v ) {
+		open += { '(': 1, ')': -1 }[ ch ] || 0;
+		if ( open < 0 ) {
+			return false;
+		}
+	}
+	return ! open;
+};
+
+/**
+ * CSS colour or ''.
+ *
+ * modern: also newer formats such as color-mix() and oklch(). Up to 3.0.3 they were ignored, and published pages must
+ * not change by themselves, so this is on only for a block edited with such a value since (attribute modernColors).
+ */
+export const color = ( c, modern = false ) => {
 	if ( null === c || undefined === c || 'object' === typeof c ) {
 		return '';
 	}
@@ -84,7 +107,17 @@ export const color = ( c ) => {
 	if ( /^[a-z]{3,20}$/i.test( c ) ) {
 		return c.toLowerCase();
 	}
-	return '';
+	return modern && MODERN.test( c ) && isSafeCss( c ) ? c : '';
+};
+
+const isShadow = ( v ) => /^[#a-z0-9(),.%\s-]+$/i.test( v );
+
+/** Whether a changed attribute value holds a colour or shadow that only the modern check accepts. */
+export const needsModern = ( v ) => {
+	if ( v && 'object' === typeof v ) {
+		return Object.values( v ).some( needsModern );
+	}
+	return 'string' === typeof v && /\(/.test( v ) && ( MODERN.test( v.trim() ) ? ! color( v ) && !! color( v, true ) : ! isShadow( v ) && isSafeCss( v ) );
 };
 
 /** CSS length (bare numbers get `unit`) or ''. */
@@ -175,6 +208,7 @@ const cssId = ( id ) => ( 'undefined' !== typeof window && window.CSS && 'functi
  * @return {string} CSS.
  */
 export const dynamicCss = ( atts, domId, uid ) => {
+	const modern = true === atts.modernColors;
 	const scopes = [ '#' + cssId( domId ), '.bptm-modal[data-bptm-for="' + String( uid ).replace( /[^A-Za-z0-9_-]/g, '' ) + '"]' ];
 	const vars = [];
 	const setVar = ( k, v ) => {
@@ -213,7 +247,7 @@ export const dynamicCss = ( atts, domId, uid ) => {
 		setVar( '--bptm-row-gap', length( atts.rowGap ) );
 	}
 	Object.keys( COLOR_VARS ).forEach( ( a ) => {
-		const c = color( atts[ a ] );
+		const c = color( atts[ a ], modern );
 		if ( c ) {
 			setVar( COLOR_VARS[ a ], c );
 		}
@@ -230,7 +264,7 @@ export const dynamicCss = ( atts, domId, uid ) => {
 		ribbonBg: [ [ '.bptm-ribbon' ], 'background' ],
 	};
 	Object.keys( direct ).forEach( ( a ) => {
-		const c = color( atts[ a ] );
+		const c = color( atts[ a ], modern );
 		if ( c ) {
 			add( '', direct[ a ][ 0 ], direct[ a ][ 1 ] + ':' + c );
 		}
@@ -239,17 +273,17 @@ export const dynamicCss = ( atts, domId, uid ) => {
 	{
 		const badge = [ '.bptm-featured' ];
 		const badgeIcon = [ '.bptm-featured i' ];
-		const fc = color( atts.featuredColor );
+		const fc = color( atts.featuredColor, modern );
 		if ( fc ) {
 			add( '', badge, 'color:' + fc );
 			add( '', badgeIcon, 'color:' + fc );
 		}
-		const fb = color( atts.featuredBg );
+		const fb = color( atts.featuredBg, modern );
 		if ( fb ) {
 			add( '', badge, 'background:' + fb );
 		}
 		const fbw = length( atts.featuredBorderWidth );
-		const fbc = color( atts.featuredBorderColor );
+		const fbc = color( atts.featuredBorderColor, modern );
 		if ( fbw || fbc ) {
 			add( '', badge, 'border-style:solid' );
 			add( '', badge, 'border-width:' + ( fbw || '1px' ) );
@@ -279,17 +313,17 @@ export const dynamicCss = ( atts, domId, uid ) => {
 		const icon = [ '.bptm-social .bptm-social-link i' ];
 		const hov = [ '.bptm-social .bptm-social-link:hover', '.bptm-social .bptm-social-link:focus-visible' ];
 		const hovIcon = [ '.bptm-social .bptm-social-link:hover i', '.bptm-social .bptm-social-link:focus-visible i' ];
-		const ic = color( atts.socialIconColor );
+		const ic = color( atts.socialIconColor, modern );
 		if ( ic ) {
 			add( '', link, 'color:' + ic );
 			add( '', icon, 'color:' + ic );
 		}
-		const bg = color( atts.socialBg );
+		const bg = color( atts.socialBg, modern );
 		if ( bg ) {
 			add( '', link, 'background:' + bg );
 			setVar( '--bptm-social-bg', bg );
 		}
-		const bc = color( atts.socialBorderColor );
+		const bc = color( atts.socialBorderColor, modern );
 		const bw = length( atts.socialBorderWidth );
 		if ( bw ) {
 			add( '', link, 'border-width:' + bw );
@@ -301,17 +335,17 @@ export const dynamicCss = ( atts, domId, uid ) => {
 				add( '', link, 'border-style:solid' );
 			}
 		}
-		const hc = color( atts.socialIconHoverColor );
+		const hc = color( atts.socialIconHoverColor, modern );
 		if ( hc ) {
 			add( '', hov, 'color:' + hc );
 			add( '', hovIcon, 'color:' + hc );
 		}
-		const hb = color( atts.socialHoverBg );
+		const hb = color( atts.socialHoverBg, modern );
 		if ( hb ) {
 			add( '', hov, 'background:' + hb );
 			setVar( '--bptm-social-hover-bg', hb );
 		}
-		const hbc = color( atts.socialHoverBorderColor );
+		const hbc = color( atts.socialHoverBorderColor, modern );
 		if ( hbc ) {
 			add( '', hov, 'border-color:' + hbc );
 		}
@@ -337,11 +371,11 @@ export const dynamicCss = ( atts, domId, uid ) => {
 		}
 	}
 
-	let c = color( atts.itemBg );
+	let c = color( atts.itemBg, modern );
 	if ( c ) {
 		add( '', [ 'tr.bptm-item > td' ], 'background:' + c );
 	}
-	c = color( atts.itemBgHover );
+	c = color( atts.itemBgHover, modern );
 	if ( c ) {
 		add( '', [ 'tr.bptm-item:hover > td' ], 'background:' + c );
 	}
@@ -378,13 +412,13 @@ export const dynamicCss = ( atts, domId, uid ) => {
 	}
 	const sh = 'string' === typeof atts.itemShadow ? atts.itemShadow.trim() : '';
 	if ( sh ) {
-		const val = SHADOWS[ sh ] || ( /^[#a-z0-9(),.%\s-]+$/i.test( sh ) ? sh : '' );
+		const val = SHADOWS[ sh ] || ( isShadow( sh ) || ( modern && isSafeCss( sh ) ) ? sh : '' );
 		if ( val ) {
 			setVar( '--bptm-shadow', val );
 		}
 	}
 	const bw = length( atts.itemBorderWidth );
-	const bc = color( atts.itemBorderColor );
+	const bc = color( atts.itemBorderColor, modern );
 	if ( bw || bc ) {
 		if ( r ) {
 			add( '', card, 'border-radius:' + r );
@@ -445,7 +479,7 @@ export const dynamicCss = ( atts, domId, uid ) => {
 				decl.push( [ 'letter-spacing', lsv ] );
 			}
 		}
-		const col = color( tget( t, 'color', 'color' ) );
+		const col = color( tget( t, 'color', 'color' ), modern );
 		if ( col ) {
 			decl.push( [ 'color', col ] );
 		}
@@ -478,7 +512,7 @@ export const dynamicCss = ( atts, domId, uid ) => {
 				add( MEDIA[ d ], els, 'font-size:' + resp[ d ] );
 			}
 		} );
-		const hc = color( tget( t, 'hoverColor', 'hover_color' ) );
+		const hc = color( tget( t, 'hoverColor', 'hover_color' ), modern );
 		if ( hc ) {
 			add( '', hover, 'color:' + hc );
 		}

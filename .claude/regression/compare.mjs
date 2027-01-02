@@ -1,5 +1,6 @@
 /**
  * Compare two capture folders.   node compare.mjs <before> <after> [slug-regex]
+ * REG_IGNORE=<regex>: parts of the HTML that may be new, such as ' tsbk-[\\w-]+'.
  * Reports pixel differences and changed computed styles / DOM. Exit code 1 when anything differs.
  */
 import { createRequire } from 'node:module';
@@ -15,6 +16,8 @@ const A = load(before), B = load(after);
 let same = 0; const diffs = [];
 for (const key of Object.keys(A).filter(k => k in B && new RegExp(filter).test(k))) {
 	const notes = [];
+	const ignore = new RegExp(process.env.REG_IGNORE || '(?!)', 'g');
+	for (const r of [A, B]) if (r[key].dom?.html) r[key].dom.html = r[key].dom.html.replace(ignore, '');
 	const flat = (o, p = '') => Object.entries(o || {}).flatMap(([k, v]) => v && 'object' === typeof v && !Array.isArray(v) ? flat(v, p + k + '.') : [[p + k, JSON.stringify(v)]]);
 	const a = Object.fromEntries(flat(A[key].dom)), b = Object.fromEntries(flat(B[key].dom));
 	for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (a[k] !== b[k]) notes.push('html' === k ? 'html changed' : `${k}: ${a[k]} -> ${b[k]}`);

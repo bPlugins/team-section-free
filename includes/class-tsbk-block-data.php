@@ -17,7 +17,32 @@ class TSBK_Block_Data {
 		$attributes = map_deep( $attributes, [ __CLASS__, 'decodeEntities' ] );
 		$json       = wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 
-		return false === $json ? '{}' : $json;
+		return false === $json ? '{}' : self::runShortcodes( $json );
+	}
+
+	/**
+	 * WordPress runs shortcodes over the finished page, also inside this JSON, where output with a quote breaks it.
+	 * So they run here, one text at a time, and a text that would break keeps its shortcode as plain text.
+	 * What is left of "[" and "]" is written as \u005b and \u005d; the browser reads them back unchanged.
+	 * The JSON must be made with JSON_HEX_QUOT, so that no text holds a quote.
+	 */
+	public static function runShortcodes( $json ) {
+		$run = false;
+
+		foreach ( [ 'the_content', 'widget_block_content', 'widget_text_content' ] as $filter ) {
+			$run = $run || ( doing_filter( $filter ) && has_filter( $filter, 'do_shortcode' ) );
+		}
+
+		return preg_replace_callback( '/"[^"]*+"/', static function ( $match ) use ( $run ) {
+			$text = $match[0];
+
+			if ( $run && false !== strpos( $text, '[' ) ) {
+				$done = do_shortcode( $text );
+				$text = is_string( json_decode( $done ) ) ? $done : $text;
+			}
+
+			return str_replace( [ '[', ']' ], [ '\u005b', '\u005d' ], $text );
+		}, $json ) ?? $json;
 	}
 
 	// esc_attr() leaves only the entities that WordPress knows, exactly those that the browser used to decode.

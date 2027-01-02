@@ -31,35 +31,35 @@ export const generalStyleTabs = [
 
  export const toolTipPresets = [
     {
-      label: "Default",
+      label: __('Default', 'team-section'),
       value: "default",
     //   img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopydefault.png",
       height: "auto",
       width: "160px",
     },
     {
-      label: "Theme-1",
+      label: __('Theme-1', 'team-section'),
       value: "theme1",
     //   img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme1.png",
       height: "auto",
       width: "160px",
     },
     {
-      label: "Theme-2",
+      label: __('Theme-2', 'team-section'),
       value: "theme2",
     //   img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme2.png",
       height: "auto",
       width: "160px",
     },
     {
-      label: "Theme-3",
+      label: __('Theme-3', 'team-section'),
       value: "theme3",
     //   img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme3.png",
       height: "auto",
       width: "160px",
     },
     {
-      label: "Theme-4",
+      label: __('Theme-4', 'team-section'),
       value: "theme4",
     //   img: "https://templates.bplugins.com/wp-content/uploads/2025/09/clicktocopytheme4.png",
       height: "auto",

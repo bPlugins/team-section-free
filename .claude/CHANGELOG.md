@@ -2,6 +2,18 @@
 
 Newest first. This is not the public changelog; that is in `readme.txt`. Earlier work is in [progress-log.md](progress-log.md). Items marked "not released" have not reached users.
 
+## 2027-01-02: third WordPress.org report
+
+- Status: committed on `development`, tag `v3.0.3` moved to it (owner's decision: same version). Not released on WordPress.org, no SVN. [Plan](plans/2027-01-02-fix-third-wporg-report.md), [results](REGRESSION-TESTING.md).
+- **Rule for this work:** old pages and the editor look exactly as before. So two fixes apply only to what is edited from now on:
+  - `shownFormats` on a member (text formats such as `<s>` and `<code>` in name, title, bio). Older texts keep hiding those words.
+  - `modernColors` on `tsb/team-members` (colours such as `oklch()`). It has **no default**: the block id is a hash of all attributes.
+- **PHP:** `class-tsbk-rest-controller.php` (REST reading needs `edit_pages`), hidden contact fields left out of the page (`Block::without_hidden_contacts()`), empty `ts_fs()` in `index.php` so 3.0.2 and Pro can be activated beside this copy, `TSBK_Block_Data::runShortcodes()` (simple shortcodes in a text still run; one that would break the block stays text).
+- **Font Awesome 6.7.2.** `assets/vendor/fontawesome-compat/` keeps the 6.5.2 drawing of the 460 redrawn glyphs, made by `tools/build-icon-compat.py`. Use the handle `tsbk-font-awesome`; it loads both files in the right order.
+- **Names:** `tsb-font-awesome`, `tsb-admin-shortcode` and `tsb-tooltip` (new in 3.0.3) are now `tsbk-…`. Front-end elements of Team Section have `tsbk-…` classes beside the old ones.
+- **Editor-wide CSS** of bpl-tools is dropped at build time; `editor.scss` of both blocks has it for our own parts.
+- **Left on purpose:** member fields without effect (Group, Tags, CC, BCC) and theme names with "Filter": changing them changes the editor. The readme explains "Filter".
+
 ## 2026-12-29: second WordPress.org report
 
 - Status: local only, not committed, not released. Version set to 3.0.3 in the code, because the report asks for it.

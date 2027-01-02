@@ -251,3 +251,29 @@ Page comparison with Google Fonts turned on, so only other differences show. `RE
 Failed first, then fixed: Team Builder ids changed (attributes put back), left/center/right became wide (accepted again), fatal error when Pro was activated beside free (compatibility file).
 
 Not tested: multisite, a live WordPress.org update, page builders, Pro with a licence, and Pro's editor and dashboard screens.
+
+## Results of 2027-01-02 (3.0.3 with the third report's fixes, against 3.0.3 at 74e2691)
+
+WordPress 7.2 and PHP 8.2 on a native PHP site with SQLite (`REG_BASE=1`), unless named otherwise. Google Fonts on for the page comparison.
+
+| Test | Result |
+|---|---|
+| 86 pages, 3 widths, pixels, styles and HTML | 258 of 258 identical (new `tsbk-` classes and link names ignored in the HTML) |
+| The same on WordPress 6.5.15, Twenty Twenty-Four | 258 of 258 identical |
+| Editor pictures, 12 blocks, settings and style tab | 24 of 24 identical |
+| Open popup, panel, drawer, 3 widths | 8 of 9 identical; the 9th differs by 20 pixels, and so does the old version from itself |
+| Every Font Awesome icon, 3 styles, v4 and v5 names | 0 pixels different. Left out: `fa-solid fa-web-awesome`, which 6.5.2 cannot draw |
+| `report3.mjs` (new, one check per card) | 36/36; the old version passes 13 |
+| `interact` / `hardening` / `fonts` / `dashboard` | 64/64, 57/57, 40/40, 10/10 |
+| Dashboard pictures | Only the corrected texts and the missing demo icon differ |
+| Edit and save 9 old blocks | Only the edited name changed |
+| Server HTML, PHP 8.3 | 88 of 88 the same |
+| `security` attack | PHP 8.3: 65/65. PHP 7.4 with WordPress 6.5: 64/65, the same on the old version (6.5 prints any `align` value itself) |
+| `lifecycle`, PHP 8.3 and 7.4; `fonts-scan`, PHP 8.3 | Pass, content kept; 36 cases, 0 bad |
+| Real Pro 3.0.0 (copy) and 3.0.2 beside it, both orders | 6 of 6; the old version stops with a fatal error in 2 |
+| Plugin Check | 0 errors, 21 warnings (before: 0 and 23) |
+| ESLint, PHP syntax, CI guards, clean rebuild | 0 errors, pass, pass, same as `build/` |
+
+Failed first, then fixed: hiding every bracket would have stopped simple shortcodes that work in old texts.
+
+Not tested: multisite, a live WordPress.org update, page builders, Pro with a licence.

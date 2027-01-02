@@ -6,7 +6,7 @@
 |---|---|---|
 | `index.php` | `plugin_action_links_*`, `ts_fs_loaded` (fires) | Constants `TSB_VERSION`, `TSB_DIR_URL`, `TSB_DIR_PATH`; `ts_fs()`; "Upgrade" or deal link |
 | `rootPlugin/Init.php` | `init`, `default_title`, `default_content` | Registers `build/blocks/*` except folders in option `tsbBlocks`; registers `tsb`; "Start Now" prefill |
-| `rootPlugin/Enqueue.php` | `enqueue_block_assets`, `admin_enqueue_scripts` | Style `tsb-font-awesome` (alias `fontAwesome`); `TSB_BLOCK_DATA.disabledBlocks`; copy-button assets |
+| `rootPlugin/Enqueue.php` | `enqueue_block_assets`, `admin_enqueue_scripts` | Style `tsbk-font-awesome` (alias `fontAwesome`); `TSB_BLOCK_DATA.disabledBlocks`; copy-button assets |
 | `rootPlugin/AdminMenu.php` | `admin_menu`, `admin_enqueue_scripts` | Dashboard page (`manage_options`) |
 | `rootPlugin/ShortCode.php` | shortcode `tsb`, `use_block_editor_for_post` | Shortcode; forces the block editor for `tsb` |
 | `rootPlugin/CustomColumn.php` | `manage_tsb_posts_columns`, `manage_tsb_posts_custom_column` | Shortcode column |

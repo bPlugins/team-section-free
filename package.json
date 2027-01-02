@@ -13,7 +13,7 @@
 		"format": "wp-scripts format",
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
-		"i18n-pot": "wp i18n make-pot . languages/team-section.pot --exclude=\"src\"",
+		"i18n-pot": "wp i18n make-pot . languages/team-section.pot --slug=team-section --exclude=\"src\"",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"bundle": "npm run lint && npm run build && npm run i18n-pot && npm run plugin-zip"
 	},

@@ -43,4 +43,4 @@ The dashboard itself loads nothing from other servers. CI checks this (`check-no
 ## Changed with checklist phases 2 to 4, 2026-12-28 (not released)
 
 - immer 11.2.26, react-router-dom 7.18.8. bpl-tools stays 3.1.2 (tag `v3.1.2`, commit 0a9d0dc) and is adjusted only by the loaders in `tools/`.
-- One Font Awesome copy (6.5.2). Before moving to a newer one, compare the drawing of every icon with old pages.
+- One Font Awesome copy (6.7.2) plus `fontawesome-compat` (old drawings). To update: replace the files, then run `tools/build-icon-compat.py` with the 6.5.2 files as the old version, and compare every icon.

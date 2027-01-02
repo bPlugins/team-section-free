@@ -437,7 +437,7 @@ export const TableHead = ( { ctx, id } ) => {
 	const cols = visibleColumns( ctx, id );
 	const uid = String( ctx.uid || '' ).replace( /[^A-Za-z0-9_-]/g, '' );
 	const bw = cssLength( ctx.attr( 'itemBorderWidth', '' ) );
-	const bc = cssColor( ctx.attr( 'itemBorderColor', '' ) );
+	const bc = cssColor( ctx.attr( 'itemBorderColor', '' ), true === ctx.attr( 'modernColors', false ) );
 	let style = null;
 	if ( uid && ( bw || bc ) ) {
 		const br = cssLength( ctx.attr( 'itemBorderRadius', '' ) );

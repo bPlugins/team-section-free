@@ -58,7 +58,7 @@ Table themes use `div.bptm-table-wrap > table.bptm-table > tbody.bptm-items > tr
 
 Public JavaScript, which other code may use: `window.BPTM.init(root)`, `window.BPTM.get(el)`, events `bptm:open` and `bptm:close`, and the data object `window.bptmData`.
 
-Assets: `view.js` (needs `wp-element`, `wp-i18n`), `view.css`, Font Awesome 6.5.2, a Google Fonts `<link>` when a Google font is chosen, and optional custom CSS.
+Assets: `view.js` (needs `wp-element`, `wp-i18n`), `view.css`, Font Awesome 6.7.2 (old drawings kept), a Google Fonts `<link>` when a Google font is chosen, and optional custom CSS.
 
 ## Shortcode `[tsb id=…]`
 

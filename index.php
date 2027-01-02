@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: Team Section - Block
+ * Plugin Name: Team Section Block – Showcase Team Members with Layout Options
  * Description: Showcase your team members in various layouts and designs.
  * Version: 3.0.3
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
- * Author URI: http://bplugins.com
+ * Author URI: https://bplugins.com
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: team-section
@@ -22,6 +22,22 @@ if ( class_exists( 'TSBPlugin', false ) ) { return; }
 define( 'TSB_VERSION', '3.0.3' );
 define( 'TSB_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'TSB_DIR_PATH', plugin_dir_path( __FILE__ ) );
+
+// Version 3.0.2 and Team Section Pro step aside when this function exists. Without it, a second copy beside this one
+// stops the site or cannot be activated. It is an empty object: no SDK, it sends nothing and unlocks nothing.
+if ( ! function_exists( 'ts_fs' ) ) {
+	function ts_fs() {
+		static $none = null;
+
+		if ( null === $none ) {
+			$none = new class {
+				public function __call( $name, $args ) { return false; }
+			};
+		}
+
+		return $none;
+	}
+}
 
 require_once TSB_DIR_PATH . 'includes/class-tsbk-cleanup.php';
 require_once TSB_DIR_PATH . 'includes/class-tsbk-settings.php';

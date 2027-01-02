@@ -17,6 +17,8 @@ class Init {
       
     
             $template = [ [ 'tsb/team-section-selector' ] ];
+
+        require_once TSB_DIR_PATH . 'includes/class-tsbk-rest-controller.php';
         
 
         register_post_type( 'tsb', [
@@ -33,6 +35,7 @@ class Init {
             'public'                => false,
             'show_ui'               => true,
             'show_in_rest'          => true,
+            'rest_controller_class' => 'TSBK_REST_Controller',
             'publicly_queryable'    => false,
             'show_in_menu'          => true,
             'exclude_from_search'   => true,

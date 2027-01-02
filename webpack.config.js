@@ -57,6 +57,7 @@ module.exports = {
 			}),
 			bplToolsRule('rename-pro-classes-loader.js', 'Admin/FeatureCompare', /\.(js|scss)$/),
 			bplToolsRule('drop-lock-icons-loader.js', 'Admin/utils/icons.js'),
+			bplToolsRule('drop-unused-crown-loader.js', 'utils/icons.js'),
 			bplToolsRule('translate-device-labels-loader.js', 'Components/Device'),
 			bplToolsRule('adjust-bpl-tools-loader.js'),
 			bplToolsRule('add-text-domain-loader.js')

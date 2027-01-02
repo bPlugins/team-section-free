@@ -21,7 +21,7 @@ import Style from "../Common/Style";
 
 import ClipBoard from "./ClipBoard";
 import { sanitizeURL } from "../../../../../../bpl-tools/utils/common";
-import { sanitizeClass } from "../../utils/sanitize";
+import { hasFormats, sanitizeClass } from "../../utils/sanitize";
 
 const Edit = (props) => {
   const {
@@ -71,6 +71,21 @@ const Edit = (props) => {
     });
     setAttributes({ members: newMembers });
 
+    setActiveIndex(index);
+  };
+
+  // The page shows the formats of a text only when it was edited with them: see sanitizeText().
+  const updateText = (index, type, val) => {
+    setAttributes({
+      members: produce(members, (draft) => {
+        const shown = draft[index].shownFormats || [];
+
+        draft[index][type] = val;
+        if (hasFormats(val) && !shown.includes(type)) {
+          draft[index].shownFormats = [...shown, type];
+        }
+      }),
+    });
     setActiveIndex(index);
   };
 
@@ -134,7 +149,7 @@ const Edit = (props) => {
                         className="memberName"
                         tagName="h4"
                         value={name}
-                        onChange={(val) => updateMember(index, "name", val)}
+                        onChange={(val) => updateText(index, "name", val)}
                         placeholder={__("Member name", "team-section")}
                         inlineToolbar
                       />
@@ -144,7 +159,7 @@ const Edit = (props) => {
                           className="memberTitle"
                           tagName="p"
                           value={title}
-                          onChange={(val) => updateMember(index, "title", val)}
+                          onChange={(val) => updateText(index, "title", val)}
                           placeholder={__(
                             "Member designation/title",
                             "team-section"
@@ -160,7 +175,7 @@ const Edit = (props) => {
                           className="memberBio"
                           tagName="p"
                           value={bio}
-                          onChange={(val) => updateMember(index, "bio", val)}
+                          onChange={(val) => updateText(index, "bio", val)}
                           placeholder={__(
                             "Biography of the member",
                             "team-section"

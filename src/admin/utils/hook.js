@@ -4,7 +4,10 @@ import useWPAjax from '../../../../bpl-tools/hooks/useWPAjax';
 const useBlocksSettings = (action, nonce) => {
 	const [internalStatus, setInternalStatus] = useState(null);
 
-	const { data = [], saveData = () => { }, refetch = () => { }, isLoading = false } = useWPAjax(
+	// The list after the last save. Blocks that could not be saved switch back.
+	const [saved, setSaved] = useState(null);
+
+	const { data = [], refetch = () => { }, isLoading = false } = useWPAjax(
 		action,
 		{ _wpnonce: nonce },
 		true
@@ -18,33 +21,36 @@ const useBlocksSettings = (action, nonce) => {
 
 	useEffect(() => {
 		if (!isLoading && data) {
-			setInternalStatus('');
+			setInternalStatus(status => status || '');
 		}
 	}, [data, isLoading]);
 
 	const saveToBackend = async (updatedBlocksName) => {
+		const before = saved || data;
+
 		try {
 			setInternalStatus('loading');
+			setSaved(updatedBlocksName);
 
-			const response = await saveData({
+			// saveData() of useWPAjax returns nothing, so a failed save would look like a good one.
+			const response = await window.wp.ajax.post(action, {
 				_wpnonce: nonce,
 				data: JSON.stringify(updatedBlocksName)
 			});
 
+			setSaved(response);
 			setInternalStatus('success');
 			return response;
 
 		} catch (error) {
 
 			setInternalStatus('error');
-			// Save failed — re-sync UI with the server so the optimistic
-			// toggle state can't get stuck out of sync.
-			refetch();
+			setSaved(before);
 		}
 	};
 
 	return {
-		data,
+		data: saved || data,
 		internalStatus,
 		saveToBackend,
 		isLoading

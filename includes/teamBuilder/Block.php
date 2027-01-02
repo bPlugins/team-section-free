@@ -24,7 +24,6 @@ class Block {
 	const SCRIPT_HANDLE = 'tsb-team-members-view-script';
 	const EDITOR_HANDLE = 'tsb-team-members-editor-script';
 	const FA_HANDLE     = 'bptm-fontawesome';
-	const FA_VERSION    = '6.5.2';
 
 	/**
 	 * Block attribute schema cache.
@@ -221,11 +220,9 @@ class Block {
 		}
 
 		$uid  = self::uid( $attributes );
-		$data = self::changed_attributes( $attributes );
+		$data = self::without_hidden_contacts( self::changed_attributes( $attributes ) );
 		$json = wp_json_encode( (object) $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE );
-		if ( false === $json ) {
-			$json = '{}';
-		}
+		$json = false === $json ? '{}' : \TSBK_Block_Data::runShortcodes( $json );
 
 		$wrapper_attrs = trim( (string) $wrapper_attrs );
 		if ( '' === $wrapper_attrs ) {
@@ -246,6 +243,59 @@ class Block {
 		$html .= self::noscript( $members );
 		$html .= '</div>';
 		return (string) apply_filters( 'bptm_render_html', $html, $attributes, $uid );
+	}
+
+	/**
+	 * Leave out contact data that no visitor can see: CC and BCC while e-mail links are off, and fields that are
+	 * switched off for every device in the card, popup, panel and drawer. The saved block is not changed.
+	 *
+	 * @param array $data Changed attributes.
+	 * @return array
+	 */
+	private static function without_hidden_contacts( array $data ) {
+		if ( empty( $data['members'] ) || ! is_array( $data['members'] ) ) {
+			return $data;
+		}
+		$hidden     = bptm_is_on( bptm_get_option( 'email_link', false ) ) ? array() : array( 'emailCc', 'emailBcc' );
+		$visibility = isset( $data['visibility'] ) && is_array( $data['visibility'] ) ? $data['visibility'] : array();
+		$fields     = array(
+			'email'      => 'email',
+			'land_phone' => 'landPhone',
+			'cell_phone' => 'cellPhone',
+			'address'    => 'address',
+			'zip'        => 'zipCode',
+		);
+		foreach ( $fields as $key => $field ) {
+			if ( self::is_off_everywhere( $visibility, $key ) ) {
+				$hidden[] = $field;
+			}
+		}
+		foreach ( $data['members'] as $i => $member ) {
+			if ( is_array( $member ) ) {
+				$data['members'][ $i ] = array_diff_key( $member, array_flip( $hidden ) );
+			}
+		}
+		return $data;
+	}
+
+	/**
+	 * Whether a field is switched off for every device in every place. A missing value means the theme's own default,
+	 * so it does not count as off (resolveVisibility() in model.js).
+	 *
+	 * @param array  $visibility Visibility attribute.
+	 * @param string $key        Field.
+	 * @return bool
+	 */
+	private static function is_off_everywhere( array $visibility, $key ) {
+		foreach ( array( 'initial', 'popup', 'panel', 'drawer' ) as $group ) {
+			$value = isset( $visibility[ $group ][ $key ] ) ? $visibility[ $group ][ $key ] : null;
+			foreach ( array( 'desktop', 'tablet', 'mobilePortrait', 'mobile' ) as $device ) {
+				if ( false !== $value && ( ! is_array( $value ) || ! isset( $value[ $device ] ) || false !== $value[ $device ] ) ) {
+					return false;
+				}
+			}
+		}
+		return true;
 	}
 
 	/**
@@ -378,12 +428,10 @@ class Block {
 	 * Register Font Awesome.
 	 */
 	public static function register_assets() {
-		// The same file and handle as the Team Section block (includes/rootPlugin/Enqueue.php).
-		if ( ! wp_style_is( 'tsb-font-awesome', 'registered' ) ) {
-			wp_register_style( 'tsb-font-awesome', TSB_DIR_URL . 'assets/vendor/fontawesome/css/all.min.css', array(), self::FA_VERSION );
-		}
+		// The same files and handle as the Team Section block.
+		\TSB\Enqueue::registerFontAwesome();
 		if ( ! wp_style_is( self::FA_HANDLE, 'registered' ) ) {
-			wp_register_style( self::FA_HANDLE, false, array( 'tsb-font-awesome' ), self::FA_VERSION );
+			wp_register_style( self::FA_HANDLE, false, array( 'tsbk-font-awesome' ), \TSB\Enqueue::FA_VERSION );
 		}
 	}
 
